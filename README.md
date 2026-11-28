@@ -115,3 +115,6 @@ app/src/main/java/com/example/
 ├── ui/             pantallas, componentes, tema y ViewModels
 └── util/           entrenador por voz (WorkoutVoiceCoach)
 ```
+
+## Contribuir
+¿Tienes una idea o encontraste un error? Abre un [issue](https://github.com/70ngas/FitCasa/issues) o envía un pull request. Toda ayuda es bienvenida.
