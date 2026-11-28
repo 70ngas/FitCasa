@@ -21,7 +21,7 @@ FitCasa is a home workout app for Android with **no equipment and no account**: 
 - **Progress**: local history (Room), no sign-up, sessions can be deleted.
 - **Languages**: English and Spanish. Switch inside the app from the profile icon (System / Español / English); on Android 13+ it also appears in the system language settings.
 
-Download the latest APK from [Releases](https://github.com/ginnovauk/FitCasa/releases).
+Download the latest APK from [Releases](https://github.com/70ngas/FitCasa/releases).
 
 ## Capturas
 
