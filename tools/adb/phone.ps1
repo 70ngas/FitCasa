@@ -117,7 +117,11 @@ function Get-Center([string]$bounds) {
 
 function Tap-XY([int]$px, [int]$py) {
     Reset-Touch
-    Adb shell input tap $px $py | Out-Null
+    # En varios MIUI `input tap` se ignora; con la fuente explicita si llega.
+    Adb shell input touchscreen tap $px $py | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Adb shell input tap $px $py | Out-Null
+    }
     Start-Sleep -Milliseconds 350
 }
 
@@ -207,7 +211,10 @@ switch ($Command) {
     }
     'swipe' {
         Reset-Touch
-        Adb shell input swipe $X $Y $X2 $Y2 $Duration | Out-Null
+        Adb shell input touchscreen swipe $X $Y $X2 $Y2 $Duration | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            Adb shell input swipe $X $Y $X2 $Y2 $Duration | Out-Null
+        }
         "swipe $X,$Y -> $X2,$Y2 ($Duration ms)"
     }
     'start' {

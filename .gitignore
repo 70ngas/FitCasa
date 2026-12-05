@@ -34,8 +34,5 @@ tools/cp-libs/
 # Material de búsqueda/descarga de ejercicios (no forma parte de la app)
 demos/
 
-# Helper de build local (rutas hardcodeadas de esta máquina)
-tools/build-apk.ps1
-
 # Residual de la plantilla original: menciona una capacidad Gemini que ya no existe
 metadata.json
