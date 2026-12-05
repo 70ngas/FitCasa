@@ -126,3 +126,13 @@ tasks.register("dumpCp") {
         rootD.resolve("tools/cp.txt").writeText(cpProvider.get())
     }
 }
+
+// Tarea para copiar el APK de debug a la raíz del proyecto
+tasks.register<Copy>("copyDebugApk") {
+    dependsOn("assembleDebug")
+    from("build/outputs/apk/debug")
+    into(rootD)
+    include("app-debug.apk")
+    rename { "FitCasa-debug.apk" }
+}
+

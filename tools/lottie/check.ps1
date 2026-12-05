@@ -2,7 +2,8 @@ param(
   [string]$keys = 'mountain_climbers,prone_elbow_lift,scapula_push_up',
   [string]$outName = 'check.png',
   [int]$cellW = 460,
-  [int]$cols = 6
+  [int]$cols = 6,
+  [string]$bg = '250,250,250'
 )
 # Rutas portables: el repo se deduce de la ubicacion del script y los
 # temporales de revision van a %TEMP%, nunca dentro del repo.
@@ -23,7 +24,8 @@ $cellH = [int]($cellW * 0.72)
 
 $bmp = New-Object System.Drawing.Bitmap ($cellW * $cols), ((30 + $cellH) * $rows.Count)
 $g = [System.Drawing.Graphics]::FromImage($bmp)
-$g.Clear([System.Drawing.Color]::White)
+$bgc = $bg.Split(',')
+$g.Clear([System.Drawing.Color]::FromArgb(255, [int]$bgc[0], [int]$bgc[1], [int]$bgc[2]))
 $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
 $fontS = New-Object System.Drawing.Font('Consolas', 11)
 
@@ -35,7 +37,7 @@ foreach ($key in $rows) {
   $c = 0
   foreach ($f in $frames) {
     $tmp = Join-Path $outDir '_c.png'
-    Render-Anim $json $tmp $scale $f | Out-Null
+    Render-Anim $json $tmp $scale $f -bg $bg | Out-Null
     $img = [System.Drawing.Image]::FromFile($tmp)
     $x = $c * $cellW + [int](($cellW - $img.Width) / 2)
     $y = 22 + $r * (30 + $cellH) + [int](($cellH - $img.Height) / 2)

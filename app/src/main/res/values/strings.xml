@@ -215,26 +215,27 @@
     <string name="voice_error_missing_data">We couldn\'t find an installed voice for the app language. Download Google voices to hear the coach.</string>
 
     <!-- Voice coach: spoken phrases -->
-    <string name="voice_speak_start">Starting with %1$s. %2$s. %3$s</string>
-    <string name="voice_speak_halfway">You\'re halfway there. Keep the pace and breathe.</string>
-    <string name="voice_speak_ten_left">Ten seconds left. Hold on a little longer.</string>
+    <string name="voice_speak_start">Let\'s go! %1$s. %2$s</string>
+    <string name="voice_speak_halfway">You\'re halfway there. Let your breath power the movement.</string>
+    <string name="voice_speak_ten_left">Last ten seconds. Stay strong, stay steady.</string>
     <string name="voice_countdown_3">Three</string>
     <string name="voice_countdown_2">Two</string>
     <string name="voice_countdown_1">One</string>
-    <string name="voice_speak_rest">Nice work. Rest %1$d seconds. Next up: %2$s.</string>
-    <string name="voice_speak_prepare">Get ready for %1$s.</string>
-    <string name="voice_speak_completed">Workout complete. You burned about %1$d calories in %2$d minutes. Great job.</string>
-    <string name="voice_speak_paused">Workout paused.</string>
-    <string name="voice_speak_resumed">Let\'s keep going!</string>
-    <string name="voice_speak_enabled">Voice coach on.</string>
-    <string name="voice_speak_fallback">No connection: I switched to a voice that works offline.</string>
-    <string name="voice_preview_phrase">Hi, I\'m your FitCasa coach. Starting with squats. Let\'s go!</string>
+    <string name="voice_speak_rest">Great energy. Recover for %1$d seconds. Next up: %2$s.</string>
+    <string name="voice_speak_rest_almost">Last few seconds.</string>
+    <string name="voice_speak_prepare">Get ready for %1$s. %2$s</string>
+    <string name="voice_speak_completed">Workout complete! You burned about %1$d calories in %2$d minutes. You should feel proud!</string>
+    <string name="voice_speak_paused">Taking a short break.</string>
+    <string name="voice_speak_resumed">Back into the flow!</string>
+    <string name="voice_speak_enabled">Voice coach is here to support you.</string>
+    <string name="voice_speak_fallback">Connection lost, but I\'m still here with a local voice.</string>
+    <string name="voice_preview_phrase">Hi, I\'m your FitCasa coach. Get ready for squats. Inhale as you lower, exhale as you push up. Let\'s go!</string>
     <string-array name="voice_encouragements">
-        <item>Let\'s go!</item>
         <item>You\'ve got this!</item>
-        <item>Keep it up!</item>
-        <item>Nice pace!</item>
-        <item>Stay with it!</item>
+        <item>Strong and steady!</item>
+        <item>Keep that flow!</item>
+        <item>Feeling the burn!</item>
+        <item>Almost there!</item>
     </string-array>
 
     <!-- Data: body parts -->

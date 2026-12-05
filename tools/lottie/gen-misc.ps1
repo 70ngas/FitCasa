@@ -28,7 +28,7 @@ function Ring([double]$x, [double]$y, [double]$d, [array]$color) {
   }
 }
 
-$guideC = @(0.55, 0.60, 0.58, 1)
+$guideC = @(1.0, 0.705, 0.36, 1)
 $fr = @(0, 16, 30, 46, 60)
 
 # ---------- 1. REMO EN SENTADILLA CON TOALLA ----------
@@ -132,7 +132,7 @@ $pieLejano = ShapeLayer 'pie_lejano' 2 @(
 $guia = StaticLayer 'guia' 3 @(
   @(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11) | ForEach-Object {
     $p = CirclePt $ankX $ankY 74 ($_ * 30)
-    (Filled "guia$_" (Ellipse $p[0] $p[1] 9 9) @(0.45, 0.53, 0.51, 1))
+    (Filled "guia$_" (Ellipse $p[0] $p[1] 9 9) @(1.0, 0.705, 0.36, 1))
   }
 )
 

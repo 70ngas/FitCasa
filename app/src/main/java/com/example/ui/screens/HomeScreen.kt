@@ -57,7 +57,6 @@ import com.example.data.model.IntensityLevel
 import com.example.ui.components.WeeklyCaloriesChart
 import com.example.ui.displayTitle
 import com.example.ui.rememberAppLocale
-import com.example.ui.theme.AthleticGreenDark
 import java.text.SimpleDateFormat
 import java.util.Date
 
@@ -86,7 +85,7 @@ fun HomeScreen(
                     .background(
                         Brush.verticalGradient(
                             listOf(
-                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.10f),
                                 Color.Transparent
                             )
                         )
@@ -196,24 +195,35 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp, vertical = 6.dp)
                     .testTag("quick_workout_card"),
-                shape = RoundedCornerShape(22.dp),
+                shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(
-                    // Verde bajado un tono: el primary gritaba en esta tarjeta grande.
-                    containerColor = AthleticGreenDark
+                    containerColor = MaterialTheme.colorScheme.surface
                 ),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
-                Column(modifier = Modifier.padding(20.dp)) {
+                Column(
+                    modifier = Modifier
+                        .background(
+                            Brush.linearGradient(
+                                listOf(
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                                    Color.Transparent
+                                )
+                            )
+                        )
+                        .padding(20.dp)
+                ) {
                     Surface(
                         shape = RoundedCornerShape(10.dp),
-                        color = Color.White.copy(alpha = 0.2f)
+                        color = MaterialTheme.colorScheme.primary
                     ) {
                         Text(
                             text = stringResource(R.string.home_recommended_today),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Black,
                             letterSpacing = 1.sp,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
@@ -222,15 +232,15 @@ fun HomeScreen(
 
                     Text(
                         text = stringResource(R.string.home_quick_title),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Black,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Text(
                         text = stringResource(R.string.home_quick_desc),
                         fontSize = 13.sp,
-                        color = Color.White.copy(alpha = 0.85f),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
                         lineHeight = 18.sp,
                         modifier = Modifier.padding(vertical = 4.dp)
                     )
@@ -246,7 +256,7 @@ fun HomeScreen(
                             Icon(
                                 imageVector = Icons.Default.Schedule,
                                 contentDescription = null,
-                                tint = Color.White,
+                                tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
@@ -254,17 +264,17 @@ fun HomeScreen(
                                 text = stringResource(R.string.home_quick_meta),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = Color.White
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
 
                         Button(
                             onClick = onStartQuickWorkout,
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Color.White,
-                                contentColor = MaterialTheme.colorScheme.primary
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
                             ),
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.testTag("start_quick_workout_btn")
                         ) {
                             Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
@@ -375,15 +385,16 @@ fun QuickStatItem(
             Column {
                 Text(
                     text = value,
-                    fontSize = 17.sp,
+                    fontSize = 20.sp,
                     fontWeight = FontWeight.Black,
-                    lineHeight = 18.sp,
+                    lineHeight = 22.sp,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = label,
                     fontSize = 10.sp,
-                    fontWeight = FontWeight.Medium,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.6.sp,
                     lineHeight = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

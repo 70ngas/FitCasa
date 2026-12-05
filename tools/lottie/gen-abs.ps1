@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 
 function ChildLayer([string]$name, [int]$ind, [int]$parent, [array]$shapeGroups, $r, [array]$pivot) {
   $l = ShapeLayer $name $ind $shapeGroups $r $pivot
-  $l['pr'] = $parent
+  $l['parent'] = $parent
   $l
 }
 

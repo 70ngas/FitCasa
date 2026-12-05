@@ -24,17 +24,18 @@ Autoras y autores (atribucion voluntaria):
   - Stretch (side bend) .. kat
   - Esfinge (yoga) ....... IB
   - Push Up (manos juntas) Blinix
+  - Military Push Ups .... Dinh Bui Xuan
+  - Plank ................ Dinh Bui Xuan
+  - Press Up Toe Tap ..... Dinh Bui Xuan
+  - Reverse Crunches ..... Dinh Bui Xuan
+  - Jumping Squats ....... Dinh Bui Xuan
 
 Animaciones propias (dibujadas para FitCasa, sin material de terceros):
 
   - Superman Lumbar ....... propia (FitCasa)
   - Flexiones con rodillas  propia (FitCasa)
   - Flexiones diamante .... propia (FitCasa)
-  - Flexiones estándar .... propia (FitCasa)
-  - Plancha abdominal ..... propia (FitCasa)
   - Flexiones en la pared . propia (FitCasa)
-  - Escaladores ........... propia (FitCasa)
-  - Abdominales bicicleta . propia (FitCasa)
   - Fondos de tríceps suelo propia (FitCasa)
   - Extensión tríceps ..... propia (FitCasa)
   - Flexiones laterales ... propia (FitCasa)
@@ -45,8 +46,21 @@ Animaciones propias (dibujadas para FitCasa, sin material de terceros):
   - Plancha inversa ....... propia (FitCasa)
   - Círculos de tobillos .. propia (FitCasa)
   - Círculos de muñecas ... propia (FitCasa)
+  - Pases de palo ......... propia (FitCasa)
+  - Giros de tronco ....... propia (FitCasa)
+  - Empuje vertical ....... propia (FitCasa)
+  - Inclinación lateral ... propia (FitCasa)
+  - Buenos días ........... propia (FitCasa)
+  - Molino de hombro ...... propia (FitCasa)
+  - Leñador ............... propia (FitCasa)
+  - Rotaciones de muñeca .. propia (FitCasa)
+  - Elevación de rodillas . propia (FitCasa)
 
 Para las animaciones ajenas se ha eliminado la capa de fondo solido de cada
 archivo y se han incrustado las imagenes que el propio .lottie traia aparte;
 el resto del contenido no se ha modificado. Las propias se han generado
 integramente en formato Lottie dentro de este proyecto.
+
+Las animaciones de Dinh Bui Xuan se han recoloreado para la paleta de FitCasa:
+la ropa calida pasa a lima y el suelo turquesa a gris carbon. La licencia
+Lottie Simple License permite esta modificacion.
