@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -67,7 +68,7 @@ import com.example.ui.description
 import com.example.ui.displayName
 import com.example.ui.displayTitle
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun WorkoutBuilderScreen(
     plan: WorkoutPlan?,
@@ -153,7 +154,9 @@ fun WorkoutBuilderScreen(
             }
         }
     ) { innerPadding ->
+        val listState = rememberLazyListState()
         LazyColumn(
+            state = listState,
             modifier = modifier
                 .fillMaxSize()
                 .padding(innerPadding)
@@ -265,6 +268,7 @@ fun WorkoutBuilderScreen(
 
                 itemsIndexed(plan.exercises) { index, exercise ->
                     ExerciseListItem(
+                        modifier = Modifier.animateItemPlacement(),
                         index = index + 1,
                         exercise = exercise,
                         canMoveUp = index > 0,
@@ -335,6 +339,7 @@ fun MetricBadge(
 
 @Composable
 fun ExerciseListItem(
+    modifier: Modifier = Modifier,
     index: Int,
     exercise: Exercise,
     canMoveUp: Boolean,
@@ -344,7 +349,7 @@ fun ExerciseListItem(
     onClick: () -> Unit
 ) {
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
             .testTag("exercise_item_${exercise.id}"),
@@ -386,7 +391,7 @@ fun ExerciseListItem(
                     Spacer(modifier = Modifier.height(2.dp))
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = MaterialTheme.colorScheme.tertiaryContainer,
+                        color = MaterialTheme.colorScheme.primaryContainer,
                         modifier = Modifier.align(Alignment.Start)
                     ) {
                         Text(
@@ -394,7 +399,7 @@ fun ExerciseListItem(
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
-                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
                         )
                     }
