@@ -17,13 +17,12 @@ Cada `gen-*.ps1` reescribe sus JSON completos:
 | `gen-abs.ps1` | `reverse_plank_leg_lift` (`bicycle_crunches` está sustituida) |
 | `gen-prone.ps1` | `prone_elbow_lift`, `scapula_push_up` (`mountain_climbers` está sustituida) |
 | `gen-pushups.ps1` | `push_ups_knees` (`push_ups_diamond` y `push_ups_standard` están sustituidas) |
-| `gen-plank.ps1` | `plank` está sustituida; no regenerar |
 | `gen-triceps.ps1` | `kneeling_triceps_extension`, `side_push_up`, `body_up` (`triceps_dips_floor` está sustituida) |
-| `gen-wallpush.ps1` | `wall_push_ups` está sustituida; no regenerar |
 | `gen-misc.ps1` | `towel_squat_row`, `warmup_ankle_circles`, `warmup_wrist_circles` |
 | `gen-stick.ps1` | `stick_shoulder_pass`, `stick_torso_twist`, `stick_overhead_press`, `stick_side_bend`, `stick_good_morning`, `stick_shoulder_windmill`, `stick_woodchopper`, `stick_wrist_rolls`, `stick_knee_raise` (`stick_back_squat` está sustituida) |
 | `gen-figura.ps1` | `superman`, `push_ups_diamond`, `wall_push_ups`, `triceps_dips_floor` |
 | `gen-figura2.ps1` | las 15 redibujadas: `high_knees`, `squats_bodyweight`, `jumping_jacks`, `lateral_stretch`, `wall_sit`, `triceps_dips`, `biceps_self_resistance`, `crunches`, `glute_bridge`, `cobra_stretch`, `sphinx_hold`, `lunges_alternating`, `close_grip_push_ups`, `inverted_row_table`, `burpees` |
+| `gen-fix.ps1` | las 8 corregidas: `crunches`, `biceps_self_resistance`, `glute_bridge`, `prone_elbow_lift`, `push_ups_diamond`, `wall_push_ups`, `body_up`, `superman` |
 
 `gen-figura.ps1` dibuja la figura con volumen (camiseta lima, pantalón
 grafito, zapatillas) y resuelve brazos y piernas por IK cuando la mano o el pie
