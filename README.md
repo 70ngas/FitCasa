@@ -35,7 +35,7 @@ Download the latest APK from [Releases](https://github.com/70ngas/FitCasa/releas
 
 ## Capturas
 
-> Las capturas muestran la paleta anterior. El rediseño carbón-lima ya está en la app; las capturas se actualizarán con el nuevo diseño.
+> Inicio, Configurar, Entrenamiento y Horizontal ya muestran el rediseño carbón-lima. Descanso, Resumen y Lista de ejercicios aún muestran la paleta anterior y se actualizarán.
 
 <table>
   <tr>
