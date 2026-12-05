@@ -10,9 +10,19 @@ App Android de entrenamiento en casa **sin equipamiento**: rutinas por zona del 
 
 Descarga el último APK desde [Releases](https://github.com/70ngas/FitCasa/releases).
 
+## Novedades — Rediseño carbón-lima
+
+FitCasa tiene **nuevo diseño de gimnasio**: paleta carbón-lima — fondo carbón, lima como acento principal, con ámbar y coral para la información secundaria y la intensidad.
+
+- **Pantallas renovadas:** Inicio, Rutinas, Descanso, Resumen y voz en español e inglés.
+- **8 animaciones redibujadas y corregidas:** abdominales, bíceps con autoresistencia, puente de glúteos, empuje de codos, flexiones diamante, flexiones en pared, fondos en banco y superman.
+- **Encuadre mejorado:** las animaciones se encuadran por contenido, para que el ejercicio se vea completo y centrado.
+
 ## English
 
 FitCasa is a home workout app for Android with **no equipment and no account**: choose a body part, an intensity level and how much time you have, and it builds a routine with a timer, rests, technique demonstrations and a voice coach. Everything runs offline and your history stays on the phone.
+
+**New look:** FitCasa now has a gym redesign — a carbon-and-lime palette, with lime as the main accent. Eight animations were redrawn and fixed (crunches, self-resistance biceps, glute bridge, elbow push, diamond push-ups, wall push-ups, bench dips and superman), and the animations are now framed by content.
 
 - **Home**: streak, minutes and calories, plus one-tap start of the recommended 10-minute routine.
 - **Routines**: three-step setup, generated plan and exercise list with step-by-step instructions.
@@ -24,6 +34,8 @@ FitCasa is a home workout app for Android with **no equipment and no account**: 
 Download the latest APK from [Releases](https://github.com/70ngas/FitCasa/releases).
 
 ## Capturas
+
+> Las capturas muestran la paleta anterior. El rediseño carbón-lima ya está en la app; las capturas se actualizarán con el nuevo diseño.
 
 <table>
   <tr>
