@@ -3,7 +3,8 @@
 `phone.ps1` envuelve `adb` para manejar la app sin pelearse con coordenadas.
 Antes de cada toque envía un `input motionevent CANCEL`: un evento DOWN que se
 queda colgado bloquea todos los taps siguientes (el teclado sigue funcionando y
-parece que la app se ha congelado).
+parece que la app se ha congelado). Los toques y deslizamientos usan
+`input touchscreen ...` porque en este móvil `input tap` a secas se ignora.
 
 ## Uso
 
