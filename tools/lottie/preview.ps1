@@ -9,7 +9,7 @@ Add-Type -AssemblyName System.Drawing
 #   - capas de formas (ty=4) con grupos rc/el + fl + tr
 #   - capas de imagen (ty=2) con PNG en data URI
 #   - capas de precomp (ty=0) con sus capas anidadas
-# Respeta padre (pr), rotacion sobre el ancla, escala y orden de array.
+# Respeta padre (parent), rotacion sobre el ancla, escala y orden de array.
 
 $script:frame = 0
 $script:imgCache = @{}
@@ -36,8 +36,9 @@ function Get-Matrix($layer, [hashtable]$byInd) {
   $m.Rotate($r)
   $m.Scale(($s[0] / 100.0), ($s[1] / 100.0))
   $m.Translate(-$a[0], -$a[1])
-  if ($layer.pr -and $byInd.ContainsKey([int]$layer.pr)) {
-    $pm = Get-Matrix $byInd[[int]$layer.pr] $byInd
+  $parentInd = if ($layer.parent) { $layer.parent } else { $layer.pr }
+  if ($parentInd -and $byInd.ContainsKey([int]$parentInd)) {
+    $pm = Get-Matrix $byInd[[int]$parentInd] $byInd
     $pm.Multiply($m)
     return $pm
   }
@@ -126,7 +127,7 @@ function Draw-Layers($layers, $assets, [System.Drawing.Graphics]$g) {
   }
 }
 
-function Render-Anim([string]$path, [string]$outPng, [double]$scale = 1, [int]$frame = 0, [int]$cropX = -1, [int]$cropY = -1, [int]$cropW = -1, [int]$cropH = -1) {
+function Render-Anim([string]$path, [string]$outPng, [double]$scale = 1, [int]$frame = 0, [int]$cropX = -1, [int]$cropY = -1, [int]$cropW = -1, [int]$cropH = -1, [string]$bg = '250,250,250') {
   $script:frame = $frame
   $j = Get-Content $path -Raw | ConvertFrom-Json
   $w = [int]$j.w; $h = [int]$j.h
@@ -134,7 +135,8 @@ function Render-Anim([string]$path, [string]$outPng, [double]$scale = 1, [int]$f
   $bw = [int]([double]$cropW * [double]$scale); $bh = [int]([double]$cropH * [double]$scale)
   $bmp = New-Object System.Drawing.Bitmap $bw, $bh
   $g = [System.Drawing.Graphics]::FromImage($bmp)
-  $g.Clear([System.Drawing.Color]::FromArgb(255, 250, 250, 250))
+  $c = $bg.Split(',')
+  $g.Clear([System.Drawing.Color]::FromArgb(255, [int]$c[0], [int]$c[1], [int]$c[2]))
   $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
   $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
   $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic

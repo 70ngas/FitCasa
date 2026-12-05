@@ -212,20 +212,21 @@
     <string name="voice_error_missing_data">No encontramos una voz instalada para el idioma de la app. Descarga las voces de Google para escuchar al entrenador.</string>
 
     <!-- Entrenador por voz: frases habladas -->
-    <string name="voice_speak_start">Empezamos con %1$s. %2$s. %3$s</string>
+    <string name="voice_speak_start">¡Vamos! %1$s. %2$s</string>
     <string name="voice_speak_halfway">Vas por la mitad. Mantén el ritmo y respira.</string>
     <string name="voice_speak_ten_left">Últimos diez segundos. Aguanta un poco más.</string>
     <string name="voice_countdown_3">Tres</string>
     <string name="voice_countdown_2">Dos</string>
     <string name="voice_countdown_1">Uno</string>
-    <string name="voice_speak_rest">Bien hecho. Descansa %1$d segundos. Después toca %2$s.</string>
-    <string name="voice_speak_prepare">Prepárate para %1$s.</string>
+    <string name="voice_speak_rest">Bien hecho. Descansa %1$d segundos. Después viene %2$s.</string>
+    <string name="voice_speak_rest_almost">Últimos segundos.</string>
+    <string name="voice_speak_prepare">Prepárate para %1$s. %2$s</string>
     <string name="voice_speak_completed">Entrenamiento completado. Has quemado unas %1$d calorías en %2$d minutos. Gran trabajo.</string>
     <string name="voice_speak_paused">Entrenamiento en pausa.</string>
     <string name="voice_speak_resumed">Continuamos. ¡A por todas!</string>
     <string name="voice_speak_enabled">Entrenador por voz activado.</string>
     <string name="voice_speak_fallback">Sin conexión: he cambiado a una voz que funciona sin internet.</string>
-    <string name="voice_preview_phrase">Hola, soy tu entrenador de FitCasa. Empezamos con sentadillas. ¡Vamos con fuerza!</string>
+    <string name="voice_preview_phrase">Hola, soy tu entrenador de FitCasa. Prepárate para sentadillas. Inhala al bajar, exhala al subir. ¡Vamos!</string>
     <string-array name="voice_encouragements">
         <item>¡Vamos con fuerza!</item>
         <item>¡Tú puedes!</item>

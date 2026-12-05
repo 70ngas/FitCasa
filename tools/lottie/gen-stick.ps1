@@ -5,10 +5,10 @@ $work = Join-Path $env:TEMP 'fitcasa-lottie'
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'lib.ps1')
 
-# Palo de madera: marron oscuro con un canto mas claro para que se lea
-# sobre el lienzo claro y sobre la ropa.
-$script:stickC  = Col 0.52 0.35 0.20
-$script:stickHi = Col 0.74 0.55 0.31
+# Palo de madera: marron claro con un canto mas claro para que se lea tanto
+# sobre el lienzo carbon como sobre la ropa.
+$script:stickC  = Col 0.78 0.58 0.33
+$script:stickHi = Col 0.95 0.79 0.50
 
 # Rotacion lineal (sin easing) para giros continuos de 360 grados.
 function SpinKeys([array]$frames, [array]$vals) {
@@ -83,7 +83,7 @@ function ArmIK([string]$name, [int]$ind, [int]$parent, [array]$shoulder, [array]
   $upper = ShapeLayer "$($name)_sup" $ind @(
     (Limb 'brazo' $shoulder[0] $shoulder[1] $baseElbow[0] $baseElbow[1] 34 $upperColor)
   ) (RotKeys $frames $upKeys) @($shoulder[0], $shoulder[1])
-  if ($parent -gt 0) { $upper['pr'] = $parent }
+  if ($parent -gt 0) { $upper['parent'] = $parent }
 
   $fore = ChildLayer "$($name)_ant" ($ind + 1) $ind @(
     (Limb 'antebrazo' $baseElbow[0] $baseElbow[1] $baseHand[0] $baseHand[1] 30 $foreColor),
@@ -278,7 +278,7 @@ $hips5 = MoveLayer 'cadera' 5 @(
     @(0, 0), @(-8, 0), @(-22, 0), @(-8, 0), @(0, 0)
   )) @(0, 0)
 $root5 = ShapeLayer 'tronco' 6 $root5Shapes (RotKeys $fr5 @(0, 20, 55, 20, 0)) @(380, 610)
-$root5['pr'] = 5
+$root5['parent'] = 5
 
 # Piernas rectas y clavadas en la colchoneta: en el buenos dias la bisagra es
 # la cadera, no la rodilla, asi que los pies no deben moverse.
@@ -344,7 +344,7 @@ $fr7 = @(0, 15, 30, 45, 60)
 $guide7 = @()
 for ($i = 0; $i -lt 12; $i++) {
   $p = CirclePt 424 432 145 ($i * 30)
-  $guide7 += (Filled "guia$i" (Ellipse $p[0] $p[1] 9 9) @(0.45, 0.53, 0.51, 1))
+  $guide7 += (Filled "guia$i" (Ellipse $p[0] $p[1] 9 9) @(1.0, 0.705, 0.36, 1))
 }
 $body7 = StaticLayer 'cuerpo' 2 ((FrontLegs) + @(
   (Filled 'pelvis' (Rect 360 612 120 78 36) $script:pants),

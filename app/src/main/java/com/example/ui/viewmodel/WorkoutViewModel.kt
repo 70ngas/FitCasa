@@ -249,7 +249,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         // El entrenador avisa del ejercicio y espera: así da tiempo a colocarse
         // antes de que empiece a correr el tiempo.
         vibrateShort(120)
-        voiceCoach.speakPrepareNext(firstExercise.localizedName())
+        voiceCoach.speakPrepareNext(firstExercise.localizedName(), firstExercise.voiceTip())
         startTimerLoop()
     }
 
@@ -278,7 +278,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         } else {
             app.getString(R.string.unit_reps, exercise.defaultReps)
         }
-        voiceCoach.speakExerciseStart(exercise.localizedName(), repOrDuration)
+        voiceCoach.speakExerciseStart(repOrDuration)
         soundCuePlayer.playStartOrCompleteTone()
         _activeWorkoutState.update {
             it.copy(
@@ -332,10 +332,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
                 } else {
                     // Voice cues during rest
                     if (newRemaining == 4) {
-                        val nextEx = currentState.currentExercise
-                        if (nextEx != null) {
-                            voiceCoach.speakPrepareNext(nextEx.localizedName())
-                        }
+                        voiceCoach.speakRestAlmost()
                     } else if (newRemaining in 1..3) {
                         vibrateShort(50)
                         soundCuePlayer.playCountdownBeep()
@@ -364,7 +361,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
             // Descanso terminado: se avisa del ejercicio y se espera al play.
             val exercise = plan.exercises[state.currentExerciseIndex]
             vibrateDouble()
-            voiceCoach.speakPrepareNext(exercise.localizedName())
+            voiceCoach.speakPrepareNext(exercise.localizedName(), exercise.voiceTip())
             _activeWorkoutState.update {
                 it.copy(
                     isResting = false,
@@ -460,7 +457,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         val plan = state.plan ?: return
         if (state.isResting && state.currentExerciseIndex < plan.exercises.size) {
             val nextExercise = plan.exercises[state.currentExerciseIndex]
-            voiceCoach.speakPrepareNext(nextExercise.localizedName())
+            voiceCoach.speakPrepareNext(nextExercise.localizedName(), nextExercise.voiceTip())
             _activeWorkoutState.update {
                 it.copy(
                     isResting = false,
@@ -490,7 +487,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         val nextIdx = state.currentExerciseIndex + 1
         if (nextIdx < plan.exercises.size) {
             val ex = plan.exercises[nextIdx]
-            voiceCoach.speakPrepareNext(ex.localizedName())
+            voiceCoach.speakPrepareNext(ex.localizedName(), ex.voiceTip())
             _activeWorkoutState.update {
                 it.copy(
                     currentExerciseIndex = nextIdx,
@@ -510,7 +507,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         val plan = state.plan ?: return
         val prevIdx = (state.currentExerciseIndex - 1).coerceAtLeast(0)
         val ex = plan.exercises[prevIdx]
-        voiceCoach.speakPrepareNext(ex.localizedName())
+        voiceCoach.speakPrepareNext(ex.localizedName(), ex.voiceTip())
         _activeWorkoutState.update {
             it.copy(
                 currentExerciseIndex = prevIdx,
@@ -535,6 +532,9 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
     }
 
     private fun Exercise.localizedName(): String = app.getString(nameRes)
+
+    /** Respiración clave del ejercicio, para que el entrenador la diga al prepararte. */
+    private fun Exercise.voiceTip(): String = app.getString(breathingTipsRes)
 
     private fun vibrateShort(millis: Long = 80) {
         try {

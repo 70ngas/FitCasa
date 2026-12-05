@@ -391,11 +391,10 @@ class WorkoutVoiceCoach(context: Context) : TextToSpeech.OnInitListener {
         }
     }
 
-    fun speakExerciseStart(exerciseName: String, durationOrReps: String) {
+    fun speakExerciseStart(durationOrReps: String) {
         speakInternal(
             appContext.getString(
                 R.string.voice_speak_start,
-                nameForSpeech(exerciseName),
                 durationOrReps,
                 nextEncouragement()
             )
@@ -435,10 +434,19 @@ class WorkoutVoiceCoach(context: Context) : TextToSpeech.OnInitListener {
         )
     }
 
-    fun speakPrepareNext(nextExerciseName: String) {
+    fun speakPrepareNext(nextExerciseName: String, breathingTip: String) {
         speakInternal(
-            appContext.getString(R.string.voice_speak_prepare, nameForSpeech(nextExerciseName))
+            appContext.getString(
+                R.string.voice_speak_prepare,
+                nameForSpeech(nextExerciseName),
+                breathingTip
+            )
         )
+    }
+
+    /** Aviso corto cuando el descanso está a punto de terminar. */
+    fun speakRestAlmost() {
+        speakInternal(appContext.getString(R.string.voice_speak_rest_almost), optional = true)
     }
 
     fun speakWorkoutCompleted(calories: Int, minutes: Int) {

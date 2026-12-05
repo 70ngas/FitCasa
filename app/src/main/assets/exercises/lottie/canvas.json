@@ -1,45 +1,647 @@
 {
-  "biceps_self_resistance": { "canvas": "light", "zoom": 1.65, "anchor": "center" },
-  "burpees": { "canvas": "dark", "zoom": 1.30, "anchor": "bottom" },
-  "close_grip_push_ups": { "canvas": "light", "zoom": 1.25, "anchor": "center" },
-  "cobra_stretch": { "canvas": "light", "zoom": 1.00, "anchor": "center" },
-  "crunches": { "canvas": "light", "zoom": 1.22, "anchor": "center" },
-  "glute_bridge": { "canvas": "light", "zoom": 1.20, "anchor": "bottom" },
-  "high_knees": { "canvas": "light", "zoom": 1.30, "anchor": "center" },
-  "inverted_row_table": { "canvas": "light", "zoom": 0.90, "anchor": "center" },
-  "jumping_jacks": { "canvas": "dark", "zoom": 1.20, "anchor": "bottom" },
-  "lateral_stretch": { "canvas": "light", "zoom": 1.22, "anchor": "center" },
-  "lunges_alternating": { "canvas": "light", "zoom": 1.20, "anchor": "bottom" },
-  "plank": { "canvas": "light", "zoom": 1.05, "anchor": "center" },
-  "push_ups_standard": { "canvas": "light", "zoom": 1.10, "anchor": "center" },
-  "sphinx_hold": { "canvas": "dark", "zoom": 0.70, "anchor": "center" },
-  "superman": { "canvas": "light", "zoom": 1.00, "anchor": "center" },
-  "squats_bodyweight": { "canvas": "dark", "zoom": 1.28, "anchor": "bottom" },
-  "stick_back_squat": { "canvas": "light", "zoom": 1.18, "anchor": "bottom" },
-  "stick_good_morning": { "canvas": "light", "zoom": 1.08, "anchor": "bottom" },
-  "stick_knee_raise": { "canvas": "light", "zoom": 1.15, "anchor": "bottom" },
-  "stick_overhead_press": { "canvas": "light", "zoom": 1.18, "anchor": "bottom" },
-  "stick_shoulder_pass": { "canvas": "light", "zoom": 1.18, "anchor": "bottom" },
-  "stick_shoulder_windmill": { "canvas": "light", "zoom": 1.18, "anchor": "bottom" },
-  "stick_side_bend": { "canvas": "light", "zoom": 1.18, "anchor": "bottom" },
-  "stick_torso_twist": { "canvas": "light", "zoom": 1.18, "anchor": "bottom" },
-  "stick_woodchopper": { "canvas": "light", "zoom": 1.18, "anchor": "bottom" },
-  "stick_wrist_rolls": { "canvas": "light", "zoom": 1.18, "anchor": "bottom" },
-  "triceps_dips": { "canvas": "light", "zoom": 1.20, "anchor": "center" },
-  "push_ups_knees": { "canvas": "light", "zoom": 1.15, "anchor": "center" },
-  "push_ups_diamond": { "canvas": "light", "zoom": 1.15, "anchor": "center" },
-  "wall_push_ups": { "canvas": "light", "zoom": 1.25, "anchor": "bottom" },
-  "mountain_climbers": { "canvas": "dark", "zoom": 1.25, "anchor": "center" },
-  "bicycle_crunches": { "canvas": "light", "zoom": 1.20, "anchor": "center" },
-  "triceps_dips_floor": { "canvas": "light", "zoom": 1.15, "anchor": "center" },
-  "kneeling_triceps_extension": { "canvas": "light", "zoom": 1.15, "anchor": "center" },
-  "side_push_up": { "canvas": "light", "zoom": 1.20, "anchor": "center" },
-  "body_up": { "canvas": "light", "zoom": 1.15, "anchor": "center" },
-  "prone_elbow_lift": { "canvas": "light", "zoom": 1.15, "anchor": "center" },
-  "scapula_push_up": { "canvas": "light", "zoom": 1.20, "anchor": "center" },
-  "towel_squat_row": { "canvas": "light", "zoom": 1.10, "anchor": "bottom" },
-  "reverse_plank_leg_lift": { "canvas": "light", "zoom": 1.20, "anchor": "center" },
-  "warmup_ankle_circles": { "canvas": "light", "zoom": 1.05, "anchor": "bottom" },
-  "warmup_wrist_circles": { "canvas": "light", "zoom": 1.05, "anchor": "bottom" },
-  "wall_sit": { "canvas": "light", "zoom": 1.25, "anchor": "center" }
+  "biceps_self_resistance": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      48,
+      418,
+      752,
+      570
+    ],
+    "comp": [
+      900,
+      620
+    ]
+  },
+  "burpees": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      144,
+      40,
+      710,
+      674
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "close_grip_push_ups": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      226,
+      396,
+      774,
+      654
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "cobra_stretch": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      82,
+      388,
+      650,
+      636
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "crunches": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      218,
+      338,
+      698,
+      526
+    ],
+    "comp": [
+      900,
+      560
+    ]
+  },
+  "glute_bridge": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      230,
+      386,
+      776,
+      558
+    ],
+    "comp": [
+      900,
+      620
+    ]
+  },
+  "high_knees": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      398,
+      90,
+      590,
+      644
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "inverted_row_table": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      124,
+      368,
+      766,
+      648
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "jumping_jacks": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      262,
+      70,
+      636,
+      664
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "lateral_stretch": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      286,
+      54,
+      612,
+      664
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "lunges_alternating": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      276,
+      92,
+      636,
+      670
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "plank": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      70.1,
+      170.2,
+      910.9,
+      748.8
+    ],
+    "comp": [
+      985.0,
+      885.0
+    ]
+  },
+  "push_ups_standard": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      2,
+      310,
+      718,
+      628
+    ],
+    "comp": [
+      720.0,
+      720.0
+    ]
+  },
+  "sphinx_hold": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      82,
+      422,
+      630,
+      598
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "superman": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      54,
+      370,
+      774,
+      524
+    ],
+    "comp": [
+      900,
+      580
+    ]
+  },
+  "squats_bodyweight": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      378,
+      94,
+      650,
+      658
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "stick_back_squat": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      170,
+      18,
+      542,
+      712
+    ],
+    "comp": [
+      720.0,
+      720.0
+    ]
+  },
+  "stick_good_morning": {
+    "canvas": "dark",
+    "zoom": 1.08,
+    "anchor": "bottom",
+    "box": [
+      40,
+      290,
+      680,
+      878
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "stick_knee_raise": {
+    "canvas": "dark",
+    "zoom": 1.15,
+    "anchor": "bottom",
+    "box": [
+      40,
+      290,
+      680,
+      878
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "stick_overhead_press": {
+    "canvas": "dark",
+    "zoom": 1.18,
+    "anchor": "bottom",
+    "box": [
+      40,
+      276,
+      680,
+      878
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "stick_shoulder_pass": {
+    "canvas": "dark",
+    "zoom": 1.18,
+    "anchor": "bottom",
+    "box": [
+      40,
+      272,
+      680,
+      878
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "stick_shoulder_windmill": {
+    "canvas": "dark",
+    "zoom": 1.18,
+    "anchor": "bottom",
+    "box": [
+      40,
+      282,
+      680,
+      878
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "stick_side_bend": {
+    "canvas": "dark",
+    "zoom": 1.18,
+    "anchor": "bottom",
+    "box": [
+      40,
+      264,
+      680,
+      878
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "stick_torso_twist": {
+    "canvas": "dark",
+    "zoom": 1.18,
+    "anchor": "bottom",
+    "box": [
+      40,
+      290,
+      680,
+      878
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "stick_woodchopper": {
+    "canvas": "dark",
+    "zoom": 1.18,
+    "anchor": "bottom",
+    "box": [
+      40,
+      210,
+      680,
+      878
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "stick_wrist_rolls": {
+    "canvas": "dark",
+    "zoom": 1.18,
+    "anchor": "bottom",
+    "box": [
+      40,
+      290,
+      680,
+      878
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "triceps_dips": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      204,
+      230,
+      708,
+      616
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  },
+  "push_ups_knees": {
+    "canvas": "dark",
+    "zoom": 1.15,
+    "anchor": "center",
+    "box": [
+      220,
+      288,
+      980,
+      528
+    ],
+    "comp": [
+      1000.0,
+      560.0
+    ]
+  },
+  "push_ups_diamond": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      228,
+      338,
+      866,
+      562
+    ],
+    "comp": [
+      900,
+      620
+    ]
+  },
+  "wall_push_ups": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      60,
+      250,
+      750,
+      830
+    ],
+    "comp": [
+      760,
+      880
+    ]
+  },
+  "mountain_climbers": {
+    "canvas": "dark",
+    "zoom": 1.05,
+    "anchor": "center",
+    "box": [
+      14,
+      420,
+      1058,
+      958
+    ],
+    "comp": [
+      1080.0,
+      1080.0
+    ]
+  },
+  "bicycle_crunches": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      90,
+      326,
+      630,
+      590
+    ],
+    "comp": [
+      720.0,
+      720.0
+    ]
+  },
+  "triceps_dips_floor": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      20,
+      42,
+      800,
+      380
+    ],
+    "comp": [
+      820.0,
+      420.0
+    ]
+  },
+  "kneeling_triceps_extension": {
+    "canvas": "dark",
+    "zoom": 1.15,
+    "anchor": "center",
+    "box": [
+      220,
+      300,
+      980,
+      528
+    ],
+    "comp": [
+      1000.0,
+      560.0
+    ]
+  },
+  "side_push_up": {
+    "canvas": "dark",
+    "zoom": 1.2,
+    "anchor": "center",
+    "box": [
+      210,
+      138,
+      990,
+      534
+    ],
+    "comp": [
+      1000.0,
+      560.0
+    ]
+  },
+  "body_up": {
+    "canvas": "dark",
+    "zoom": 1.15,
+    "anchor": "center",
+    "box": [
+      200,
+      294,
+      946,
+      630
+    ],
+    "comp": [
+      1000,
+      680
+    ]
+  },
+  "prone_elbow_lift": {
+    "canvas": "dark",
+    "zoom": 1.15,
+    "anchor": "center",
+    "box": [
+      204,
+      394,
+      862,
+      558
+    ],
+    "comp": [
+      900,
+      600
+    ]
+  },
+  "scapula_push_up": {
+    "canvas": "dark",
+    "zoom": 1.2,
+    "anchor": "center",
+    "box": [
+      220,
+      196,
+      980,
+      528
+    ],
+    "comp": [
+      1000.0,
+      560.0
+    ]
+  },
+  "towel_squat_row": {
+    "canvas": "dark",
+    "zoom": 1.1,
+    "anchor": "bottom",
+    "box": [
+      90,
+      286,
+      850,
+      900
+    ],
+    "comp": [
+      900.0,
+      900.0
+    ]
+  },
+  "reverse_plank_leg_lift": {
+    "canvas": "dark",
+    "zoom": 1.2,
+    "anchor": "center",
+    "box": [
+      220,
+      268,
+      980,
+      528
+    ],
+    "comp": [
+      1000.0,
+      560.0
+    ]
+  },
+  "warmup_ankle_circles": {
+    "canvas": "dark",
+    "zoom": 1.05,
+    "anchor": "bottom",
+    "box": [
+      92,
+      170,
+      700,
+      876
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "warmup_wrist_circles": {
+    "canvas": "dark",
+    "zoom": 1.05,
+    "anchor": "bottom",
+    "box": [
+      160,
+      310,
+      700,
+      876
+    ],
+    "comp": [
+      720.0,
+      920.0
+    ]
+  },
+  "wall_sit": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      254,
+      152,
+      536,
+      632
+    ],
+    "comp": [
+      900.0,
+      720.0
+    ]
+  }
 }

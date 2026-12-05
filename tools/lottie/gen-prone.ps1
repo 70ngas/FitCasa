@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 
 function ChildLayer([string]$name, [int]$ind, [int]$parent, [array]$shapeGroups, $r, [array]$pivot) {
   $l = ShapeLayer $name $ind $shapeGroups $r $pivot
-  $l['pr'] = $parent
+  $l['parent'] = $parent
   $l
 }
 
@@ -139,7 +139,7 @@ $brazo3 = StaticLayer 'brazo' 4 @(
 
 # Flecha guia sobre la espalda: marca que el pecho baja y sube (el recorrido es
 # corto y sin guia no se entiende).
-$guiC12 = @(0.44, 0.56, 0.51, 1)
+$guiC12 = @(1.0, 0.705, 0.36, 1)
 $gx = 470; $gy = 246; $gh = 44
 $guia12 = StaticLayer 'guia' 2 @(
   (Limb 'eje' $gx ($gy - $gh) $gx ($gy + $gh) 10 $guiC12),

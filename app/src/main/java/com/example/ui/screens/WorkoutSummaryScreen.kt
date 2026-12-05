@@ -1,48 +1,37 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.FitnessCenter
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import com.example.R
 import com.example.data.model.WorkoutPlan
 import com.example.ui.displayTitle
+import com.example.ui.theme.GymAmber
+import com.example.ui.theme.GymCoral
+import com.example.ui.theme.GymLime
 import com.example.ui.viewmodel.ActiveWorkoutUiState
+import kotlin.random.Random
 
 @Composable
 fun WorkoutSummaryScreen(
@@ -66,8 +55,8 @@ fun WorkoutSummaryScreen(
             .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ) {
-        // En horizontal, resumen a la izquierda y métricas/acción a la derecha:
-        // en una sola columna el contenido no cabe en 393 dp de alto.
+        ConfettiEffect()
+
         if (maxWidth > maxHeight) {
             Row(
                 modifier = Modifier
@@ -126,9 +115,20 @@ fun WorkoutSummaryScreen(
 
 @Composable
 private fun SummaryHeader(plan: WorkoutPlan?, compact: Boolean) {
+    var started by remember { mutableStateOf(false) }
+    val scale by animateFloatAsState(
+        targetValue = if (started) 1f else 0.5f,
+        animationSpec = spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessLow),
+        label = "trophy_scale"
+    )
+
+    LaunchedEffect(Unit) { started = true }
+
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Surface(
-            modifier = Modifier.size(if (compact) 64.dp else 90.dp),
+            modifier = Modifier
+                .size(if (compact) 64.dp else 90.dp)
+                .scale(scale),
             shape = CircleShape,
             color = MaterialTheme.colorScheme.primaryContainer
         ) {
@@ -141,9 +141,7 @@ private fun SummaryHeader(plan: WorkoutPlan?, compact: Boolean) {
                 )
             }
         }
-
         Spacer(modifier = Modifier.height(if (compact) 10.dp else 20.dp))
-
         Text(
             text = stringResource(R.string.summary_done),
             fontSize = 13.sp,
@@ -151,90 +149,98 @@ private fun SummaryHeader(plan: WorkoutPlan?, compact: Boolean) {
             letterSpacing = 1.5.sp,
             color = MaterialTheme.colorScheme.primary
         )
-
         Spacer(modifier = Modifier.height(6.dp))
-
         Text(
             text = stringResource(R.string.summary_great),
             fontSize = if (compact) 22.sp else 26.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
         )
-
         Spacer(modifier = Modifier.height(4.dp))
-
         Text(
-            text = plan?.displayTitle() ?: stringResource(R.string.summary_default_title),
-            fontSize = 15.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            text = plan?.displayTitle() ?: "",
+            fontSize = if (compact) 16.sp else 18.sp,
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
             textAlign = TextAlign.Center
         )
     }
 }
 
 @Composable
-private fun SummaryMetrics(
-    duration: String,
-    calories: Int,
-    completed: Int,
-    total: Int
-) {
-    Card(
+private fun SummaryMetrics(duration: String, calories: Int, completed: Int, total: Int) {
+    Row(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 20.dp, horizontal = 12.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            SummaryMetric(
-                icon = Icons.Default.Timer,
-                label = stringResource(R.string.summary_duration),
-                value = duration
-            )
-            SummaryMetric(
-                icon = Icons.Default.LocalFireDepartment,
-                label = stringResource(R.string.summary_calories),
-                value = stringResource(R.string.unit_kcal, calories)
-            )
-            SummaryMetric(
-                icon = Icons.Default.FitnessCenter,
-                label = stringResource(R.string.summary_exercises),
-                value = "$completed/$total"
-            )
-        }
+        MetricCard(label = "Tiempo", value = duration, icon = Icons.Default.Timer)
+        MetricCard(label = "Kcal", value = "$calories", icon = Icons.Default.LocalFireDepartment)
+        MetricCard(label = "Ejercicios", value = "$completed/$total", icon = Icons.Default.CheckCircle)
     }
 }
 
 @Composable
+private fun MetricCard(label: String, value: String, icon: androidx.compose.ui.graphics.vector.ImageVector) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = Modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+    ) {
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(text = label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        AnimatedNumberText(value = value)
+    }
+}
+
+@Composable
+private fun AnimatedNumberText(value: String) {
+    var visibleChars by remember { mutableIntStateOf(0) }
+    LaunchedEffect(value) {
+        visibleChars = 0
+        value.forEachIndexed { index, _ ->
+            kotlinx.coroutines.delay(30)
+            visibleChars = index + 1
+        }
+    }
+    Text(
+        text = value.take(visibleChars),
+        fontSize = 18.sp,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSurface
+    )
+}
+
+@Composable
 private fun SummarySavedNote() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-        )
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Default.Check,
+                imageVector = Icons.Default.Info,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(18.dp)
             )
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = stringResource(R.string.summary_saved),
                 fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onSurface,
-                lineHeight = 18.sp
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.weight(1f)
             )
         }
     }
@@ -246,10 +252,9 @@ private fun SummaryFinishButton(onFinish: () -> Unit) {
         onClick = onFinish,
         modifier = Modifier
             .fillMaxWidth()
-            .height(56.dp)
-            .testTag("summary_finish_button"),
-        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-        shape = RoundedCornerShape(16.dp)
+            .height(56.dp),
+        shape = RoundedCornerShape(28.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
     ) {
         Text(
             text = stringResource(R.string.summary_back_home),
@@ -260,29 +265,40 @@ private fun SummaryFinishButton(onFinish: () -> Unit) {
 }
 
 @Composable
-fun SummaryMetric(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    label: String,
-    value: String
-) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(24.dp)
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = value,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Black,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Text(
-            text = label,
-            fontSize = 12.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+private fun ConfettiEffect() {
+    val confettiCount = 40
+    val colors = listOf(GymLime, GymAmber, GymCoral, Color.White)
+    val confettiList = remember {
+        List(confettiCount) {
+            ConfettiPiece(
+                x = Random.nextFloat(),
+                y = Random.nextFloat() * -0.5f,
+                color = colors.random(),
+                speed = Random.nextFloat() * 0.01f + 0.005f,
+                rotationSpeed = Random.nextFloat() * 5f + 2f
+            )
+        }
+    }
+    var time by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            withFrameNanos { _ -> time += 0.016f }
+        }
+    }
+
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        confettiList.forEach { piece ->
+            val currentY = (piece.y + (time * piece.speed)) % 1.2f
+            val currentRotation = time * piece.rotationSpeed * 10f
+            rotate(currentRotation) {
+                drawRect(
+                    color = piece.color,
+                    topLeft = Offset(piece.x * size.width, currentY * size.height),
+                    size = Size(8.dp.toPx(), 8.dp.toPx())
+                )
+            }
+        }
     }
 }
+
+private data class ConfettiPiece(val x: Float, val y: Float, val color: Color, val speed: Float, val rotationSpeed: Float)

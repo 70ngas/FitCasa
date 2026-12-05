@@ -9,30 +9,35 @@ New-Item -ItemType Directory -Force -Path $lib | Out-Null
 
 function Col([double]$r, [double]$g, [double]$b) { , @($r, $g, $b, 1) }
 
-$script:mat      = Col 0.72 0.90 0.87
-$script:matDark  = Col 0.60 0.82 0.79
-$script:pants    = Col 0.15 0.19 0.26
-$script:pantsBk  = Col 0.11 0.14 0.20
-$script:shirt    = Col 0.86 0.23 0.26
-$script:shirtBk  = Col 0.72 0.18 0.21
-$script:skin     = Col 0.96 0.78 0.65
-$script:skinBk   = Col 0.88 0.69 0.57
-$script:hair     = Col 0.35 0.22 0.15
-$script:shoe     = Col 0.94 0.94 0.96
-$script:wallC    = Col 0.80 0.84 0.82
-$script:wallDk   = Col 0.70 0.75 0.73
-$script:chairC   = Col 0.74 0.60 0.44
-$script:chairDk  = Col 0.62 0.49 0.35
-$script:towelC   = Col 0.95 0.82 0.42
+# Paleta gym de la app: camiseta lima, pantalon grafito, zapatillas blancas,
+# colchoneta carbon y pared grafito. Los nombres se mantienen porque los usan
+# todos los generadores.
+$script:mat      = Col 0.106 0.129 0.145
+$script:matDark  = Col 0.153 0.180 0.196
+$script:pants    = Col 0.227 0.267 0.290
+$script:pantsBk  = Col 0.161 0.192 0.208
+$script:shirt    = Col 0.784 0.980 0.294
+$script:shirtBk  = Col 0.694 0.902 0.235
+$script:skin     = Col 0.878 0.761 0.682
+$script:skinBk   = Col 0.800 0.678 0.596
+$script:hair     = Col 0.227 0.165 0.125
+$script:shoe     = Col 0.910 0.930 0.900
+$script:wallC    = Col 0.169 0.196 0.212
+$script:wallDk   = Col 0.220 0.251 0.271
+$script:chairC   = Col 0.220 0.251 0.271
+$script:chairDk  = Col 0.169 0.196 0.212
+$script:towelC   = Col 1.000 0.705 0.360
 
-# Relleno: el group tiene su propio transform identidad; rc.p ya es el centro absoluto.
+# Lottie corta el parseo de cada shape en la clave "ty": todo lo que vaya antes
+# se descarta. Por eso "ty" es la primera clave en TODOS los shapes (si no, la
+# elipse se queda sin tamano, el rect sin radio o el relleno sin color).
 function Filled([string]$name, $shape, [array]$color) {
   [ordered]@{
     ty = 'gr'; nm = $name; hd = $false
     it = @(
       $shape,
-      @{ ty = 'fl'; c = @{ a = 0; k = $color }; o = @{ a = 0; k = 100 }; r = 1; bm = 0; nm = 'relleno' },
-      @{ ty = 'tr'
+      [ordered]@{ ty = 'fl'; c = @{ a = 0; k = $color }; o = @{ a = 0; k = 100 }; r = 1; bm = 0; nm = 'relleno' },
+      [ordered]@{ ty = 'tr'
         p = @{ a = 0; k = @(0, 0) }; a = @{ a = 0; k = @(0, 0) }; s = @{ a = 0; k = @(100, 100) }
         r = @{ a = 0; k = 0 }; o = @{ a = 0; k = 100 }; sk = @{ a = 0; k = 0 }; sa = @{ a = 0; k = 0 }; nm = 'transform'
       }
@@ -41,12 +46,15 @@ function Filled([string]$name, $shape, [array]$color) {
   }
 }
 
+# Lottie corta el parseo del shape en la clave "ty": todo lo que vaya antes se
+# descarta. Por eso "ty" tiene que ser la primera clave del objeto (si no, la
+# elipse se queda sin tamano y el reproductor lanza NullPointerException).
 function Rect([double]$x, [double]$y, [double]$w, [double]$h, [double]$round) {
-  @{ ty = 'rc'; d = 1; s = @{ a = 0; k = @($w, $h) }; p = @{ a = 0; k = @($x, $y) }; r = @{ a = 0; k = $round }; nm = 'rect' }
+  [ordered]@{ ty = 'rc'; d = 1; s = @{ a = 0; k = @($w, $h) }; p = @{ a = 0; k = @($x, $y) }; r = @{ a = 0; k = $round }; nm = 'rect' }
 }
 
 function Ellipse([double]$x, [double]$y, [double]$w, [double]$h) {
-  @{ ty = 'el'; d = 1; s = @{ a = 0; k = @($w, $h) }; p = @{ a = 0; k = @($x, $y) }; nm = 'elipse' }
+  [ordered]@{ ty = 'el'; d = 1; s = @{ a = 0; k = @($w, $h) }; p = @{ a = 0; k = @($x, $y) }; nm = 'elipse' }
 }
 
 # Segmento entre dos puntos. El rectangulo se coloca en el centro absoluto y
@@ -56,13 +64,13 @@ function Limb([string]$name, [double]$x1, [double]$y1, [double]$x2, [double]$y2,
   $len = [math]::Sqrt($dx * $dx + $dy * $dy)
   $ang = [math]::Atan2($dy, $dx) * 180 / [math]::PI
   $mx = ($x1 + $x2) / 2; $my = ($y1 + $y2) / 2
-  $rc = @{ ty = 'rc'; d = 1; s = @{ a = 0; k = @($len, $th) }; p = @{ a = 0; k = @($mx, $my) }; r = @{ a = 0; k = $th / 2 }; nm = 'seg' }
+  $rc = [ordered]@{ ty = 'rc'; d = 1; s = @{ a = 0; k = @($len, $th) }; p = @{ a = 0; k = @($mx, $my) }; r = @{ a = 0; k = $th / 2 }; nm = 'seg' }
   [ordered]@{
     ty = 'gr'; nm = $name; hd = $false
     it = @(
       $rc,
-      @{ ty = 'fl'; c = @{ a = 0; k = $color }; o = @{ a = 0; k = 100 }; r = 1; bm = 0; nm = 'relleno' },
-      @{ ty = 'tr'
+      [ordered]@{ ty = 'fl'; c = @{ a = 0; k = $color }; o = @{ a = 0; k = 100 }; r = 1; bm = 0; nm = 'relleno' },
+      [ordered]@{ ty = 'tr'
         p = @{ a = 0; k = @($mx, $my) }; a = @{ a = 0; k = @($mx, $my) }; s = @{ a = 0; k = @(100, 100) }
         r = @{ a = 0; k = $ang }; o = @{ a = 0; k = 100 }; sk = @{ a = 0; k = 0 }; sa = @{ a = 0; k = 0 }; nm = 'transform'
       }
@@ -101,7 +109,7 @@ function MoveKeys([array]$frames, [array]$values) {
 # Capa con padre (parenting de Lottie): el hijo hereda la rotacion del padre.
 function ChildLayer([string]$name, [int]$ind, [int]$parent, [array]$shapeGroups, $r, [array]$pivot) {
   $l = ShapeLayer $name $ind $shapeGroups $r $pivot
-  $l['pr'] = $parent
+  $l['parent'] = $parent
   $l
 }
 
@@ -189,14 +197,14 @@ function LegChain([string]$name, [int]$ind, [array]$hip, [double]$l1, [double]$l
     (Limb 'pantorrilla' $knee0[0] $knee0[1] $ank0[0] $ank0[1] $calW $cCalf),
     (Limb 'pie' $ank0[0] $ank0[1] $toe0[0] $toe0[1] $footW $cShoe)
   ) (RotKeys $frames $calD) @($knee0[0], $knee0[1]) $op
-  $calf['pr'] = $ind
+  $calf['parent'] = $ind
   , @($thigh, $calf)
 }
 
-function Write-Anim([string]$outName, [int]$w, [int]$h, [int]$fr, [array]$layers) {
+function Write-Anim([string]$outName, [int]$w, [int]$h, [int]$fr, [array]$layers, [int]$op = 60) {
   $out = (Join-Path $repo 'app\src\main\assets\exercises\lottie\') + $outName + '.json'
   $anim = [ordered]@{
-    v = '5.7.4'; fr = $fr; ip = 0; op = 60; w = $w; h = $h
+    v = '5.7.4'; fr = $fr; ip = 0; op = $op; w = $w; h = $h
     nm = $outName; ddd = 0; assets = @()
     layers = $layers; markers = @()
     meta = @{ g = 'FitCasa' }
