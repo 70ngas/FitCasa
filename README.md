@@ -108,9 +108,17 @@ Queda en `app/build/outputs/apk/debug/app-debug.apk`. Para instalarlo en el tel�
 
 > Cada quien compila con su propia firma: si no tienes keystore de depuración, Android Studio/Gradle genera uno automáticamente. La app de ejemplo se firma con `debug.keystore` incluido en la configuración; puedes eliminar la línea `signingConfig = signingConfigs.getByName("debugConfig")` del bloque `debug` de `app/build.gradle.kts` para usar el keystore por defecto de tu máquina.
 
+### Actualizaciones
+
+La app se actualiza desde GitHub Releases: en **Ajustes → Actualizaciones** compara su versión con la del último release publicado, descarga el APK y abre el instalador de Android.
+
+- La primera vez hay que permitir "instalar apps desconocidas" para FitCasa; después es un solo toque.
+- Solo funciona si el APK nuevo va firmado con la misma clave que el instalado. Si cambias de firma, hay que desinstalar y se pierden los datos locales.
+- Al subir una etiqueta `v*`, el workflow `.github/workflows/release.yml` compila el APK y deja un release en borrador para revisarlo antes de publicarlo.
+
 ## Sin servicios externos
 
-La app **no usa Firebase, ni cuentas, ni claves de API**: todo funciona en el teléfono y sin conexión (rutinas, animaciones, voz, historial). Ni siquiera declara el permiso de INTERNET; la única parte que usa la red es la app de voz del sistema cuando descargas voces en español.
+La app **no usa Firebase, ni cuentas, ni claves de API**: todo funciona en el teléfono y sin conexión (rutinas, animaciones, voz, historial). El único uso de red propio es el actualizador, que consulta el último release en GitHub cuando abres Ajustes; el resto de la red viene de la app de voz del sistema cuando descargas voces en español.
 
 ## Estructura
 

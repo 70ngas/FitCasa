@@ -275,4 +275,19 @@
     <string name="cue_mode_beeps">Solo pitidos</string>
     <string name="cue_mode_both">Ambos</string>
     <string name="cue_mode_none">Silencio</string>
+
+    <!-- Actualizaciones -->
+    <string name="update_title">Actualizaciones</string>
+    <string name="update_installed">Versión instalada %1$s</string>
+    <string name="update_status_checking"> · comprobando…</string>
+    <string name="update_status_uptodate"> · al día</string>
+    <string name="update_status_available"> · %1$s disponible</string>
+    <string name="update_status_downloading"> · descargando %1$d%%</string>
+    <string name="update_status_ready"> · lista para instalar</string>
+    <string name="update_status_failed"> · no se pudo comprobar</string>
+    <string name="update_check">Buscar actualizaciones</string>
+    <string name="update_install">Instalar %1$s</string>
+    <string name="update_install_now">Instalar ahora</string>
+    <string name="update_permission">Permite a FitCasa instalar apps desconocidas y vuelve a pulsar Instalar.</string>
+    <string name="update_error">No se pudo actualizar: %1$s</string>
 </resources>

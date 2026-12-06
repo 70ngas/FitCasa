@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -25,14 +26,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -44,7 +48,10 @@ import com.example.data.model.UserProfile
 import com.example.ui.displayName
 import com.example.ui.rememberAppLocale
 import com.example.util.AppLanguage
+import com.example.util.AppUpdater
+import java.io.File
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /**
  * Hoja de perfil desde Inicio. Peso, estatura, edad y sexo alimentan la
@@ -241,7 +248,161 @@ fun ProfileSheet(
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(16.dp))
+
+            UpdateSection()
         }
+    }
+}
+
+/** Estado del bloque de actualizaciones dentro de la hoja de ajustes. */
+private sealed interface UpdateUiState {
+    data object Checking : UpdateUiState
+    data object UpToDate : UpdateUiState
+    data class Available(val update: AppUpdater.Update) : UpdateUiState
+    data class Downloading(val percent: Int) : UpdateUiState
+    data class Ready(val versionName: String, val file: File) : UpdateUiState
+    data class NeedsPermission(val update: AppUpdater.Update) : UpdateUiState
+    data class Failed(val message: String) : UpdateUiState
+}
+
+/**
+ * Comprueba si hay una versión nueva en GitHub y, si la hay, descarga el APK
+ * y abre el instalador del sistema. Android siempre pide confirmación al
+ * usuario: la app no puede instalarse sola.
+ */
+@Composable
+private fun UpdateSection() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var state by remember { mutableStateOf<UpdateUiState>(UpdateUiState.Checking) }
+
+    fun check() {
+        state = UpdateUiState.Checking
+        scope.launch {
+            state = when (val result = AppUpdater.check()) {
+                is AppUpdater.CheckResult.Available -> UpdateUiState.Available(result.update)
+                AppUpdater.CheckResult.UpToDate -> UpdateUiState.UpToDate
+                is AppUpdater.CheckResult.Failed -> UpdateUiState.Failed(result.message)
+            }
+        }
+    }
+
+    fun install(update: AppUpdater.Update) {
+        if (!AppUpdater.canInstall(context)) {
+            AppUpdater.openInstallPermission(context)
+            state = UpdateUiState.NeedsPermission(update)
+            return
+        }
+        scope.launch {
+            state = UpdateUiState.Downloading(0)
+            AppUpdater.download(context, update) { percent ->
+                state = UpdateUiState.Downloading(percent)
+            }.onSuccess { file ->
+                state = UpdateUiState.Ready(update.versionName, file)
+                runCatching { AppUpdater.install(context, file) }
+                    .onFailure { state = UpdateUiState.Failed(it.message ?: "") }
+            }.onFailure { error ->
+                state = UpdateUiState.Failed(error.message ?: "")
+            }
+        }
+    }
+
+    LaunchedEffect(Unit) { check() }
+
+    val statusText = when (val current = state) {
+        UpdateUiState.Checking -> stringResource(R.string.update_status_checking)
+        UpdateUiState.UpToDate -> stringResource(R.string.update_status_uptodate)
+        is UpdateUiState.Available ->
+            stringResource(R.string.update_status_available, current.update.versionName)
+        is UpdateUiState.Downloading ->
+            stringResource(R.string.update_status_downloading, current.percent)
+        is UpdateUiState.Ready -> stringResource(R.string.update_status_ready)
+        is UpdateUiState.NeedsPermission ->
+            stringResource(R.string.update_status_available, current.update.versionName)
+        is UpdateUiState.Failed -> stringResource(R.string.update_status_failed)
+    }
+
+    Text(
+        text = stringResource(R.string.update_title),
+        fontSize = 14.sp,
+        fontWeight = FontWeight.Medium,
+        color = MaterialTheme.colorScheme.onSurface
+    )
+    Text(
+        text = stringResource(R.string.update_installed, AppUpdater.installedVersion) + statusText,
+        fontSize = 12.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.testTag("update_status")
+    )
+
+    val busy = state is UpdateUiState.Checking || state is UpdateUiState.Downloading
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.padding(top = 8.dp)
+    ) {
+        when (val current = state) {
+            is UpdateUiState.Available -> Button(
+                onClick = { install(current.update) },
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.testTag("update_install_btn")
+            ) {
+                Text(
+                    text = stringResource(R.string.update_install, current.update.versionName),
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            is UpdateUiState.NeedsPermission -> Button(
+                onClick = { install(current.update) },
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.testTag("update_install_btn")
+            ) {
+                Text(stringResource(R.string.update_install_now), fontWeight = FontWeight.Bold)
+            }
+
+            is UpdateUiState.Ready -> Button(
+                onClick = {
+                    runCatching { AppUpdater.install(context, current.file) }
+                        .onFailure { state = UpdateUiState.Failed(it.message ?: "") }
+                },
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.testTag("update_install_btn")
+            ) {
+                Text(stringResource(R.string.update_install_now), fontWeight = FontWeight.Bold)
+            }
+
+            else -> Button(
+                onClick = { check() },
+                enabled = !busy,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.testTag("update_check_btn")
+            ) {
+                Text(stringResource(R.string.update_check), fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+
+    when (val current = state) {
+        is UpdateUiState.NeedsPermission -> Text(
+            text = stringResource(R.string.update_permission),
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 6.dp)
+        )
+
+        is UpdateUiState.Failed -> Text(
+            text = stringResource(R.string.update_error, current.message),
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.padding(top = 6.dp)
+        )
+
+        else -> Unit
     }
 }
 

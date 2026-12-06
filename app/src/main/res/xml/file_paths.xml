@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Rutas que el actualizador comparte con el instalador del sistema.
+    El APK se descarga en cache/updates y se sirve por FileProvider.
+-->
+<paths>
+    <cache-path name="updates" path="updates/" />
+</paths>
