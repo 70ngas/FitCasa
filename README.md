@@ -8,6 +8,8 @@
 
 App Android de entrenamiento en casa **sin equipamiento**: rutinas por zona del cuerpo, nivel y tiempo disponible, temporizador con descansos, demostraciones de técnica y seguimiento local del progreso.
 
+**Actualizaciones en la app:** en **Ajustes → Actualizaciones**, FitCasa avisa cuando hay una versión nueva en GitHub, descarga el APK y abre el instalador. Sin tienda y sin cuenta.
+
 Descarga el último APK desde [Releases](https://github.com/70ngas/FitCasa/releases).
 
 ## Novedades — Rediseño carbón-lima
@@ -30,6 +32,7 @@ FitCasa is a home workout app for Android with **no equipment and no account**: 
 - **Active workout**: circular timer, skippable rests, vibration, screen kept on and a voice coach that speaks the app language.
 - **Progress**: local history (Room), no sign-up, sessions can be deleted.
 - **Languages**: English and Spanish. Switch inside the app from the profile icon (System / Español / English); on Android 13+ it also appears in the system language settings.
+- **Updates**: in Settings → Updates, FitCasa checks GitHub Releases for a new version, downloads the APK and opens the Android installer — no store, no account.
 
 Download the latest APK from [Releases](https://github.com/70ngas/FitCasa/releases).
 
@@ -54,6 +57,7 @@ Download the latest APK from [Releases](https://github.com/70ngas/FitCasa/releas
 - **Rutinas**: configuración en 3 pasos (zona, intensidad y duración), generación del plan y lista de ejercicios con instrucciones.
 - **Entrenamiento activo**: cronómetro circular, descansos con opción de saltar o añadir 20 s, vibración, pantalla siempre encendida y entrenador por voz.
 - **Progreso**: historial local con Room (sin registro ni cuenta) y borrado de sesiones.
+- **Actualizaciones**: en Ajustes → Actualizaciones, la app compara su versión con el último release de GitHub, descarga el APK y abre el instalador.
 
 ## Catálogo de ejercicios
 
