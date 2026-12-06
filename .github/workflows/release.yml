@@ -5,6 +5,10 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Etiqueta a publicar (por ejemplo v0.8.2)
+        required: true
 
 permissions:
   contents: write
@@ -22,9 +26,6 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -41,6 +42,8 @@ jobs:
           fi
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > debug.keystore
 
+      # La imagen ubuntu-latest ya trae el SDK de Android con las licencias
+      # aceptadas; Gradle descarga las plataformas que falten.
       - name: Compilar APK
         run: ./gradlew assembleDebug --no-daemon --console=plain
 
@@ -52,12 +55,12 @@ jobs:
       - name: Publicar release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
-          name: FitCasa ${{ github.ref_name }}
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: FitCasa ${{ inputs.tag || github.ref_name }}
           draft: true
           files: dist/FitCasa-debug.apk
           body: |
-            APK de FitCasa ${{ github.ref_name }}.
+            APK de FitCasa ${{ inputs.tag || github.ref_name }}.
 
             Si ya tienes FitCasa instalada, abre Ajustes > Actualizaciones y pulsa
             Instalar: la app descarga este APK y abre el instalador de Android.
