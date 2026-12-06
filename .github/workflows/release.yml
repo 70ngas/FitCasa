@@ -45,7 +45,9 @@ jobs:
       # La imagen ubuntu-latest ya trae el SDK de Android con las licencias
       # aceptadas; Gradle descarga las plataformas que falten.
       - name: Compilar APK
-        run: ./gradlew assembleDebug --no-daemon --console=plain
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --console=plain
 
       - name: Preparar artefacto
         run: |
