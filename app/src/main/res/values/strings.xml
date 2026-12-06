@@ -282,12 +282,12 @@
     <!-- Updates -->
     <string name="update_title">Updates</string>
     <string name="update_installed">Installed version %1$s</string>
-    <string name="update_status_checking"> · checking…</string>
-    <string name="update_status_uptodate"> · up to date</string>
-    <string name="update_status_available"> · %1$s available</string>
-    <string name="update_status_downloading"> · downloading %1$d%%</string>
-    <string name="update_status_ready"> · ready to install</string>
-    <string name="update_status_failed"> · could not check</string>
+    <string name="update_status_checking">checking…</string>
+    <string name="update_status_uptodate">up to date</string>
+    <string name="update_status_available">%1$s available</string>
+    <string name="update_status_downloading">downloading %1$d%%</string>
+    <string name="update_status_ready">ready to install</string>
+    <string name="update_status_failed">could not check</string>
     <string name="update_check">Check for updates</string>
     <string name="update_install">Install %1$s</string>
     <string name="update_install_now">Install now</string>
