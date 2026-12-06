@@ -333,7 +333,8 @@ private fun UpdateSection() {
         color = MaterialTheme.colorScheme.onSurface
     )
     Text(
-        text = stringResource(R.string.update_installed, AppUpdater.installedVersion) + statusText,
+        text = stringResource(R.string.update_installed, AppUpdater.installedVersion) +
+            " · " + statusText,
         fontSize = 12.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.testTag("update_status")
