@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # El APK se firma con la misma clave que la app ya instalada; si cambia,
+      # Android rechaza la actualización. La clave viaja en un secret.
+      - name: Keystore de depuración
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "Falta el secret DEBUG_KEYSTORE_BASE64" >&2
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > debug.keystore
+
+      - name: Compilar APK
+        run: ./gradlew assembleDebug --no-daemon --console=plain
+
+      - name: Preparar artefacto
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/FitCasa-debug.apk
+
+      - name: Publicar release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: FitCasa ${{ github.ref_name }}
+          draft: true
+          files: dist/FitCasa-debug.apk
+          body: |
+            APK de FitCasa ${{ github.ref_name }}.
+
+            Si ya tienes FitCasa instalada, abre Ajustes > Actualizaciones y pulsa
+            Instalar: la app descarga este APK y abre el instalador de Android.
