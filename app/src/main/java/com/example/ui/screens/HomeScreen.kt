@@ -301,7 +301,10 @@ fun HomeScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.weight(1f)
+                        ) {
                             Icon(
                                 imageVector = Icons.Default.Schedule,
                                 contentDescription = null,
@@ -327,7 +330,9 @@ fun HomeScreen(
                                 contentColor = MaterialTheme.colorScheme.onPrimary
                             ),
                             shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.testTag("start_quick_workout_btn")
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("start_quick_workout_btn")
                         ) {
                             Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
                             Spacer(modifier = Modifier.width(4.dp))
