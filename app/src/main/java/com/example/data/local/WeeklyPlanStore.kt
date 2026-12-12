@@ -28,7 +28,8 @@ class WeeklyPlanStore(context: Context) {
             minutesPerSession = prefs.getInt(KEY_MINUTES, 15),
             intensity = IntensityLevel.fromId(prefs.getString(KEY_INTENSITY, null))
                 ?: IntensityLevel.PRINCIPIANTE,
-            zonesByDay = zones.ifEmpty { WeeklyPlan.assignZones(days) }
+            zonesByDay = zones.ifEmpty { WeeklyPlan.assignZones(days) },
+            reminderHour = prefs.getInt(KEY_REMINDER_HOUR, 18)
         )
     }
 
@@ -41,6 +42,7 @@ class WeeklyPlanStore(context: Context) {
                 KEY_ZONES,
                 plan.zonesByDay.entries.joinToString(",") { "${it.key}:${it.value.id}" }
             )
+            .putInt(KEY_REMINDER_HOUR, plan.reminderHour)
             .apply()
     }
 
@@ -50,5 +52,6 @@ class WeeklyPlanStore(context: Context) {
         const val KEY_MINUTES = "minutes"
         const val KEY_INTENSITY = "intensity"
         const val KEY_ZONES = "zones"
+        const val KEY_REMINDER_HOUR = "reminder_hour"
     }
 }
