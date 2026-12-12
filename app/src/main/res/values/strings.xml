@@ -34,6 +34,7 @@
     <string name="home_surprise_title">Surprise mode</string>
     <string name="home_surprise_desc">Roll the dice: a random routine that skips yesterday\'s muscle group and stays near your level.</string>
     <string name="home_surprise_roll">Roll the dice</string>
+    <string name="home_surprise_any">Any level</string>
     <string name="home_surprise_reroll">Roll again</string>
     <string name="home_surprise_meta">%1$s • %2$d min • %3$d exercises</string>
     <string name="home_start">Train</string>
