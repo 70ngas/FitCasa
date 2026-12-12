@@ -32,7 +32,7 @@
     <string name="home_quick_desc">10 intense minutes to recharge your energy with no weights or machines.</string>
     <string name="home_quick_meta">10 min • Beginner</string>
     <string name="home_surprise_title">Surprise mode</string>
-    <string name="home_surprise_desc">Roll the dice: a random routine that skips yesterday\'s muscle group and stays near your level.</string>
+    <string name="home_surprise_desc">Roll the dice: a random routine that skips your last muscle group. Pick a level or let the dice decide.</string>
     <string name="home_surprise_roll">Roll the dice</string>
     <string name="home_surprise_any">Any level</string>
     <string name="home_surprise_reroll">Roll again</string>
