@@ -92,6 +92,7 @@ fun HomeScreen(
     onRollSurprise: (IntensityLevel?) -> Unit,
     onStartSurprise: () -> Unit,
     weeklyPlan: WeeklyPlan?,
+    availableUpdateVersion: String? = null,
     adaptedIntensity: IntensityLevel,
     onSaveWeeklyPlan: (Set<Int>, Int, IntensityLevel, Int) -> Unit,
     onStartTodayPlan: () -> Unit,
@@ -241,6 +242,44 @@ fun HomeScreen(
                             label = stringResource(R.string.home_stat_sessions),
                             value = "${recentWorkouts.size}",
                             modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+            }
+        }
+
+        // Aviso de version nueva: visible sin entrar en el perfil
+        if (availableUpdateVersion != null) {
+            item {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 6.dp)
+                        .clickable { onOpenProfile() }
+                        .testTag("update_banner"),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primary
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(
+                                R.string.home_update_available,
+                                availableUpdateVersion
+                            ),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            imageVector = Icons.Default.ChevronRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimary
                         )
                     }
                 }
