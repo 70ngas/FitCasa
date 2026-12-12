@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.local.WorkoutEntity
 import com.example.data.model.IntensityLevel
+import com.example.data.model.WeeklyPlan
 import com.example.data.model.WorkoutPlan
 import com.example.ui.components.WeeklyCaloriesChart
 import com.example.ui.displayTitle
@@ -86,10 +87,25 @@ fun HomeScreen(
     surprisePlan: WorkoutPlan?,
     onRollSurprise: (IntensityLevel?) -> Unit,
     onStartSurprise: () -> Unit,
+    weeklyPlan: WeeklyPlan?,
+    onSaveWeeklyPlan: (Set<Int>, Int, IntensityLevel) -> Unit,
+    onStartTodayPlan: () -> Unit,
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showSurpriseDialog by remember { mutableStateOf(false) }
+    var showWeeklyPlanDialog by remember { mutableStateOf(false) }
+
+    if (showWeeklyPlanDialog) {
+        WeeklyPlanDialog(
+            current = weeklyPlan,
+            onSave = { days, minutes, intensity ->
+                onSaveWeeklyPlan(days, minutes, intensity)
+                showWeeklyPlanDialog = false
+            },
+            onDismiss = { showWeeklyPlanDialog = false }
+        )
+    }
 
     if (showSurpriseDialog) {
         SurpriseDialog(
@@ -365,6 +381,15 @@ fun HomeScreen(
                     )
                 }
             }
+        }
+
+        // Plan semanal: la semana de un vistazo, hoy destacado
+        item {
+            WeeklyPlanCard(
+                plan = weeklyPlan,
+                onCreateOrEdit = { showWeeklyPlanDialog = true },
+                onStartToday = onStartTodayPlan
+            )
         }
 
         // Section: Gráfico semanal de kilocalorías (tipo fitness)
@@ -822,5 +847,286 @@ private fun IntensityChoiceChip(
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 9.dp)
         )
+    }
+}
+
+@Composable
+private fun WeeklyPlanCard(
+    plan: WeeklyPlan?,
+    onCreateOrEdit: () -> Unit,
+    onStartToday: () -> Unit
+) {
+    val today = WeeklyPlan.todayWeekday()
+    val todayZone = plan?.zoneFor(today)
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 6.dp)
+            .testTag("weekly_plan_card"),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text(
+                text = stringResource(R.string.home_week_title),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Black,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            if (plan == null) {
+                Text(
+                    text = stringResource(R.string.home_week_desc),
+                    fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                    lineHeight = 18.sp,
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Button(
+                    onClick = onCreateOrEdit,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.testTag("create_weekly_plan_btn")
+                ) {
+                    Text(stringResource(R.string.home_week_create), fontWeight = FontWeight.Bold)
+                }
+            } else {
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    val letters = stringResource(R.string.home_week_letters).split(",")
+                    for (day in 1..7) {
+                        val isTraining = day in plan.trainingDays
+                        val isToday = day == today
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(CircleShape)
+                                    .background(
+                                        when {
+                                            isToday && isTraining -> MaterialTheme.colorScheme.primary
+                                            isTraining -> MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
+                                            else -> Color.Transparent
+                                        }
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = letters.getOrNull(day - 1) ?: "",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Black,
+                                    color = when {
+                                        isToday && isTraining -> MaterialTheme.colorScheme.onPrimary
+                                        isTraining -> MaterialTheme.colorScheme.onSurface
+                                        else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
+                                    }
+                                )
+                            }
+                            if (isToday) {
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .size(6.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary)
+                                )
+                            }
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = if (todayZone != null) {
+                        stringResource(
+                            R.string.home_week_today,
+                            stringResource(todayZone.nameRes),
+                            plan.minutesPerSession
+                        )
+                    } else {
+                        stringResource(R.string.home_week_rest)
+                    },
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = onCreateOrEdit,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.testTag("edit_weekly_plan_btn")
+                    ) {
+                        Text(stringResource(R.string.home_week_edit), fontWeight = FontWeight.Bold)
+                    }
+                    if (todayZone != null) {
+                        Button(
+                            onClick = onStartToday,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.testTag("start_today_plan_btn")
+                        ) {
+                            Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Ventana de planificación: días de la semana, minutos por sesión e
+ * intensidad. Al guardar, la app reparte las zonas sin repetir músculo
+ * en días seguidos.
+ */
+@Composable
+private fun WeeklyPlanDialog(
+    current: WeeklyPlan?,
+    onSave: (Set<Int>, Int, IntensityLevel) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var days by remember {
+        mutableStateOf(current?.trainingDays ?: setOf(1, 3, 5))
+    }
+    var minutes by remember {
+        mutableIntStateOf(current?.minutesPerSession ?: 15)
+    }
+    var intensity by remember {
+        mutableStateOf(current?.intensity ?: IntensityLevel.PRINCIPIANTE)
+    }
+    val letters = stringResource(R.string.home_week_letters).split(",")
+
+    Dialog(onDismissRequest = onDismiss) {
+        Card(
+            shape = RoundedCornerShape(26.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("weekly_plan_dialog")
+        ) {
+            Column(modifier = Modifier.padding(24.dp)) {
+                Text(
+                    text = stringResource(R.string.home_week_title),
+                    fontSize = 21.sp,
+                    fontWeight = FontWeight.Black,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = stringResource(R.string.home_week_days),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    for (day in 1..7) {
+                        val selected = day in days
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (selected) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.background
+                                )
+                                .clickable {
+                                    days = if (selected) days - day else days + day
+                                }
+                                .testTag("week_day_$day"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = letters.getOrNull(day - 1) ?: "",
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Black,
+                                color = if (selected) MaterialTheme.colorScheme.onPrimary
+                                else MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(18.dp))
+                Text(
+                    text = stringResource(R.string.home_week_minutes),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(10, 15, 20, 30).forEach { option ->
+                        IntensityChoiceChip(
+                            label = stringResource(R.string.home_week_minutes_value, option),
+                            selected = minutes == option,
+                            onClick = { minutes = option },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(18.dp))
+                Text(
+                    text = stringResource(R.string.home_week_intensity),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    IntensityLevel.values().forEach { level ->
+                        IntensityChoiceChip(
+                            label = stringResource(level.nameRes),
+                            selected = intensity == level,
+                            onClick = { intensity = level },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(22.dp))
+                Button(
+                    onClick = { onSave(days, minutes, intensity) },
+                    enabled = days.isNotEmpty(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    ),
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .testTag("save_weekly_plan_btn")
+                ) {
+                    Text(
+                        stringResource(R.string.home_week_save),
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Black
+                    )
+                }
+            }
+        }
     }
 }
