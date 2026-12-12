@@ -112,7 +112,7 @@ class WorkoutRepository(
         }
 
         // Bloque de calentamiento común, en orden fijo, antes del trabajo principal.
-        val warmUp = ExerciseCatalog.warmUpExercises
+        val warmUp = ExerciseCatalog.warmUpFor(bodyPart)
 
         // Gasto calórico (Opción A): valores MET calibrados por ejercicio.
         // Solo el trabajo principal; el calentamiento de movilidad aporta muy
