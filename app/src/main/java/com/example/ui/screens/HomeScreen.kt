@@ -322,7 +322,7 @@ fun HomeScreen(
                                 containerColor = MaterialTheme.colorScheme.primary,
                                 contentColor = MaterialTheme.colorScheme.onPrimary
                             ),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.testTag("start_quick_workout_btn")
                         ) {
                             Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
@@ -722,7 +722,10 @@ private fun SurpriseDialog(
                             },
                             enabled = !rolling,
                             shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.testTag("reroll_surprise_btn")
+                            modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("reroll_surprise_btn")
                         ) {
                             Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
@@ -736,7 +739,10 @@ private fun SurpriseDialog(
                                 contentColor = MaterialTheme.colorScheme.onPrimary
                             ),
                             shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.testTag("start_surprise_btn")
+                            modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("start_surprise_btn")
                         ) {
                             Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
                             Spacer(modifier = Modifier.width(4.dp))
@@ -826,7 +832,7 @@ private fun IntensityChoiceChip(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        shape = RoundedCornerShape(999.dp),
+        shape = RoundedCornerShape(14.dp),
         color = if (selected) MaterialTheme.colorScheme.primary
         else MaterialTheme.colorScheme.background,
         border = BorderStroke(
@@ -834,18 +840,20 @@ private fun IntensityChoiceChip(
             if (selected) MaterialTheme.colorScheme.primary
             else MaterialTheme.colorScheme.outline
         ),
-        modifier = modifier.clickable { onClick() }
+        modifier = modifier
+            .height(44.dp)
+            .clickable { onClick() }
     ) {
         Text(
             text = label,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             color = if (selected) MaterialTheme.colorScheme.onPrimary
             else MaterialTheme.colorScheme.onSurface,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 9.dp)
+                .padding(horizontal = 8.dp, vertical = 12.dp)
         )
     }
 }
@@ -892,8 +900,11 @@ private fun WeeklyPlanCard(
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary
                     ),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.testTag("create_weekly_plan_btn")
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("create_weekly_plan_btn")
                 ) {
                     Text(stringResource(R.string.home_week_create), fontWeight = FontWeight.Bold)
                 }
@@ -962,13 +973,16 @@ private fun WeeklyPlanCard(
                 Spacer(modifier = Modifier.height(12.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     androidx.compose.material3.OutlinedButton(
                         onClick = onCreateOrEdit,
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.testTag("edit_weekly_plan_btn")
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("edit_weekly_plan_btn")
                     ) {
                         Text(stringResource(R.string.home_week_edit), fontWeight = FontWeight.Bold)
                     }
@@ -979,8 +993,11 @@ private fun WeeklyPlanCard(
                                 containerColor = MaterialTheme.colorScheme.primary,
                                 contentColor = MaterialTheme.colorScheme.onPrimary
                             ),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.testTag("start_today_plan_btn")
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("start_today_plan_btn")
                         ) {
                             Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
                             Spacer(modifier = Modifier.width(4.dp))
