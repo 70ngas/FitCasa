@@ -41,7 +41,19 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.window.Dialog
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,6 +89,20 @@ fun HomeScreen(
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var showSurpriseDialog by remember { mutableStateOf(false) }
+
+    if (showSurpriseDialog) {
+        SurpriseDialog(
+            plan = surprisePlan,
+            onRoll = onRollSurprise,
+            onStart = {
+                showSurpriseDialog = false
+                onStartSurprise()
+            },
+            onDismiss = { showSurpriseDialog = false }
+        )
+    }
+
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -292,102 +318,51 @@ fun HomeScreen(
             }
         }
 
-        // Modo sorpresa: rutina al azar con criterio, en vista previa
+        // Modo sorpresa: entrada que abre la ventana del dado
         item {
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp, vertical = 6.dp)
+                    .clickable { showSurpriseDialog = true }
                     .testTag("surprise_card"),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
+                    containerColor = MaterialTheme.colorScheme.primary
                 ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
             ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.Casino,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
+                Row(
+                    modifier = Modifier.padding(20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Casino,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(36.dp)
+                    )
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(R.string.home_surprise_title),
-                            fontSize = 18.sp,
+                            fontSize = 19.sp,
                             fontWeight = FontWeight.Black,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
-                    }
-                    Text(
-                        text = stringResource(R.string.home_surprise_desc),
-                        fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                        lineHeight = 18.sp,
-                        modifier = Modifier.padding(vertical = 4.dp)
-                    )
-                    if (surprisePlan == null) {
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Button(
-                            onClick = onRollSurprise,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
-                            ),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.testTag("roll_surprise_btn")
-                        ) {
-                            Icon(Icons.Default.Casino, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.home_surprise_roll), fontWeight = FontWeight.Bold)
-                        }
-                    } else {
-                        Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = stringResource(
-                                R.string.home_surprise_meta,
-                                stringResource(surprisePlan.bodyPart.nameRes),
-                                stringResource(surprisePlan.intensity.nameRes),
-                                surprisePlan.targetDurationMinutes,
-                                surprisePlan.exercises.size
-                            ),
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            text = stringResource(R.string.home_surprise_desc),
+                            fontSize = 13.sp,
+                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f),
+                            lineHeight = 17.sp
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            androidx.compose.material3.OutlinedButton(
-                                onClick = onRollSurprise,
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.testTag("reroll_surprise_btn")
-                            ) {
-                                Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(stringResource(R.string.home_surprise_reroll), fontWeight = FontWeight.Bold)
-                            }
-                            Button(
-                                onClick = onStartSurprise,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.primary,
-                                    contentColor = MaterialTheme.colorScheme.onPrimary
-                                ),
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.testTag("start_surprise_btn")
-                            ) {
-                                Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
-                            }
-                        }
                     }
+                    Icon(
+                        imageVector = Icons.Default.ChevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(26.dp)
+                    )
                 }
             }
         }
@@ -573,6 +548,211 @@ fun RecentWorkoutItem(record: WorkoutEntity) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
+            }
+        }
+    }
+}
+
+/**
+ * Ventana del modo sorpresa: un dado grande que rueda al tirar y luego
+ * revela la rutina generada. Tirar de nuevo o empezar; nada arranca
+ * sin el toque del usuario.
+ */
+@Composable
+private fun SurpriseDialog(
+    plan: WorkoutPlan?,
+    onRoll: () -> Unit,
+    onStart: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    var rolling by remember { mutableStateOf(false) }
+    var face by remember { mutableIntStateOf(5) }
+    var revealed by remember { mutableStateOf(false) }
+
+    LaunchedEffect(rolling) {
+        if (rolling) {
+            val end = System.currentTimeMillis() + 900
+            while (System.currentTimeMillis() < end) {
+                face = (1..6).random()
+                delay(80)
+            }
+            rolling = false
+            revealed = true
+        }
+    }
+
+    val diceScale by animateFloatAsState(
+        targetValue = if (rolling) 1.12f else 1f,
+        animationSpec = tween(160),
+        label = "dice_scale"
+    )
+    val diceRotation by animateFloatAsState(
+        targetValue = if (rolling) 14f else 0f,
+        animationSpec = tween(160),
+        label = "dice_rotation"
+    )
+
+    Dialog(onDismissRequest = onDismiss) {
+        Card(
+            shape = RoundedCornerShape(26.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("surprise_dialog")
+        ) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = stringResource(R.string.home_surprise_title),
+                    fontSize = 21.sp,
+                    fontWeight = FontWeight.Black,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(18.dp))
+                DiceFace(
+                    face = face,
+                    modifier = Modifier
+                        .size(118.dp)
+                        .scale(diceScale)
+                        .rotate(diceRotation)
+                )
+                Spacer(modifier = Modifier.height(18.dp))
+                if (revealed && plan != null && !rolling) {
+                    Text(
+                        text = stringResource(plan.bodyPart.nameRes),
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Black,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.home_surprise_meta,
+                            stringResource(plan.intensity.nameRes),
+                            plan.targetDurationMinutes,
+                            plan.exercises.size
+                        ),
+                        fontSize = 14.sp,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                } else {
+                    Text(
+                        text = stringResource(R.string.home_surprise_desc),
+                        fontSize = 14.sp,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                        lineHeight = 19.sp
+                    )
+                }
+                Spacer(modifier = Modifier.height(22.dp))
+                if (revealed && plan != null) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = {
+                                revealed = false
+                                onRoll()
+                                rolling = true
+                            },
+                            enabled = !rolling,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.testTag("reroll_surprise_btn")
+                        ) {
+                            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.home_surprise_reroll), fontWeight = FontWeight.Bold)
+                        }
+                        Button(
+                            onClick = onStart,
+                            enabled = !rolling,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            ),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.testTag("start_surprise_btn")
+                        ) {
+                            Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                } else {
+                    Button(
+                        onClick = {
+                            onRoll()
+                            rolling = true
+                        },
+                        enabled = !rolling,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .testTag("roll_surprise_btn")
+                    ) {
+                        Icon(Icons.Default.Casino, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            stringResource(R.string.home_surprise_roll),
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Black
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Cara de dado dibujada con puntos, en carbón y lima. */
+@Composable
+private fun DiceFace(face: Int, modifier: Modifier = Modifier) {
+    val positions = when (face) {
+        1 -> listOf(4)
+        2 -> listOf(0, 8)
+        3 -> listOf(0, 4, 8)
+        4 -> listOf(0, 2, 6, 8)
+        5 -> listOf(0, 2, 4, 6, 8)
+        else -> listOf(0, 2, 3, 5, 6, 8)
+    }
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.background,
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+        modifier = modifier
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            for (row in 0..2) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    for (col in 0..2) {
+                        val index = row * 3 + col
+                        Box(
+                            modifier = Modifier
+                                .size(20.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (index in positions) MaterialTheme.colorScheme.primary
+                                    else Color.Transparent
+                                )
+                        )
+                    }
+                }
             }
         }
     }
