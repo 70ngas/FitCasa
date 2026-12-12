@@ -34,6 +34,10 @@ class WorkoutRepository(
         return workoutDao.insertWorkout(record)
     }
 
+    suspend fun updateEffort(id: Long, effort: String) {
+        workoutDao.updateEffort(id, effort)
+    }
+
     suspend fun deleteWorkout(id: Long) {
         workoutDao.deleteWorkout(id)
     }

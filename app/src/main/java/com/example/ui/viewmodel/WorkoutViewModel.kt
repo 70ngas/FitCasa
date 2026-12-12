@@ -298,7 +298,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
     fun startRecommendedWorkout() {
         val plan = repository.generateWorkoutPlan(
             bodyPart = BodyPart.CUERPO_COMPLETO,
-            intensity = IntensityLevel.PRINCIPIANTE,
+            intensity = adaptedIntensity(),
             targetDurationMinutes = RECOMMENDED_DURATION_MINUTES,
             profile = _profile.value
         )
@@ -467,6 +467,37 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    private var lastSavedWorkoutId: Long = 0L
+
+    /** Marca cómo resultó la sesión recién guardada: "facil", "bien" o "duro". */
+    fun markLastWorkoutEffort(effort: String) {
+        val id = lastSavedWorkoutId
+        if (id <= 0L) return
+        viewModelScope.launch { repository.updateEffort(id, effort) }
+    }
+
+    /**
+     * Nivel adaptado a partir de cómo resultaron las últimas sesiones:
+     * dos «fácil» seguidos suben un nivel, un «duro» lo baja, «bien» lo
+     * mantiene. Sin datos, el último nivel usado o Principiante.
+     */
+    fun adaptedIntensity(): IntensityLevel {
+        val history = workoutHistory.value
+        val last = history.firstOrNull() ?: return IntensityLevel.PRINCIPIANTE
+        val base = IntensityLevel.fromId(last.intensityId) ?: IntensityLevel.PRINCIPIANTE
+        val marked = history.filter { it.effort != null }
+        val lastTwoEasy = marked.take(2).let {
+            it.size == 2 && it.all { record -> record.effort == "facil" }
+        }
+        return when {
+            lastTwoEasy -> IntensityLevel.values()
+                .getOrElse(base.ordinal + 1) { base }
+            marked.firstOrNull()?.effort == "duro" -> IntensityLevel.values()
+                .getOrElse(base.ordinal - 1) { base }
+            else -> base
+        }
+    }
+
     private fun finishWorkout(state: ActiveWorkoutUiState, totalSeconds: Int, completedExercises: Int) {
         timerJob?.cancel()
         vibrateTriple()
@@ -493,7 +524,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         )
 
         viewModelScope.launch {
-            repository.saveWorkout(record)
+            lastSavedWorkoutId = repository.saveWorkout(record)
         }
 
         val minutes = (totalSeconds / 60).coerceAtLeast(1)

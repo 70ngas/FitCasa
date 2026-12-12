@@ -14,5 +14,7 @@ data class WorkoutEntity(
     val durationSeconds: Int,
     val caloriesBurned: Int,
     val exercisesCompleted: Int,
-    val totalExercises: Int
+    val totalExercises: Int,
+    /** Cómo resultó la sesión: "facil", "bien" o "duro". Null si no se marcó. */
+    val effort: String? = null
 )
