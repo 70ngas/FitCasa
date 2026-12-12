@@ -279,7 +279,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
      * última usada y duración corta-media. La rutina queda en vista
      * previa; nada empieza hasta que el usuario pulsa Empezar.
      */
-    fun rollSurprise() {
+    fun rollSurprise(preferredIntensity: IntensityLevel? = null) {
         val last = workoutHistory.value.firstOrNull()
         val excluded = setOfNotNull(
             last?.let { BodyPart.fromId(it.bodyPartId) },
@@ -287,17 +287,9 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         )
         val bodyPart = BodyPart.values().filter { it !in excluded }.random()
 
-        val baseIntensity = last?.let { IntensityLevel.fromId(it.intensityId) }
-            ?: _selectedIntensity.value
-        val intensityPool = IntensityLevel.values().flatMap { level ->
-            val weight = when (kotlin.math.abs(level.ordinal - baseIntensity.ordinal)) {
-                0 -> 3
-                1 -> 1
-                else -> 0
-            }
-            List(weight) { level }
-        }
-        val intensity = intensityPool.random()
+        // Intensidad: la elegida en la ventana, o azar uniforme entre
+        // los tres niveles si el usuario deja decidir al dado.
+        val intensity = preferredIntensity ?: IntensityLevel.values().random()
         val duration = listOf(8, 10, 10, 12, 15, 15, 20).random()
 
         _surprisePlan.value = repository.generateWorkoutPlan(
