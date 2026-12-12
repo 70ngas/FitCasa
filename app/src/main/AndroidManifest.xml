@@ -4,6 +4,10 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Avisos del plan semanal: notificacion en los dias elegidos -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Actualizaciones: descargar el APK desde GitHub y abrir el instalador -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -37,6 +41,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".util.WeeklyReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".util.WeeklyReminderBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Sirve el APK descargado al instalador del sistema -->
         <provider

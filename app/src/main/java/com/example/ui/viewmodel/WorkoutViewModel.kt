@@ -22,6 +22,7 @@ import com.example.data.model.WeeklyPlan
 import com.example.data.model.WorkoutPlan
 import com.example.data.repository.WorkoutRepository
 import com.example.util.AudioCueMode
+import com.example.util.WeeklyReminder
 import com.example.util.VoiceCoachUiState
 import com.example.util.WorkoutSoundCuePlayer
 import com.example.util.WorkoutVoiceCoach
@@ -180,16 +181,18 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
     private val _weeklyPlan = MutableStateFlow(weeklyPlanStore.load())
     val weeklyPlan: StateFlow<WeeklyPlan?> = _weeklyPlan.asStateFlow()
 
-    fun saveWeeklyPlan(days: Set<Int>, minutes: Int, intensity: IntensityLevel) {
+    fun saveWeeklyPlan(days: Set<Int>, minutes: Int, intensity: IntensityLevel, reminderHour: Int) {
         if (days.isEmpty()) return
         val plan = WeeklyPlan(
             trainingDays = days,
             minutesPerSession = minutes,
             intensity = intensity,
-            zonesByDay = WeeklyPlan.assignZones(days)
+            zonesByDay = WeeklyPlan.assignZones(days),
+            reminderHour = reminderHour
         )
         weeklyPlanStore.save(plan)
         _weeklyPlan.value = plan
+        WeeklyReminder.schedule(getApplication())
     }
 
     fun startTodayPlanWorkout() {
