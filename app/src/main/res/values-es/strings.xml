@@ -31,6 +31,7 @@
     <string name="home_surprise_title">Modo sorpresa</string>
     <string name="home_surprise_desc">Tira los dados: una rutina al azar que evita la zona de tu última sesión y se queda cerca de tu nivel.</string>
     <string name="home_surprise_roll">Tirar los dados</string>
+    <string name="home_surprise_any">Azar</string>
     <string name="home_surprise_reroll">Otra vez</string>
     <string name="home_surprise_meta">%1$s • %2$d min • %3$d ejercicios</string>
     <string name="home_start">Entrenar</string>

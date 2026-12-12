@@ -223,7 +223,7 @@ fun FitCasaApp(
                                     currentScreen = ScreenState.ACTIVE_WORKOUT
                                 },
                                 surprisePlan = surprisePlan,
-                                onRollSurprise = { viewModel.rollSurprise() },
+                                onRollSurprise = { viewModel.rollSurprise(it) },
                                 onStartSurprise = {
                                     viewModel.startSurpriseWorkout()
                                     currentScreen = ScreenState.ACTIVE_WORKOUT

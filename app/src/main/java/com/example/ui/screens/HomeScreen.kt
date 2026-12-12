@@ -84,7 +84,7 @@ fun HomeScreen(
     onOpenProfile: () -> Unit,
     onStartQuickWorkout: () -> Unit,
     surprisePlan: WorkoutPlan?,
-    onRollSurprise: () -> Unit,
+    onRollSurprise: (IntensityLevel?) -> Unit,
     onStartSurprise: () -> Unit,
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier
@@ -561,11 +561,12 @@ fun RecentWorkoutItem(record: WorkoutEntity) {
 @Composable
 private fun SurpriseDialog(
     plan: WorkoutPlan?,
-    onRoll: () -> Unit,
+    onRoll: (IntensityLevel?) -> Unit,
     onStart: () -> Unit,
     onDismiss: () -> Unit
 ) {
     var rolling by remember { mutableStateOf(false) }
+    var chosenIntensity by remember { mutableStateOf<IntensityLevel?>(null) }
     var face by remember { mutableIntStateOf(5) }
     var revealed by remember { mutableStateOf(false) }
 
@@ -647,7 +648,25 @@ private fun SurpriseDialog(
                         lineHeight = 19.sp
                     )
                 }
-                Spacer(modifier = Modifier.height(22.dp))
+                Spacer(modifier = Modifier.height(18.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IntensityChoiceChip(
+                        label = stringResource(R.string.home_surprise_any),
+                        selected = chosenIntensity == null,
+                        onClick = { chosenIntensity = null }
+                    )
+                    IntensityLevel.values().forEach { level ->
+                        IntensityChoiceChip(
+                            label = stringResource(level.nameRes),
+                            selected = chosenIntensity == level,
+                            onClick = { chosenIntensity = level }
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(18.dp))
                 if (revealed && plan != null) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -657,7 +676,7 @@ private fun SurpriseDialog(
                         androidx.compose.material3.OutlinedButton(
                             onClick = {
                                 revealed = false
-                                onRoll()
+                                onRoll(chosenIntensity)
                                 rolling = true
                             },
                             enabled = !rolling,
@@ -686,7 +705,7 @@ private fun SurpriseDialog(
                 } else {
                     Button(
                         onClick = {
-                            onRoll()
+                            onRoll(chosenIntensity)
                             rolling = true
                         },
                         enabled = !rolling,
@@ -755,5 +774,29 @@ private fun DiceFace(face: Int, modifier: Modifier = Modifier) {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun IntensityChoiceChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(999.dp),
+        color = if (selected) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.background,
+        border = BorderStroke(
+            1.dp,
+            if (selected) MaterialTheme.colorScheme.primary
+            else MaterialTheme.colorScheme.outline
+        ),
+        modifier = Modifier.clickable { onClick() }
+    ) {
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            color = if (selected) MaterialTheme.colorScheme.onPrimary
+            else MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+        )
     }
 }
