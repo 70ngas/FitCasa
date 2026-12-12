@@ -26,6 +26,8 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Whatshot
@@ -54,6 +56,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.local.WorkoutEntity
 import com.example.data.model.IntensityLevel
+import com.example.data.model.WorkoutPlan
 import com.example.ui.components.WeeklyCaloriesChart
 import com.example.ui.displayTitle
 import com.example.ui.rememberAppLocale
@@ -68,6 +71,9 @@ fun HomeScreen(
     recentWorkouts: List<WorkoutEntity>,
     onOpenProfile: () -> Unit,
     onStartQuickWorkout: () -> Unit,
+    surprisePlan: WorkoutPlan?,
+    onRollSurprise: () -> Unit,
+    onStartSurprise: () -> Unit,
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -280,6 +286,106 @@ fun HomeScreen(
                             Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
                             Spacer(modifier = Modifier.width(4.dp))
                             Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
+        }
+
+        // Modo sorpresa: rutina al azar con criterio, en vista previa
+        item {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 6.dp)
+                    .testTag("surprise_card"),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                ),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.Casino,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.home_surprise_title),
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Black,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.home_surprise_desc),
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                        lineHeight = 18.sp,
+                        modifier = Modifier.padding(vertical = 4.dp)
+                    )
+                    if (surprisePlan == null) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Button(
+                            onClick = onRollSurprise,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.testTag("roll_surprise_btn")
+                        ) {
+                            Icon(Icons.Default.Casino, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.home_surprise_roll), fontWeight = FontWeight.Bold)
+                        }
+                    } else {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = stringResource(
+                                R.string.home_surprise_meta,
+                                stringResource(surprisePlan.bodyPart.nameRes),
+                                stringResource(surprisePlan.intensity.nameRes),
+                                surprisePlan.targetDurationMinutes,
+                                surprisePlan.exercises.size
+                            ),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            androidx.compose.material3.OutlinedButton(
+                                onClick = onRollSurprise,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.testTag("reroll_surprise_btn")
+                            ) {
+                                Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(stringResource(R.string.home_surprise_reroll), fontWeight = FontWeight.Bold)
+                            }
+                            Button(
+                                onClick = onStartSurprise,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary
+                                ),
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.testTag("start_surprise_btn")
+                            ) {
+                                Text(stringResource(R.string.home_start), fontWeight = FontWeight.Bold)
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                            }
                         }
                     }
                 }
