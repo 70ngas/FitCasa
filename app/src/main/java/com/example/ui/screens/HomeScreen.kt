@@ -653,6 +653,51 @@ private fun SurpriseDialog(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    IntensityChoiceChip(
+                        label = stringResource(R.string.home_surprise_any),
+                        selected = chosenIntensity == null,
+                        onClick = { chosenIntensity = null }
+                    )
+                    IntensityLevel.values().forEach { level ->
+                        IntensityChoiceChip(
+                            label = stringResource(level.nameRes),
+                            selected = chosenIntensity == level,
+                            onClick = { chosenIntensity = level }
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(18.dp))
+                if (revealed && plan != null && !rolling) {
+                    Text(
+                        text = stringResource(plan.bodyPart.nameRes),
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Black,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.home_surprise_meta,
+                            stringResource(plan.intensity.nameRes),
+                            plan.targetDurationMinutes,
+                            plan.exercises.size
+                        ),
+                        fontSize = 14.sp,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                } else {
+                    Text(
+                        text = stringResource(R.string.home_surprise_desc),
+                        fontSize = 14.sp,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                        lineHeight = 19.sp
+                    )
+                }
+                Spacer(modifier = Modifier.height(18.dp))
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         IntensityChoiceChip(
                             label = stringResource(R.string.home_surprise_any),
