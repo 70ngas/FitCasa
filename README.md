@@ -19,21 +19,13 @@ Descarga el último APK desde [Releases](https://github.com/70ngas/FitCasa/relea
 - **Aprendizaje:** al terminar cuentas si te resultó fácil, bien o duro, y la rutina recomendada adapta su intensidad a ti.
 - **Calentamiento por zona:** activación general y movilidad de la zona que vas a trabajar, en vez de un bloque fijo para todo.
 
-## Novedades — Rediseño carbón-lima
-
-FitCasa tiene **nuevo diseño de gimnasio**: paleta carbón-lima — fondo carbón, lima como acento principal, con ámbar y coral para la información secundaria y la intensidad.
-
-- **Pantallas renovadas:** Inicio, Rutinas, Descanso, Resumen y voz en español e inglés.
-- **8 animaciones redibujadas y corregidas:** abdominales, bíceps con autoresistencia, puente de glúteos, empuje de codos, flexiones diamante, flexiones en pared, fondos en banco y superman.
-- **Encuadre mejorado:** las animaciones se encuadran por contenido, para que el ejercicio se vea completo y centrado.
+Historial completo de cambios en [CHANGELOG.md](CHANGELOG.md) y en [Releases](https://github.com/70ngas/FitCasa/releases).
 
 ## English
 
 FitCasa is a home workout app for Android with **no equipment and no account**: choose a body part, an intensity level and how much time you have, and it builds a routine with a timer, rests, technique demonstrations and a voice coach. Everything runs offline and your history stays on the phone.
 
 **New in 0.9.0:** Surprise mode (roll the dice and get a smart random routine), Your week (pick your training days and get reminders at your chosen time), adaptive difficulty that learns from how each session felt, and zone-specific warm-ups.
-
-**New look:** FitCasa now has a gym redesign — a carbon-and-lime palette, with lime as the main accent. Eight animations were redrawn and fixed (crunches, self-resistance biceps, glute bridge, elbow push, diamond push-ups, wall push-ups, bench dips and superman), and the animations are now framed by content.
 
 - **Home**: streak, minutes and calories, plus one-tap start of the recommended 10-minute routine.
 - **Routines**: three-step setup, generated plan and exercise list with step-by-step instructions.
@@ -141,6 +133,8 @@ app/src/main/java/com/example/
 ├── ui/             pantallas, componentes, tema y ViewModels
 └── util/           entrenador por voz (WorkoutVoiceCoach)
 ```
+
+`CHANGELOG.md` — historial completo de cambios por versión.
 
 ## ¿Te resulta útil?
 Una ⭐ en el repositorio ayuda a que más personas descubran FitCasa.
