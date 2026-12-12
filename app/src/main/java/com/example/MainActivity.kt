@@ -116,6 +116,7 @@ fun FitCasaApp(
 
     val activeState by viewModel.activeWorkoutState.collectAsStateWithLifecycle()
     val history by viewModel.workoutHistory.collectAsStateWithLifecycle()
+    val surprisePlan by viewModel.surprisePlan.collectAsStateWithLifecycle()
     val totalWorkouts by viewModel.totalWorkouts.collectAsStateWithLifecycle()
     val totalMinutes by viewModel.totalMinutes.collectAsStateWithLifecycle()
     val totalCalories by viewModel.totalCalories.collectAsStateWithLifecycle()
@@ -219,6 +220,12 @@ fun FitCasaApp(
                                 onOpenProfile = { showProfileSheet = true },
                                 onStartQuickWorkout = {
                                     viewModel.startRecommendedWorkout()
+                                    currentScreen = ScreenState.ACTIVE_WORKOUT
+                                },
+                                surprisePlan = surprisePlan,
+                                onRollSurprise = { viewModel.rollSurprise() },
+                                onStartSurprise = {
+                                    viewModel.startSurpriseWorkout()
                                     currentScreen = ScreenState.ACTIVE_WORKOUT
                                 },
                                 onNavigateToHistory = {

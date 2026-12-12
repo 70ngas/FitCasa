@@ -28,6 +28,11 @@
     <string name="home_quick_title">Activación Total Exprés</string>
     <string name="home_quick_desc">10 minutos intensos para reactivar tu energía sin pesas ni máquinas.</string>
     <string name="home_quick_meta">10 min • Principiante</string>
+    <string name="home_surprise_title">Modo sorpresa</string>
+    <string name="home_surprise_desc">Tira los dados: una rutina al azar que evita la zona de tu última sesión y se queda cerca de tu nivel.</string>
+    <string name="home_surprise_roll">Tirar los dados</string>
+    <string name="home_surprise_reroll">Otra vez</string>
+    <string name="home_surprise_meta">%1$s • %2$s • %3$d min • %4$d ejercicios</string>
     <string name="home_start">Entrenar</string>
     <string name="home_recent">Historial Reciente</string>
     <string name="home_empty_title">Aún no tienes entrenamientos</string>
