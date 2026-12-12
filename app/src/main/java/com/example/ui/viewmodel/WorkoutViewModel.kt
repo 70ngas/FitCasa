@@ -168,6 +168,11 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
     private val _configuredPlan = MutableStateFlow<WorkoutPlan?>(null)
     val configuredPlan: StateFlow<WorkoutPlan?> = _configuredPlan.asStateFlow()
 
+    // Modo sorpresa: rutina al azar con criterio, en vista previa hasta
+    // que el usuario la acepta o vuelve a tirar los dados.
+    private val _surprisePlan = MutableStateFlow<WorkoutPlan?>(null)
+    val surprisePlan: StateFlow<WorkoutPlan?> = _surprisePlan.asStateFlow()
+
     // Perfil del usuario: ajusta las kcal de los planes nuevos.
     private val profileStore = UserProfileStore(application)
     private val _profile = MutableStateFlow(profileStore.load())
@@ -265,6 +270,46 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
             targetDurationMinutes = RECOMMENDED_DURATION_MINUTES,
             profile = _profile.value
         )
+        startWorkout(plan)
+    }
+
+    /**
+     * Tira los dados del modo sorpresa: zona al azar sin repetir la de la
+     * última sesión ni la de la tirada anterior, intensidad cercana a la
+     * última usada y duración corta-media. La rutina queda en vista
+     * previa; nada empieza hasta que el usuario pulsa Empezar.
+     */
+    fun rollSurprise() {
+        val last = workoutHistory.value.firstOrNull()
+        val excluded = setOfNotNull(
+            last?.let { BodyPart.fromId(it.bodyPartId) },
+            _surprisePlan.value?.bodyPart
+        )
+        val bodyPart = BodyPart.values().filter { it !in excluded }.random()
+
+        val baseIntensity = last?.let { IntensityLevel.fromId(it.intensityId) }
+            ?: _selectedIntensity.value
+        val intensityPool = IntensityLevel.values().flatMap { level ->
+            val weight = when (kotlin.math.abs(level.ordinal - baseIntensity.ordinal)) {
+                0 -> 3
+                1 -> 1
+                else -> 0
+            }
+            List(weight) { level }
+        }
+        val intensity = intensityPool.random()
+        val duration = listOf(8, 10, 10, 12, 15, 15, 20).random()
+
+        _surprisePlan.value = repository.generateWorkoutPlan(
+            bodyPart = bodyPart,
+            intensity = intensity,
+            targetDurationMinutes = duration,
+            profile = _profile.value
+        )
+    }
+
+    fun startSurpriseWorkout() {
+        val plan = _surprisePlan.value ?: return
         startWorkout(plan)
     }
 
