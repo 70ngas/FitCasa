@@ -637,6 +637,48 @@ object ExerciseCatalog {
         )
     )
 
+    /**
+     * Calentamiento dinamico segun la zona de la rutina: primero activacion
+     * general para subir pulsaciones y despues movilidad de la zona que se
+     * va a trabajar. Reutiliza ejercicios del catalogo marcados como
+     * calentamiento, con duraciones suaves.
+     */
+    fun warmUpFor(bodyPart: BodyPart): List<Exercise> {
+        val plan: List<Pair<String, Int>> = when (bodyPart) {
+            BodyPart.CUERPO_COMPLETO -> listOf(
+                "jumping_jacks" to 30, "squats_bodyweight" to 30,
+                "wall_push_ups" to 30, "warmup_lateral_stretch" to 25
+            )
+            BodyPart.PECHO -> listOf(
+                "jumping_jacks" to 30, "wall_push_ups" to 30,
+                "warmup_wrist_circles" to 20, "stick_shoulder_pass" to 30
+            )
+            BodyPart.ABDOMEN -> listOf(
+                "jumping_jacks" to 30, "stick_torso_twist" to 30,
+                "warmup_lateral_stretch" to 25, "cobra_stretch" to 30
+            )
+            BodyPart.PIERNAS -> listOf(
+                "jumping_jacks" to 30, "warmup_ankle_circles" to 20,
+                "squats_bodyweight" to 30, "lunges_alternating" to 30
+            )
+            BodyPart.BRAZOS -> listOf(
+                "jumping_jacks" to 30, "warmup_wrist_circles" to 20,
+                "wall_push_ups" to 30, "stick_wrist_rolls" to 25
+            )
+            BodyPart.ESPALDA -> listOf(
+                "jumping_jacks" to 30, "stick_shoulder_pass" to 30,
+                "stick_torso_twist" to 30, "cobra_stretch" to 30
+            )
+            BodyPart.PALO -> listOf(
+                "stick_shoulder_pass" to 30, "stick_torso_twist" to 30,
+                "stick_side_bend" to 25, "stick_wrist_rolls" to 25
+            )
+        }
+        return plan.mapNotNull { (id, seconds) ->
+            getExerciseById(id)?.copy(defaultDurationSeconds = seconds, isWarmUp = true)
+        }
+    }
+
     fun getExercisesByBodyPart(bodyPart: BodyPart): List<Exercise> {
         return when (bodyPart) {
             BodyPart.CUERPO_COMPLETO -> allExercises
