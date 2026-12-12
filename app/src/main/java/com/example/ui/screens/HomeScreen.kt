@@ -649,20 +649,32 @@ private fun SurpriseDialog(
                     )
                 }
                 Spacer(modifier = Modifier.height(18.dp))
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    IntensityChoiceChip(
-                        label = stringResource(R.string.home_surprise_any),
-                        selected = chosenIntensity == null,
-                        onClick = { chosenIntensity = null }
-                    )
-                    IntensityLevel.values().forEach { level ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         IntensityChoiceChip(
-                            label = stringResource(level.nameRes),
-                            selected = chosenIntensity == level,
-                            onClick = { chosenIntensity = level }
+                            label = stringResource(R.string.home_surprise_any),
+                            selected = chosenIntensity == null,
+                            onClick = { chosenIntensity = null }
+                        )
+                        IntensityChoiceChip(
+                            label = stringResource(IntensityLevel.PRINCIPIANTE.nameRes),
+                            selected = chosenIntensity == IntensityLevel.PRINCIPIANTE,
+                            onClick = { chosenIntensity = IntensityLevel.PRINCIPIANTE }
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        IntensityChoiceChip(
+                            label = stringResource(IntensityLevel.INTERMEDIO.nameRes),
+                            selected = chosenIntensity == IntensityLevel.INTERMEDIO,
+                            onClick = { chosenIntensity = IntensityLevel.INTERMEDIO }
+                        )
+                        IntensityChoiceChip(
+                            label = stringResource(IntensityLevel.AVANZADO.nameRes),
+                            selected = chosenIntensity == IntensityLevel.AVANZADO,
+                            onClick = { chosenIntensity = IntensityLevel.AVANZADO }
                         )
                     }
                 }
