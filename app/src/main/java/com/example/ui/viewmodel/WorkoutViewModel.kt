@@ -13,10 +13,12 @@ import com.example.R
 import com.example.data.local.WorkoutDatabase
 import com.example.data.local.WorkoutEntity
 import com.example.data.local.UserProfileStore
+import com.example.data.local.WeeklyPlanStore
 import com.example.data.model.BodyPart
 import com.example.data.model.Exercise
 import com.example.data.model.IntensityLevel
 import com.example.data.model.UserProfile
+import com.example.data.model.WeeklyPlan
 import com.example.data.model.WorkoutPlan
 import com.example.data.repository.WorkoutRepository
 import com.example.util.AudioCueMode
@@ -172,6 +174,36 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
     // que el usuario la acepta o vuelve a tirar los dados.
     private val _surprisePlan = MutableStateFlow<WorkoutPlan?>(null)
     val surprisePlan: StateFlow<WorkoutPlan?> = _surprisePlan.asStateFlow()
+
+    // Plan semanal: días, minutos e intensidad elegidos por el usuario.
+    private val weeklyPlanStore = WeeklyPlanStore(application)
+    private val _weeklyPlan = MutableStateFlow(weeklyPlanStore.load())
+    val weeklyPlan: StateFlow<WeeklyPlan?> = _weeklyPlan.asStateFlow()
+
+    fun saveWeeklyPlan(days: Set<Int>, minutes: Int, intensity: IntensityLevel) {
+        if (days.isEmpty()) return
+        val plan = WeeklyPlan(
+            trainingDays = days,
+            minutesPerSession = minutes,
+            intensity = intensity,
+            zonesByDay = WeeklyPlan.assignZones(days)
+        )
+        weeklyPlanStore.save(plan)
+        _weeklyPlan.value = plan
+    }
+
+    fun startTodayPlanWorkout() {
+        val plan = _weeklyPlan.value ?: return
+        val zone = plan.zoneFor(WeeklyPlan.todayWeekday()) ?: return
+        startWorkout(
+            repository.generateWorkoutPlan(
+                bodyPart = zone,
+                intensity = plan.intensity,
+                targetDurationMinutes = plan.minutesPerSession,
+                profile = _profile.value
+            )
+        )
+    }
 
     // Perfil del usuario: ajusta las kcal de los planes nuevos.
     private val profileStore = UserProfileStore(application)
