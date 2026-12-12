@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -89,7 +93,7 @@ fun HomeScreen(
     onStartSurprise: () -> Unit,
     weeklyPlan: WeeklyPlan?,
     adaptedIntensity: IntensityLevel,
-    onSaveWeeklyPlan: (Set<Int>, Int, IntensityLevel) -> Unit,
+    onSaveWeeklyPlan: (Set<Int>, Int, IntensityLevel, Int) -> Unit,
     onStartTodayPlan: () -> Unit,
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier
@@ -97,11 +101,17 @@ fun HomeScreen(
     var showSurpriseDialog by remember { mutableStateOf(false) }
     var showWeeklyPlanDialog by remember { mutableStateOf(false) }
 
+    val notificationPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { }
     if (showWeeklyPlanDialog) {
         WeeklyPlanDialog(
             current = weeklyPlan,
-            onSave = { days, minutes, intensity ->
-                onSaveWeeklyPlan(days, minutes, intensity)
+            onSave = { days, minutes, intensity, reminderHour ->
+                onSaveWeeklyPlan(days, minutes, intensity, reminderHour)
+                if (reminderHour >= 0 && Build.VERSION.SDK_INT >= 33) {
+                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
                 showWeeklyPlanDialog = false
             },
             onDismiss = { showWeeklyPlanDialog = false }
@@ -1027,7 +1037,7 @@ private fun WeeklyPlanCard(
 @Composable
 private fun WeeklyPlanDialog(
     current: WeeklyPlan?,
-    onSave: (Set<Int>, Int, IntensityLevel) -> Unit,
+    onSave: (Set<Int>, Int, IntensityLevel, Int) -> Unit,
     onDismiss: () -> Unit
 ) {
     var days by remember {
@@ -1038,6 +1048,9 @@ private fun WeeklyPlanDialog(
     }
     var intensity by remember {
         mutableStateOf(current?.intensity ?: IntensityLevel.PRINCIPIANTE)
+    }
+    var reminderHour by remember {
+        mutableIntStateOf(current?.reminderHour ?: 18)
     }
     val letters = stringResource(R.string.home_week_letters).split(",")
 
@@ -1132,9 +1145,33 @@ private fun WeeklyPlanDialog(
                         )
                     }
                 }
+                Spacer(modifier = Modifier.height(18.dp))
+                Text(
+                    text = stringResource(R.string.home_week_reminder),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(7, 12, 18, 20).forEach { hour ->
+                        IntensityChoiceChip(
+                            label = stringResource(R.string.home_week_reminder_hour, hour),
+                            selected = reminderHour == hour,
+                            onClick = { reminderHour = hour },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    IntensityChoiceChip(
+                        label = stringResource(R.string.home_week_reminder_none),
+                        selected = reminderHour < 0,
+                        onClick = { reminderHour = -1 },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
                 Spacer(modifier = Modifier.height(22.dp))
                 Button(
-                    onClick = { onSave(days, minutes, intensity) },
+                    onClick = { onSave(days, minutes, intensity, reminderHour) },
                     enabled = days.isNotEmpty(),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary,

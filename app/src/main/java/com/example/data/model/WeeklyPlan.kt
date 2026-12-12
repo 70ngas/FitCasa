@@ -11,7 +11,9 @@ data class WeeklyPlan(
     val trainingDays: Set<Int>,
     val minutesPerSession: Int,
     val intensity: IntensityLevel,
-    val zonesByDay: Map<Int, BodyPart>
+    val zonesByDay: Map<Int, BodyPart>,
+    /** Hora del aviso en los días de entrenamiento; -1 = sin aviso. */
+    val reminderHour: Int = 18
 ) {
     fun zoneFor(day: Int): BodyPart? = zonesByDay[day]
 

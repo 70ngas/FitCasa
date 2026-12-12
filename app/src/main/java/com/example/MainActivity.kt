@@ -231,8 +231,8 @@ fun FitCasaApp(
                                 },
                                 weeklyPlan = weeklyPlan,
                                 adaptedIntensity = viewModel.adaptedIntensity(),
-                                onSaveWeeklyPlan = { days, minutes, intensity ->
-                                    viewModel.saveWeeklyPlan(days, minutes, intensity)
+                                onSaveWeeklyPlan = { days, minutes, intensity, reminderHour ->
+                                    viewModel.saveWeeklyPlan(days, minutes, intensity, reminderHour)
                                 },
                                 onStartTodayPlan = {
                                     viewModel.startTodayPlanWorkout()
