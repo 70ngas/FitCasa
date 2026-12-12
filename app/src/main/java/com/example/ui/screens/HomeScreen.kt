@@ -88,6 +88,7 @@ fun HomeScreen(
     onRollSurprise: (IntensityLevel?) -> Unit,
     onStartSurprise: () -> Unit,
     weeklyPlan: WeeklyPlan?,
+    adaptedIntensity: IntensityLevel,
     onSaveWeeklyPlan: (Set<Int>, Int, IntensityLevel) -> Unit,
     onStartTodayPlan: () -> Unit,
     onNavigateToHistory: () -> Unit,
@@ -309,7 +310,10 @@ fun HomeScreen(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = stringResource(R.string.home_quick_meta),
+                                text = stringResource(
+                                    R.string.home_quick_meta_adapted,
+                                    stringResource(adaptedIntensity.nameRes)
+                                ),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface

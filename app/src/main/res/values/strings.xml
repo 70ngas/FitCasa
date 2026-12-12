@@ -112,6 +112,12 @@
     <string name="summary_calories">Calories</string>
     <string name="summary_exercises">Exercises</string>
     <string name="summary_saved">Session saved to your private local history. Keep it up to hold your streak!</string>
+    <string name="summary_effort_question">How did that feel?</string>
+    <string name="summary_effort_easy">Easy</string>
+    <string name="summary_effort_good">Just right</string>
+    <string name="summary_effort_hard">Hard</string>
+    <string name="summary_effort_thanks">Noted. I\'ll adapt your next routines.</string>
+    <string name="home_quick_meta_adapted">10 min • %1$s, adapted to you</string>
     <string name="summary_back_home">Back to Home</string>
 
     <!-- Progress -->

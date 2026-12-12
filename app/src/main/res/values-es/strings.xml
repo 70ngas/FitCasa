@@ -109,6 +109,12 @@
     <string name="summary_calories">Calorías</string>
     <string name="summary_exercises">Ejercicios</string>
     <string name="summary_saved">Sesión guardada en tu historial local privado. ¡Sigue así para mantener tu racha!</string>
+    <string name="summary_effort_question">¿Cómo te resultó?</string>
+    <string name="summary_effort_easy">Fácil</string>
+    <string name="summary_effort_good">Bien</string>
+    <string name="summary_effort_hard">Duro</string>
+    <string name="summary_effort_thanks">Anotado. Adaptaré tus próximas rutinas.</string>
+    <string name="home_quick_meta_adapted">10 min • %1$s, adaptado a ti</string>
     <string name="summary_back_home">Volver al Inicio</string>
 
     <!-- Progreso -->

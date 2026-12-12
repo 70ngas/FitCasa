@@ -230,6 +230,7 @@ fun FitCasaApp(
                                     currentScreen = ScreenState.ACTIVE_WORKOUT
                                 },
                                 weeklyPlan = weeklyPlan,
+                                adaptedIntensity = viewModel.adaptedIntensity(),
                                 onSaveWeeklyPlan = { days, minutes, intensity ->
                                     viewModel.saveWeeklyPlan(days, minutes, intensity)
                                 },
@@ -306,6 +307,7 @@ fun FitCasaApp(
                 ScreenState.SUMMARY -> {
                     WorkoutSummaryScreen(
                         state = activeState,
+                        onMarkEffort = { viewModel.markLastWorkoutEffort(it) },
                         onFinish = {
                             viewModel.cancelWorkout()
                             currentScreen = ScreenState.TABS

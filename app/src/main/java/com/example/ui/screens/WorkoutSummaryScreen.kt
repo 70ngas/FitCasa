@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,6 +37,7 @@ import kotlin.random.Random
 @Composable
 fun WorkoutSummaryScreen(
     state: ActiveWorkoutUiState,
+    onMarkEffort: (String) -> Unit,
     onFinish: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -83,6 +85,8 @@ fun WorkoutSummaryScreen(
                         total = plan?.exercises?.size ?: 0
                     )
                     Spacer(modifier = Modifier.height(14.dp))
+                    EffortSelector(onMarkEffort = onMarkEffort)
+                    Spacer(modifier = Modifier.height(14.dp))
                     SummarySavedNote()
                     Spacer(modifier = Modifier.height(16.dp))
                     SummaryFinishButton(onFinish = onFinish)
@@ -104,6 +108,8 @@ fun WorkoutSummaryScreen(
                     completed = state.exercisesCompletedCount,
                     total = plan?.exercises?.size ?: 0
                 )
+                Spacer(modifier = Modifier.height(24.dp))
+                EffortSelector(onMarkEffort = onMarkEffort)
                 Spacer(modifier = Modifier.height(24.dp))
                 SummarySavedNote()
                 Spacer(modifier = Modifier.height(32.dp))
@@ -302,3 +308,61 @@ private fun ConfettiEffect() {
 }
 
 private data class ConfettiPiece(val x: Float, val y: Float, val color: Color, val speed: Float, val rotationSpeed: Float)
+
+/**
+ * ¿Cómo te resultó? Tres botones grandes; la respuesta se guarda con la
+ * sesión y adapta el nivel recomendado de las próximas rutinas.
+ */
+@Composable
+private fun EffortSelector(onMarkEffort: (String) -> Unit) {
+    var chosen by remember { mutableStateOf<String?>(null) }
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = if (chosen == null) {
+                stringResource(R.string.summary_effort_question)
+            } else {
+                stringResource(R.string.summary_effort_thanks)
+            },
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            listOf(
+                "facil" to R.string.summary_effort_easy,
+                "bien" to R.string.summary_effort_good,
+                "duro" to R.string.summary_effort_hard
+            ).forEach { (value, labelRes) ->
+                val selected = chosen == value
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = if (selected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(
+                        1.dp,
+                        if (selected) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.outline
+                    ),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .clickable {
+                            chosen = value
+                            onMarkEffort(value)
+                        }
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = stringResource(labelRes),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Black,
+                            color = if (selected) MaterialTheme.colorScheme.onPrimary
+                            else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
+        }
+    }
+}

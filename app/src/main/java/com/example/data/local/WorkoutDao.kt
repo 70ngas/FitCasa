@@ -17,6 +17,9 @@ interface WorkoutDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertWorkout(workout: WorkoutEntity): Long
 
+    @Query("UPDATE workout_records SET effort = :effort WHERE id = :id")
+    suspend fun updateEffort(id: Long, effort: String)
+
     @Query("DELETE FROM workout_records WHERE id = :id")
     suspend fun deleteWorkout(id: Long)
 
