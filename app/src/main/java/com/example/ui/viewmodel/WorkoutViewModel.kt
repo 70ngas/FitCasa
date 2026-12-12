@@ -22,6 +22,7 @@ import com.example.data.model.WeeklyPlan
 import com.example.data.model.WorkoutPlan
 import com.example.data.repository.WorkoutRepository
 import com.example.util.AudioCueMode
+import com.example.util.AppUpdater
 import com.example.util.WeeklyReminder
 import com.example.util.VoiceCoachUiState
 import com.example.util.WorkoutSoundCuePlayer
@@ -101,6 +102,27 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
 
     val streakDays: StateFlow<Int> = repository.currentStreakDays
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+
+    // Version nueva disponible, para avisar en Inicio sin tener que
+    // buscarla dentro del perfil. Se comprueba al arrancar, como
+    // mucho una vez cada 12 horas.
+    private val _availableUpdateVersion = MutableStateFlow<String?>(null)
+    val availableUpdateVersion: StateFlow<String?> = _availableUpdateVersion.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val prefs = app.getSharedPreferences("fitcasa_updates", Context.MODE_PRIVATE)
+            val lastCheck = prefs.getLong("last_check_ms", 0L)
+            val now = System.currentTimeMillis()
+            if (now - lastCheck > 12 * 60 * 60 * 1000L) {
+                prefs.edit().putLong("last_check_ms", now).apply()
+                val result = AppUpdater.check()
+                if (result is AppUpdater.CheckResult.Available) {
+                    _availableUpdateVersion.value = result.update.versionName
+                }
+            }
+        }
+    }
 
     val voiceCoachState: StateFlow<VoiceCoachUiState> = voiceCoach.uiState
     val currentVoiceMessage: StateFlow<String?> = voiceCoach.currentVoiceMessage
