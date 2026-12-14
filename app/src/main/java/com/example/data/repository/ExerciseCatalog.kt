@@ -608,7 +608,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 10,
             caloriesPerMinute = 4.3f,
-            lottieAsset = "exercises/lottie/body_up.json",
+            lottieAsset = "exercises/lottie/lateral_stretch.json",
             instructionsRes = R.array.ex_pilates_roll_up_instructions,
             breathingTipsRes = R.string.ex_pilates_roll_up_breathing,
             commonMistakesRes = R.string.ex_pilates_roll_up_mistake
@@ -650,7 +650,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 12,
             caloriesPerMinute = 5.0f,
-            lottieAsset = "exercises/lottie/pilates_double_leg_stretch.json",
+            lottieAsset = "exercises/lottie/body_up.json",
             instructionsRes = R.array.ex_pilates_double_leg_stretch_instructions,
             breathingTipsRes = R.string.ex_pilates_double_leg_stretch_breathing,
             commonMistakesRes = R.string.ex_pilates_double_leg_stretch_mistake
@@ -664,7 +664,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 10,
             caloriesPerMinute = 2.9f,
-            lottieAsset = "exercises/lottie/lateral_stretch.json",
+            lottieAsset = "exercises/lottie/stick_side_bend.json",
             instructionsRes = R.array.ex_pilates_spine_stretch_instructions,
             breathingTipsRes = R.string.ex_pilates_spine_stretch_breathing,
             commonMistakesRes = R.string.ex_pilates_spine_stretch_mistake
