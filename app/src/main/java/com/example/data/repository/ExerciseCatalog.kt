@@ -785,9 +785,10 @@ object ExerciseCatalog {
                 "stick_shoulder_pass" to 30, "stick_torso_twist" to 30,
                 "stick_side_bend" to 25, "stick_wrist_rolls" to 25
             )
+            // Todo en el suelo: nada de pie en una sesion de pilates.
             BodyPart.PILATES -> listOf(
-                "warmup_ankle_circles" to 20, "warmup_lateral_stretch" to 25,
-                "cobra_stretch" to 30, "glute_bridge" to 30
+                "glute_bridge" to 30, "cobra_stretch" to 30,
+                "sphinx_hold" to 25, "pilates_leg_circles" to 30
             )
         }
         return plan.mapNotNull { (id, seconds) ->
