@@ -650,7 +650,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 12,
             caloriesPerMinute = 5.0f,
-            lottieAsset = "exercises/lottie/crunches.json",
+            lottieAsset = "exercises/lottie/pilates_double_leg_stretch.json",
             instructionsRes = R.array.ex_pilates_double_leg_stretch_instructions,
             breathingTipsRes = R.string.ex_pilates_double_leg_stretch_breathing,
             commonMistakesRes = R.string.ex_pilates_double_leg_stretch_mistake

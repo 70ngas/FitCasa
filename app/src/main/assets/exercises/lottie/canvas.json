@@ -643,5 +643,20 @@
       900.0,
       720.0
     ]
+  },
+  "pilates_double_leg_stretch": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      218,
+      338,
+      698,
+      526
+    ],
+    "comp": [
+      900,
+      560
+    ]
   }
 }
