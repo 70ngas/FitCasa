@@ -594,7 +594,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 50,
             caloriesPerMinute = 5.0f,
-            lottieAsset = "exercises/lottie/crunches.json",
+            lottieAsset = "exercises/lottie/pilates_hundred.json",
             instructionsRes = R.array.ex_pilates_hundred_instructions,
             breathingTipsRes = R.string.ex_pilates_hundred_breathing,
             commonMistakesRes = R.string.ex_pilates_hundred_mistake
@@ -608,7 +608,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 10,
             caloriesPerMinute = 4.3f,
-            lottieAsset = "exercises/lottie/lateral_stretch.json",
+            lottieAsset = "exercises/lottie/pilates_roll_up.json",
             instructionsRes = R.array.ex_pilates_roll_up_instructions,
             breathingTipsRes = R.string.ex_pilates_roll_up_breathing,
             commonMistakesRes = R.string.ex_pilates_roll_up_mistake
@@ -622,7 +622,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 16,
             caloriesPerMinute = 4.0f,
-            lottieAsset = "exercises/lottie/reverse_plank_leg_lift.json",
+            lottieAsset = "exercises/lottie/pilates_leg_circles.json",
             instructionsRes = R.array.ex_pilates_leg_circles_instructions,
             breathingTipsRes = R.string.ex_pilates_leg_circles_breathing,
             commonMistakesRes = R.string.ex_pilates_leg_circles_mistake
@@ -636,7 +636,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 20,
             caloriesPerMinute = 4.7f,
-            lottieAsset = "exercises/lottie/bicycle_crunches.json",
+            lottieAsset = "exercises/lottie/pilates_single_leg_stretch.json",
             instructionsRes = R.array.ex_pilates_single_leg_stretch_instructions,
             breathingTipsRes = R.string.ex_pilates_single_leg_stretch_breathing,
             commonMistakesRes = R.string.ex_pilates_single_leg_stretch_mistake
@@ -650,7 +650,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 12,
             caloriesPerMinute = 5.0f,
-            lottieAsset = "exercises/lottie/body_up.json",
+            lottieAsset = "exercises/lottie/pilates_double_leg_stretch.json",
             instructionsRes = R.array.ex_pilates_double_leg_stretch_instructions,
             breathingTipsRes = R.string.ex_pilates_double_leg_stretch_breathing,
             commonMistakesRes = R.string.ex_pilates_double_leg_stretch_mistake
@@ -664,7 +664,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 10,
             caloriesPerMinute = 2.9f,
-            lottieAsset = "exercises/lottie/stick_side_bend.json",
+            lottieAsset = "exercises/lottie/pilates_spine_stretch.json",
             instructionsRes = R.array.ex_pilates_spine_stretch_instructions,
             breathingTipsRes = R.string.ex_pilates_spine_stretch_breathing,
             commonMistakesRes = R.string.ex_pilates_spine_stretch_mistake
@@ -678,7 +678,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 10,
             caloriesPerMinute = 3.6f,
-            lottieAsset = "exercises/lottie/cobra_stretch.json",
+            lottieAsset = "exercises/lottie/pilates_swan.json",
             instructionsRes = R.array.ex_pilates_swan_instructions,
             breathingTipsRes = R.string.ex_pilates_swan_breathing,
             commonMistakesRes = R.string.ex_pilates_swan_mistake
@@ -692,7 +692,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 30,
             caloriesPerMinute = 5.4f,
-            lottieAsset = "exercises/lottie/superman.json",
+            lottieAsset = "exercises/lottie/pilates_swimming.json",
             instructionsRes = R.array.ex_pilates_swimming_instructions,
             breathingTipsRes = R.string.ex_pilates_swimming_breathing,
             commonMistakesRes = R.string.ex_pilates_swimming_mistake
