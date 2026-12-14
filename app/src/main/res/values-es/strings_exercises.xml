@@ -463,4 +463,76 @@
     </string-array>
     <string name="ex_warmup_lateral_stretch_breathing">Exhala al inclinarte de lado e inhala al volver al centro.</string>
     <string name="ex_warmup_lateral_stretch_mistake">Girar el tronco hacia delante; el movimiento es puramente lateral.</string>
+    <string name="ex_pilates_hundred_name">El Cien</string>
+    <string-array name="ex_pilates_hundred_instructions">
+        <item>Túmbate boca arriba con las piernas en posición de mesa o extendidas a 45 grados.</item>
+        <item>Levanta cabeza y hombros, con los brazos largos junto al cuerpo.</item>
+        <item>Bombea los brazos arriba y abajo con movimientos cortos y firmes.</item>
+        <item>Inhala en 5 bombeos y exhala en 5, hasta completar 100.</item>
+    </string-array>
+    <string name="ex_pilates_hundred_breathing">Inhala en 5 bombeos, exhala en 5. El ritmo lo marca la respiración.</string>
+    <string name="ex_pilates_hundred_mistake">Tensar el cuello en vez de sostener la cabeza desde el abdomen.</string>
+    <string name="ex_pilates_roll_up_name">Roll-Up</string>
+    <string-array name="ex_pilates_roll_up_instructions">
+        <item>Túmbate boca arriba con los brazos extendidos por encima de la cabeza.</item>
+        <item>Inhala y lleva los brazos al techo; exhala y despega la columna vértebra a vértebra.</item>
+        <item>Alcanza los pies con las manos sin doblar las rodillas.</item>
+        <item>Vuelve bajando despacio, vértebra a vértebra.</item>
+    </string-array>
+    <string name="ex_pilates_roll_up_breathing">Exhala al subir enrollándote, inhala al bajar desenrollándote.</string>
+    <string name="ex_pilates_roll_up_mistake">Usar impulso o tirar del cuello; el movimiento es lento y controlado.</string>
+    <string name="ex_pilates_leg_circles_name">Círculos de Pierna</string>
+    <string-array name="ex_pilates_leg_circles_instructions">
+        <item>Túmbate boca arriba con una pierna extendida al techo y la otra apoyada.</item>
+        <item>Dibuja círculos con la pierna en el aire, cruzando el cuerpo y abriendo.</item>
+        <item>Mantén la pelvis quieta y pegada al suelo.</item>
+        <item>Haz 5 círculos en cada sentido y cambia de pierna.</item>
+    </string-array>
+    <string name="ex_pilates_leg_circles_breathing">Inhala al cruzar la pierna, exhala al abrirla.</string>
+    <string name="ex_pilates_leg_circles_mistake">Balancear la pelvis; el círculo sale de la cadera, no de la cintura.</string>
+    <string name="ex_pilates_single_leg_stretch_name">Estiramiento de Una Pierna</string>
+    <string-array name="ex_pilates_single_leg_stretch_instructions">
+        <item>Túmbate con cabeza y hombros levantados y una rodilla al pecho.</item>
+        <item>Extiende la otra pierna a 45 grados.</item>
+        <item>Cambia de pierna con un tirón suave de la rodilla, dos veces por lado.</item>
+        <item>Mantén el tronco quieto y la zona lumbar pegada al suelo.</item>
+    </string-array>
+    <string name="ex_pilates_single_leg_stretch_breathing">Exhala en cada cambio de pierna, con ritmo continuo.</string>
+    <string name="ex_pilates_single_leg_stretch_mistake">Balancear el tronco de lado a lado o despegar la zona lumbar.</string>
+    <string name="ex_pilates_double_leg_stretch_name">Estiramiento de Dos Piernas</string>
+    <string-array name="ex_pilates_double_leg_stretch_instructions">
+        <item>Empieza tumbado con las rodillas al pecho y cabeza y hombros levantados.</item>
+        <item>Inhala y extiende brazos y piernas en direcciones opuestas.</item>
+        <item>Exhala y dibuja un círculo con los brazos para volver a abrazar las rodillas.</item>
+        <item>Mantén la zona lumbar pegada al suelo todo el tiempo.</item>
+    </string-array>
+    <string name="ex_pilates_double_leg_stretch_breathing">Inhala al extender, exhala al recoger.</string>
+    <string name="ex_pilates_double_leg_stretch_mistake">Arquear la zona lumbar al extender las piernas demasiado bajo.</string>
+    <string name="ex_pilates_spine_stretch_name">Estiramiento de Columna</string>
+    <string-array name="ex_pilates_spine_stretch_instructions">
+        <item>Siéntate con las piernas abiertas al ancho de la cadera y la espalda recta.</item>
+        <item>Inhala creciendo hacia el techo.</item>
+        <item>Exhala y rueda hacia delante vértebra a vértebra, como sobre una pelota.</item>
+        <item>Vuelve apilando la columna hasta sentarte recto.</item>
+    </string-array>
+    <string name="ex_pilates_spine_stretch_breathing">Exhala al rodar hacia delante, inhala al volver.</string>
+    <string name="ex_pilates_spine_stretch_mistake">Doblar desde la cadera con la espalda plana; es una curva en C.</string>
+    <string name="ex_pilates_swan_name">El Cisne</string>
+    <string-array name="ex_pilates_swan_instructions">
+        <item>Túmbate boca abajo con las manos bajo los hombros y los codos pegados.</item>
+        <item>Inhala y alarga la columna levantando el pecho.</item>
+        <item>Exhala y baja con control, sin colapsar.</item>
+        <item>Mantén las piernas juntas y los glúteos activos.</item>
+    </string-array>
+    <string name="ex_pilates_swan_breathing">Inhala al subir alargando, exhala al bajar.</string>
+    <string name="ex_pilates_swan_mistake">Encoger los hombros hacia las orejas o forzar la zona lumbar.</string>
+    <string name="ex_pilates_swimming_name">Natación</string>
+    <string-array name="ex_pilates_swimming_instructions">
+        <item>Túmbate boca abajo con brazos y piernas extendidos.</item>
+        <item>Levanta brazo y pierna contrarios a la vez.</item>
+        <item>Alterna rápido como si nadaras, sin balancear la pelvis.</item>
+        <item>Mantén la mirada al suelo y el cuello largo.</item>
+    </string-array>
+    <string name="ex_pilates_swimming_breathing">Respira con ritmo continuo: inhala en 5 alternancias, exhala en 5.</string>
+    <string name="ex_pilates_swimming_mistake">Balancear la pelvis o levantar demasiado, cargando la zona lumbar.</string>
 </resources>

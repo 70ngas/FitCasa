@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.DirectionsRun
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.SportsGymnastics
 import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.R
@@ -59,6 +60,12 @@ enum class BodyPart(
         nameRes = R.string.body_part_stick_name,
         subtitleRes = R.string.body_part_stick_subtitle,
         icon = Icons.Default.Straighten
+    ),
+    PILATES(
+        id = "pilates",
+        nameRes = R.string.body_part_pilates_name,
+        subtitleRes = R.string.body_part_pilates_subtitle,
+        icon = Icons.Default.Spa
     );
 
     companion object {
