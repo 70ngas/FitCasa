@@ -644,19 +644,124 @@
       720.0
     ]
   },
+  "pilates_hundred": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      110,
+      210,
+      800,
+      610
+    ],
+    "comp": [
+      900,
+      720
+    ]
+  },
+  "pilates_roll_up": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      110,
+      210,
+      800,
+      610
+    ],
+    "comp": [
+      900,
+      720
+    ]
+  },
+  "pilates_leg_circles": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      110,
+      210,
+      800,
+      610
+    ],
+    "comp": [
+      900,
+      720
+    ]
+  },
+  "pilates_single_leg_stretch": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      110,
+      210,
+      800,
+      610
+    ],
+    "comp": [
+      900,
+      720
+    ]
+  },
   "pilates_double_leg_stretch": {
     "canvas": "dark",
     "zoom": 1.0,
     "anchor": "center",
     "box": [
-      218,
-      338,
-      698,
-      526
+      110,
+      210,
+      800,
+      610
     ],
     "comp": [
       900,
-      560
+      720
+    ]
+  },
+  "pilates_spine_stretch": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      110,
+      210,
+      800,
+      610
+    ],
+    "comp": [
+      900,
+      720
+    ]
+  },
+  "pilates_swan": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      110,
+      210,
+      800,
+      610
+    ],
+    "comp": [
+      900,
+      720
+    ]
+  },
+  "pilates_swimming": {
+    "canvas": "dark",
+    "zoom": 1.0,
+    "anchor": "center",
+    "box": [
+      110,
+      210,
+      800,
+      610
+    ],
+    "comp": [
+      900,
+      720
     ]
   }
 }

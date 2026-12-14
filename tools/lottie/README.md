@@ -22,6 +22,7 @@ Cada `gen-*.ps1` reescribe sus JSON completos:
 | `gen-stick.ps1` | `stick_shoulder_pass`, `stick_torso_twist`, `stick_overhead_press`, `stick_side_bend`, `stick_good_morning`, `stick_shoulder_windmill`, `stick_woodchopper`, `stick_wrist_rolls`, `stick_knee_raise` (`stick_back_squat` está sustituida) |
 | `gen-figura.ps1` | `superman`, `push_ups_diamond`, `wall_push_ups`, `triceps_dips_floor` |
 | `gen-figura2.ps1` | las 15 redibujadas: `high_knees`, `squats_bodyweight`, `jumping_jacks`, `lateral_stretch`, `wall_sit`, `triceps_dips`, `biceps_self_resistance`, `crunches`, `glute_bridge`, `cobra_stretch`, `sphinx_hold`, `lunges_alternating`, `close_grip_push_ups`, `inverted_row_table`, `burpees` |
+| `gen-pilates.py` | las 8 de Pilates de suelo: `pilates_hundred`, `pilates_roll_up`, `pilates_leg_circles`, `pilates_single_leg_stretch`, `pilates_double_leg_stretch`, `pilates_spine_stretch`, `pilates_swan`, `pilates_swimming` (puerto en Python del rig de `lib-figura.ps1`) |
 | `gen-fix.ps1` | las 8 corregidas: `crunches`, `biceps_self_resistance`, `glute_bridge`, `prone_elbow_lift`, `push_ups_diamond`, `wall_push_ups`, `body_up`, `superman` |
 
 `gen-figura.ps1` dibuja la figura con volumen (camiseta lima, pantalón
