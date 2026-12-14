@@ -29,7 +29,7 @@ FitCasa is a home workout app for Android with **no equipment and no account**: 
 
 - **Home**: streak, minutes and calories, plus one-tap start of the recommended 10-minute routine.
 - **Routines**: three-step setup, generated plan and exercise list with step-by-step instructions.
-- **Exercise library**: 46 bodyweight moves (10 of them with a broomstick) with instructions, breathing tips, common mistakes and a vector animation (43 unique clips; a few moves share one).
+- **Exercise library**: 54 bodyweight moves (10 of them with a broomstick, 8 Pilates mat exercises) with instructions, breathing tips, common mistakes and a vector animation (43 unique clips; a few moves share one).
 - **Active workout**: circular timer, skippable rests, vibration, screen kept on and a voice coach that speaks the app language.
 - **Progress**: local history (Room), no sign-up, sessions can be deleted.
 - **Languages**: English and Spanish. Switch inside the app from the profile icon (System / Español / English); on Android 13+ it also appears in the system language settings.
@@ -62,9 +62,9 @@ Download the latest APK from [Releases](https://github.com/70ngas/FitCasa/releas
 
 ## Catálogo de ejercicios
 
-46 ejercicios sin equipamiento (los de palo solo necesitan un bastón o una escoba): 10 de espalda, 10 con palo, 9 de brazos, 7 de cuerpo completo, 4 de piernas, 3 de pecho y 3 de abdomen.
+54 ejercicios sin equipamiento (los de palo solo necesitan un bastón o una escoba): 10 de espalda, 10 con palo, 9 de brazos, 8 de pilates, 7 de cuerpo completo, 4 de piernas, 3 de pecho y 3 de abdomen.
 
-Los 46 tienen demostración en formato vectorial (Lottie) empaquetada en la app, así que funcionan sin conexión y se ven nítidas en cualquier pantalla. Son 43 animaciones únicas: algunos ejercicios comparten la misma. Cada una se acompaña de las instrucciones paso a paso, la respiración y los errores comunes.
+Los 54 tienen demostración en formato vectorial (Lottie) empaquetada en la app, así que funcionan sin conexión y se ven nítidas en cualquier pantalla. Son 43 animaciones únicas: algunos ejercicios comparten la misma. Cada una se acompaña de las instrucciones paso a paso, la respiración y los errores comunes.
 
 **Créditos:** parte de las animaciones provienen de LottieFiles bajo la *Lottie Simple License* (permite uso comercial) y el resto están dibujadas para FitCasa, sin material de terceros. Ver `app/src/main/assets/exercises/lottie/NOTICE.txt`.
 
