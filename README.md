@@ -12,12 +12,10 @@ App Android de entrenamiento en casa **sin equipamiento**: rutinas por zona del 
 
 Descarga el último APK desde [Releases](https://github.com/70ngas/FitCasa/releases).
 
-## Novedades — 0.9.0: la app aprende de ti
+## Novedades — 0.9.1: Pilates en casa
 
-- **Modo sorpresa:** tira el dado y FitCasa genera una rutina al azar con criterio — zona, intensidad (o la eliges tú) y duración — evitando repetir la zona de tu última sesión.
-- **Tu semana:** elige tus días y minutos, FitCasa reparte las zonas con descansos en medio y te avisa a la hora que elijas en tus días de entrenamiento.
-- **Aprendizaje:** al terminar cuentas si te resultó fácil, bien o duro, y la rutina recomendada adapta su intensidad a ti.
-- **Calentamiento por zona:** activación general y movilidad de la zona que vas a trabajar, en vez de un bloque fijo para todo.
+- **Nueva zona Pilates:** 8 ejercicios clásicos de suelo — El Cien, Roll-Up, Círculos de Pierna, Estiramiento de Una y de Dos Piernas, Estiramiento de Columna, El Cisne y Natación — con respiración guiada, animación propia para cada uno y calentamiento todo en el suelo. Entra también en el reparto de «Tu semana» y en el dado del modo sorpresa.
+- **Aviso de actualización visible:** cuando hay una versión nueva, Inicio muestra un aviso para actualizar sin tener que buscarlo en el perfil.
 
 Historial completo de cambios en [CHANGELOG.md](CHANGELOG.md) y en [Releases](https://github.com/70ngas/FitCasa/releases).
 
@@ -25,11 +23,11 @@ Historial completo de cambios en [CHANGELOG.md](CHANGELOG.md) y en [Releases](ht
 
 FitCasa is a home workout app for Android with **no equipment and no account**: choose a body part, an intensity level and how much time you have, and it builds a routine with a timer, rests, technique demonstrations and a voice coach. Everything runs offline and your history stays on the phone.
 
-**New in 0.9.0:** Surprise mode (roll the dice and get a smart random routine), Your week (pick your training days and get reminders at your chosen time), adaptive difficulty that learns from how each session felt, and zone-specific warm-ups.
+**New in 0.9.1:** A Pilates zone with 8 classic mat exercises, each with guided breathing and its own animation, plus a visible update banner on Home when a new version is out.
 
 - **Home**: streak, minutes and calories, plus one-tap start of the recommended 10-minute routine.
 - **Routines**: three-step setup, generated plan and exercise list with step-by-step instructions.
-- **Exercise library**: 54 bodyweight moves (10 of them with a broomstick, 8 Pilates mat exercises) with instructions, breathing tips, common mistakes and a vector animation (43 unique clips; a few moves share one).
+- **Exercise library**: 54 bodyweight moves (10 of them with a broomstick, 8 Pilates mat exercises) with instructions, breathing tips, common mistakes and a vector animation (51 unique clips; a few moves share one).
 - **Active workout**: circular timer, skippable rests, vibration, screen kept on and a voice coach that speaks the app language.
 - **Progress**: local history (Room), no sign-up, sessions can be deleted.
 - **Languages**: English and Spanish. Switch inside the app from the profile icon (System / Español / English); on Android 13+ it also appears in the system language settings.
@@ -64,7 +62,7 @@ Download the latest APK from [Releases](https://github.com/70ngas/FitCasa/releas
 
 54 ejercicios sin equipamiento (los de palo solo necesitan un bastón o una escoba): 10 de espalda, 10 con palo, 9 de brazos, 8 de pilates, 7 de cuerpo completo, 4 de piernas, 3 de pecho y 3 de abdomen.
 
-Los 54 tienen demostración en formato vectorial (Lottie) empaquetada en la app, así que funcionan sin conexión y se ven nítidas en cualquier pantalla. Son 43 animaciones únicas: algunos ejercicios comparten la misma. Cada una se acompaña de las instrucciones paso a paso, la respiración y los errores comunes.
+Los 54 tienen demostración en formato vectorial (Lottie) empaquetada en la app, así que funcionan sin conexión y se ven nítidas en cualquier pantalla. Son 51 animaciones únicas: algunos ejercicios comparten la misma. Cada una se acompaña de las instrucciones paso a paso, la respiración y los errores comunes.
 
 **Créditos:** parte de las animaciones provienen de LottieFiles bajo la *Lottie Simple License* (permite uso comercial) y el resto están dibujadas para FitCasa, sin material de terceros. Ver `app/src/main/assets/exercises/lottie/NOTICE.txt`.
 
