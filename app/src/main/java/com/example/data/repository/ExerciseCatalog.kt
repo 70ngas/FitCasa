@@ -584,6 +584,118 @@ object ExerciseCatalog {
             instructionsRes = R.array.ex_stick_knee_raise_instructions,
             breathingTipsRes = R.string.ex_stick_knee_raise_breathing,
             commonMistakesRes = R.string.ex_stick_knee_raise_mistake
+        ),
+        // PILATES DE SUELO (sin equipamiento)
+        Exercise(
+            id = "pilates_hundred",
+            nameRes = R.string.ex_pilates_hundred_name,
+            bodyPart = BodyPart.PILATES,
+            intensity = IntensityLevel.INTERMEDIO,
+            defaultDurationSeconds = 40,
+            defaultReps = 50,
+            caloriesPerMinute = 5.0f,
+            lottieAsset = "exercises/lottie/body_up.json",
+            instructionsRes = R.array.ex_pilates_hundred_instructions,
+            breathingTipsRes = R.string.ex_pilates_hundred_breathing,
+            commonMistakesRes = R.string.ex_pilates_hundred_mistake
+        ),
+        // PILATES DE SUELO (sin equipamiento)
+        Exercise(
+            id = "pilates_roll_up",
+            nameRes = R.string.ex_pilates_roll_up_name,
+            bodyPart = BodyPart.PILATES,
+            intensity = IntensityLevel.INTERMEDIO,
+            defaultDurationSeconds = 40,
+            defaultReps = 10,
+            caloriesPerMinute = 4.3f,
+            lottieAsset = "exercises/lottie/body_up.json",
+            instructionsRes = R.array.ex_pilates_roll_up_instructions,
+            breathingTipsRes = R.string.ex_pilates_roll_up_breathing,
+            commonMistakesRes = R.string.ex_pilates_roll_up_mistake
+        ),
+        // PILATES DE SUELO (sin equipamiento)
+        Exercise(
+            id = "pilates_leg_circles",
+            nameRes = R.string.ex_pilates_leg_circles_name,
+            bodyPart = BodyPart.PILATES,
+            intensity = IntensityLevel.PRINCIPIANTE,
+            defaultDurationSeconds = 40,
+            defaultReps = 16,
+            caloriesPerMinute = 4.0f,
+            lottieAsset = "exercises/lottie/reverse_plank_leg_lift.json",
+            instructionsRes = R.array.ex_pilates_leg_circles_instructions,
+            breathingTipsRes = R.string.ex_pilates_leg_circles_breathing,
+            commonMistakesRes = R.string.ex_pilates_leg_circles_mistake
+        ),
+        // PILATES DE SUELO (sin equipamiento)
+        Exercise(
+            id = "pilates_single_leg_stretch",
+            nameRes = R.string.ex_pilates_single_leg_stretch_name,
+            bodyPart = BodyPart.PILATES,
+            intensity = IntensityLevel.PRINCIPIANTE,
+            defaultDurationSeconds = 40,
+            defaultReps = 20,
+            caloriesPerMinute = 4.7f,
+            lottieAsset = "exercises/lottie/bicycle_crunches.json",
+            instructionsRes = R.array.ex_pilates_single_leg_stretch_instructions,
+            breathingTipsRes = R.string.ex_pilates_single_leg_stretch_breathing,
+            commonMistakesRes = R.string.ex_pilates_single_leg_stretch_mistake
+        ),
+        // PILATES DE SUELO (sin equipamiento)
+        Exercise(
+            id = "pilates_double_leg_stretch",
+            nameRes = R.string.ex_pilates_double_leg_stretch_name,
+            bodyPart = BodyPart.PILATES,
+            intensity = IntensityLevel.INTERMEDIO,
+            defaultDurationSeconds = 40,
+            defaultReps = 12,
+            caloriesPerMinute = 5.0f,
+            lottieAsset = "exercises/lottie/crunches.json",
+            instructionsRes = R.array.ex_pilates_double_leg_stretch_instructions,
+            breathingTipsRes = R.string.ex_pilates_double_leg_stretch_breathing,
+            commonMistakesRes = R.string.ex_pilates_double_leg_stretch_mistake
+        ),
+        // PILATES DE SUELO (sin equipamiento)
+        Exercise(
+            id = "pilates_spine_stretch",
+            nameRes = R.string.ex_pilates_spine_stretch_name,
+            bodyPart = BodyPart.PILATES,
+            intensity = IntensityLevel.PRINCIPIANTE,
+            defaultDurationSeconds = 40,
+            defaultReps = 10,
+            caloriesPerMinute = 2.9f,
+            lottieAsset = "exercises/lottie/lateral_stretch.json",
+            instructionsRes = R.array.ex_pilates_spine_stretch_instructions,
+            breathingTipsRes = R.string.ex_pilates_spine_stretch_breathing,
+            commonMistakesRes = R.string.ex_pilates_spine_stretch_mistake
+        ),
+        // PILATES DE SUELO (sin equipamiento)
+        Exercise(
+            id = "pilates_swan",
+            nameRes = R.string.ex_pilates_swan_name,
+            bodyPart = BodyPart.PILATES,
+            intensity = IntensityLevel.PRINCIPIANTE,
+            defaultDurationSeconds = 40,
+            defaultReps = 10,
+            caloriesPerMinute = 3.6f,
+            lottieAsset = "exercises/lottie/cobra_stretch.json",
+            instructionsRes = R.array.ex_pilates_swan_instructions,
+            breathingTipsRes = R.string.ex_pilates_swan_breathing,
+            commonMistakesRes = R.string.ex_pilates_swan_mistake
+        ),
+        // PILATES DE SUELO (sin equipamiento)
+        Exercise(
+            id = "pilates_swimming",
+            nameRes = R.string.ex_pilates_swimming_name,
+            bodyPart = BodyPart.PILATES,
+            intensity = IntensityLevel.INTERMEDIO,
+            defaultDurationSeconds = 40,
+            defaultReps = 30,
+            caloriesPerMinute = 5.4f,
+            lottieAsset = "exercises/lottie/superman.json",
+            instructionsRes = R.array.ex_pilates_swimming_instructions,
+            breathingTipsRes = R.string.ex_pilates_swimming_breathing,
+            commonMistakesRes = R.string.ex_pilates_swimming_mistake
         )
     )
 
@@ -673,6 +785,10 @@ object ExerciseCatalog {
                 "stick_shoulder_pass" to 30, "stick_torso_twist" to 30,
                 "stick_side_bend" to 25, "stick_wrist_rolls" to 25
             )
+            BodyPart.PILATES -> listOf(
+                "warmup_ankle_circles" to 20, "warmup_lateral_stretch" to 25,
+                "cobra_stretch" to 30, "glute_bridge" to 30
+            )
         }
         return plan.mapNotNull { (id, seconds) ->
             getExerciseById(id)?.copy(defaultDurationSeconds = seconds, isWarmUp = true)
@@ -685,6 +801,8 @@ object ExerciseCatalog {
             // La sesión de palo es de movilidad: no debe mezclar el cardio de
             // cuerpo completo (saltos, burpees) con el trabajo con bastón.
             BodyPart.PALO -> allExercises.filter { it.bodyPart == BodyPart.PALO }
+            // Pilates es sesion de suelo: tampoco mezcla cardio.
+            BodyPart.PILATES -> allExercises.filter { it.bodyPart == BodyPart.PILATES }
             else -> allExercises.filter {
                 it.bodyPart == bodyPart || it.bodyPart == BodyPart.CUERPO_COMPLETO
             }

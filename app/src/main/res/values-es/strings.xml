@@ -281,6 +281,8 @@
     <string name="body_part_back_subtitle">Corrección postural y cadena posterior</string>
     <string name="body_part_stick_name">Palo y Movilidad</string>
     <string name="body_part_stick_subtitle">Movilidad articular, postura y fuerza con un palo</string>
+    <string name="body_part_pilates_name">Pilates</string>
+    <string name="body_part_pilates_subtitle">Suelo, respiración y control del centro</string>
 
     <!-- Datos: intensidad -->
     <string name="intensity_beginner_name">Principiante</string>

@@ -35,7 +35,8 @@ data class WeeklyPlan(
                 BodyPart.PECHO,
                 BodyPart.ABDOMEN,
                 BodyPart.BRAZOS,
-                BodyPart.ESPALDA
+                BodyPart.ESPALDA,
+                BodyPart.PILATES
             ).shuffled()
             val result = mutableMapOf<Int, BodyPart>()
             var last: BodyPart? = null

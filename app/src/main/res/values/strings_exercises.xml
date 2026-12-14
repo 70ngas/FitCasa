@@ -463,4 +463,76 @@
     </string-array>
     <string name="ex_warmup_lateral_stretch_breathing">Exhale as you lean to the side, inhale as you return to center.</string>
     <string name="ex_warmup_lateral_stretch_mistake">Twisting your torso forward; the movement is purely lateral.</string>
+    <string name="ex_pilates_hundred_name">The Hundred</string>
+    <string-array name="ex_pilates_hundred_instructions">
+        <item>Lie on your back with legs in tabletop or extended at 45 degrees.</item>
+        <item>Lift head and shoulders, arms long by your sides.</item>
+        <item>Pump your arms up and down in short, firm movements.</item>
+        <item>Inhale for 5 pumps and exhale for 5, up to 100.</item>
+    </string-array>
+    <string name="ex_pilates_hundred_breathing">Inhale for 5 pumps, exhale for 5. Breathing sets the rhythm.</string>
+    <string name="ex_pilates_hundred_mistake">Straining your neck instead of holding your head from your core.</string>
+    <string name="ex_pilates_roll_up_name">Roll-Up</string>
+    <string-array name="ex_pilates_roll_up_instructions">
+        <item>Lie on your back with arms extended overhead.</item>
+        <item>Inhale and reach arms to the ceiling; exhale and peel your spine up vertebra by vertebra.</item>
+        <item>Reach for your feet without bending your knees.</item>
+        <item>Roll back down slowly, vertebra by vertebra.</item>
+    </string-array>
+    <string name="ex_pilates_roll_up_breathing">Exhale as you roll up, inhale as you roll down.</string>
+    <string name="ex_pilates_roll_up_mistake">Using momentum or pulling on your neck; keep it slow and controlled.</string>
+    <string name="ex_pilates_leg_circles_name">Leg Circles</string>
+    <string-array name="ex_pilates_leg_circles_instructions">
+        <item>Lie on your back with one leg extended to the ceiling, the other on the floor.</item>
+        <item>Draw circles in the air with your leg, crossing your body and opening out.</item>
+        <item>Keep your pelvis still and glued to the floor.</item>
+        <item>Do 5 circles each way, then switch legs.</item>
+    </string-array>
+    <string name="ex_pilates_leg_circles_breathing">Inhale as the leg crosses, exhale as it opens.</string>
+    <string name="ex_pilates_leg_circles_mistake">Rocking your pelvis; the circle comes from the hip, not the waist.</string>
+    <string name="ex_pilates_single_leg_stretch_name">Single Leg Stretch</string>
+    <string-array name="ex_pilates_single_leg_stretch_instructions">
+        <item>Lie with head and shoulders lifted and one knee to your chest.</item>
+        <item>Extend the other leg at 45 degrees.</item>
+        <item>Switch legs with a gentle double pull on the knee.</item>
+        <item>Keep your torso still and lower back glued to the floor.</item>
+    </string-array>
+    <string name="ex_pilates_single_leg_stretch_breathing">Exhale on each leg switch, keeping a steady rhythm.</string>
+    <string name="ex_pilates_single_leg_stretch_mistake">Rocking your torso side to side or lifting your lower back.</string>
+    <string name="ex_pilates_double_leg_stretch_name">Double Leg Stretch</string>
+    <string-array name="ex_pilates_double_leg_stretch_instructions">
+        <item>Start lying with knees to chest, head and shoulders lifted.</item>
+        <item>Inhale and extend arms and legs in opposite directions.</item>
+        <item>Exhale and circle your arms around to hug your knees again.</item>
+        <item>Keep your lower back glued to the floor throughout.</item>
+    </string-array>
+    <string name="ex_pilates_double_leg_stretch_breathing">Inhale as you extend, exhale as you gather in.</string>
+    <string name="ex_pilates_double_leg_stretch_mistake">Arching your lower back by extending your legs too low.</string>
+    <string name="ex_pilates_spine_stretch_name">Spine Stretch Forward</string>
+    <string-array name="ex_pilates_spine_stretch_instructions">
+        <item>Sit with legs hip-width apart and a straight back.</item>
+        <item>Inhale, growing tall toward the ceiling.</item>
+        <item>Exhale and roll forward vertebra by vertebra, as if over a ball.</item>
+        <item>Stack your spine back up to sitting tall.</item>
+    </string-array>
+    <string name="ex_pilates_spine_stretch_breathing">Exhale as you roll forward, inhale as you return.</string>
+    <string name="ex_pilates_spine_stretch_mistake">Hinging from the hips with a flat back; it is a C-curve.</string>
+    <string name="ex_pilates_swan_name">Swan Dive Prep</string>
+    <string-array name="ex_pilates_swan_instructions">
+        <item>Lie face down with hands under shoulders and elbows tucked in.</item>
+        <item>Inhale and lengthen your spine, lifting your chest.</item>
+        <item>Exhale and lower with control, without collapsing.</item>
+        <item>Keep legs together and glutes active.</item>
+    </string-array>
+    <string name="ex_pilates_swan_breathing">Inhale as you lengthen up, exhale as you lower.</string>
+    <string name="ex_pilates_swan_mistake">Shrugging shoulders to your ears or forcing your lower back.</string>
+    <string name="ex_pilates_swimming_name">Swimming</string>
+    <string-array name="ex_pilates_swimming_instructions">
+        <item>Lie face down with arms and legs extended.</item>
+        <item>Lift opposite arm and leg at the same time.</item>
+        <item>Alternate quickly as if swimming, without rocking your pelvis.</item>
+        <item>Keep your gaze down and neck long.</item>
+    </string-array>
+    <string name="ex_pilates_swimming_breathing">Breathe steadily: inhale for 5 switches, exhale for 5.</string>
+    <string name="ex_pilates_swimming_mistake">Rocking your pelvis or lifting too high, straining your lower back.</string>
 </resources>

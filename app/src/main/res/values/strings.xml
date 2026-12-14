@@ -284,6 +284,8 @@
     <string name="body_part_back_subtitle">Posture correction and posterior chain</string>
     <string name="body_part_stick_name">Stick &amp; Mobility</string>
     <string name="body_part_stick_subtitle">Joint mobility, posture and strength with a stick</string>
+    <string name="body_part_pilates_name">Pilates</string>
+    <string name="body_part_pilates_subtitle">Mat work, breathing and core control</string>
 
     <!-- Data: intensity -->
     <string name="intensity_beginner_name">Beginner</string>
