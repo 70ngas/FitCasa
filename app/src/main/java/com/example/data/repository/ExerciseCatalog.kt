@@ -594,7 +594,7 @@ object ExerciseCatalog {
             defaultDurationSeconds = 40,
             defaultReps = 50,
             caloriesPerMinute = 5.0f,
-            lottieAsset = "exercises/lottie/body_up.json",
+            lottieAsset = "exercises/lottie/crunches.json",
             instructionsRes = R.array.ex_pilates_hundred_instructions,
             breathingTipsRes = R.string.ex_pilates_hundred_breathing,
             commonMistakesRes = R.string.ex_pilates_hundred_mistake
