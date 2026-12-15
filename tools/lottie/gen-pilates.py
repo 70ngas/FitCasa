@@ -314,11 +314,35 @@ ANIMS['pilates_swimming'] = {
     'up': [205, 168, 205, 168, 205], 'fore': [205, 168, 205, 168, 205],
     'far_up': [174, 211, 174, 211, 174], 'far_fore': [174, 211, 174, 211, 174]}
 
+# Sentadilla con palo en la espalda: de pie -> baja -> sube. El palo va
+# tras la nuca, agarrado con ambas manos; en perfil se dibuja como una
+# linea corta tras los hombros que sigue al tronco.
+ANIMS['stick_back_squat'] = {
+    'f': F,
+    'hip': [(450, 380), (430, 440), (415, 475), (430, 440), (450, 380)],
+    'sh': [(455, 235), (465, 305), (475, 345), (465, 305), (455, 235)],
+    'head': [(462, 175), (478, 245), (492, 288), (478, 245), (462, 175)],
+    'neck': (460, 208),
+    'knee': [(455, 480), (500, 500), (520, 505), (500, 500), (455, 480)],
+    'ankle': rep((460, 582)), 'toe': rep((505, 589)),
+    'up': [-160, -150, -145, -150, -160], 'fore': [-60, -55, -50, -55, -60],
+    'far_up': [-154, -144, -139, -144, -154], 'far_fore': [-54, -49, -44, -49, -54]}
+
 if __name__ == '__main__':
     canvas_path = OUT / 'canvas.json'
     canvas = json.loads(canvas_path.read_text())
     for name, pose in ANIMS.items():
         layers = fig(2, pose) + [mat_layer(1)]
+        if name == 'stick_back_squat':
+            # Palo tras la nuca: sigue el desplazamiento de los hombros.
+            sh = pose['sh']
+            stick = shape_layer('palo', 30, [
+                limb('palo', sh[0][0] - 80, sh[0][1] - 48,
+                     sh[0][0] + 15, sh[0][1] - 58, 14, col(1.0, .705, .360)),
+            ], {'a': 0, 'k': 0}, (0, 0))
+            stick['ks']['p'] = move_keys(pose['f'],
+                [(x - sh[0][0], y - sh[0][1]) for x, y in sh])
+            layers = [layers[0], stick] + layers[1:]
         write_anim(name, layers)
         canvas[name] = {'canvas': 'dark', 'zoom': 1.0, 'anchor': 'center',
                         'box': [110, 210, 800, 610], 'comp': [900, 720]}
