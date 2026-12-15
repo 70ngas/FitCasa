@@ -4,7 +4,9 @@
   <img src="docs/fitcasa-logo-lima.png" alt="Icono de FitCasa" width="160">
 </p>
 
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white) ![Android](https://img.shields.io/badge/Android-API_24%2B-3DDC84?logo=android&logoColor=white) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) [![GitHub release](https://img.shields.io/github/v/release/70ngas/FitCasa)](https://github.com/70ngas/FitCasa/releases) [![GitHub stars](https://img.shields.io/github/stars/70ngas/FitCasa?style=social)](https://github.com/70ngas/FitCasa/stargazers)
+<p align="center">
+  ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white) ![Android](https://img.shields.io/badge/Android-API_24%2B-3DDC84?logo=android&logoColor=white) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) [![GitHub release](https://img.shields.io/github/v/release/70ngas/FitCasa)](https://github.com/70ngas/FitCasa/releases) [![GitHub stars](https://img.shields.io/github/stars/70ngas/FitCasa?style=social)](https://github.com/70ngas/FitCasa/stargazers)
+</p>
 
 App Android de entrenamiento en casa **sin equipamiento**: rutinas por zona del cuerpo, nivel y tiempo disponible, temporizador con descansos, demostraciones de técnica y seguimiento local del progreso.
 
