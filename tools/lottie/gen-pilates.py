@@ -114,7 +114,7 @@ def torso_shapes(hx, hy, sx, sy, w, nk):
     ]
 
 def leg_chain(name, ind, frames, hip, knee, ankle, toe, parent, c_thigh, c_calf,
-              th_w=44, cal_w=32, foot_w=34):
+              th_w=44, cal_w=32, foot_w=34, move_hip=False):
     t0, s0, f0 = ang(hip[0], knee[0]), ang(knee[0], ankle[0]), ang(ankle[0], toe[0])
     t_d, s_d, f_d = [], [], []
     for i in range(len(frames)):
@@ -126,6 +126,10 @@ def leg_chain(name, ind, frames, hip, knee, ankle, toe, parent, c_thigh, c_calf,
     thigh = shape_layer(name + '_muslo', ind,
                         [limb('muslo', *hip[0], *knee[0], th_w, c_thigh)],
                         rot_keys(frames, t_d), hip[0], parent)
+    if move_hip:
+        # La cadera se traslada (sentadilla): el muslo la sigue y la
+        # pantorrilla/pie heredan, con el tobillo fijo por IK.
+        thigh['ks']['p'] = move_keys(frames, hip)
     calf = shape_layer(name + '_pantorrilla', ind + 1,
                        [limb('pantorrilla', *knee[0], *ankle[0], cal_w, c_calf)],
                        rot_keys(frames, s_d), knee[0], ind)
@@ -188,7 +192,7 @@ def fig(ind, d):
         ind += 2
     leg_parent = None if d.get('legs_free') else root_ind
     near = leg_chain('pierna_cercana', ind, frames, hip, d['knee'], d['ankle'],
-                     d['toe'], leg_parent, PANTS, SKIN)
+                     d['toe'], leg_parent, PANTS, SKIN, move_hip=bool(d.get('legs_free')))
     ind += 3
     if 'far_hip' in d:
         f_hip, f_knee, f_ankle, f_toe = d['far_hip'], d['far_knee'], d['far_ankle'], d['far_toe']
@@ -197,7 +201,7 @@ def fig(ind, d):
         f_hip, f_knee = shift(hip), shift(d['knee'])
         f_ankle, f_toe = shift(d['ankle']), shift(d['toe'])
     far = leg_chain('pierna_lejana', ind, frames, f_hip, f_knee, f_ankle, f_toe,
-                    leg_parent, PANTS_SH, SKIN_SH, 38, 26, 30)
+                    leg_parent, PANTS_SH, SKIN_SH, 38, 26, 30, move_hip=bool(d.get('legs_free')))
     ind += 3
     layers = [head]
     for ch in arm_layers:
@@ -328,7 +332,7 @@ ANIMS['stick_back_squat'] = {
     'sh': [(455, 235), (450, 240), (447, 246), (450, 240), (455, 235)],
     'head': rep((462, 175)),
     'neck': (460, 208),
-    'knee': [(455, 480), (495, 498), (520, 505), (495, 498), (455, 480)],
+    'knee': [(455, 480), (507, 492), (503, 490), (507, 492), (455, 480)],  # IK: muslo/pantorrilla constantes, tobillo fijo
     'ankle': rep((460, 582)), 'toe': rep((505, 589)),
     'up': rep(-160), 'fore': rep(-60),
     'far_up': rep(-154), 'far_fore': rep(-54)}
