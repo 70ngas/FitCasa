@@ -186,8 +186,9 @@ def fig(ind, d):
         arm_layers.append(arm_chain(nm, ind, frames, (sx, sy), (ex, ey), (hx, hy),
                                     torso_ind, u_k, f_k, color, w1, w2))
         ind += 2
+    leg_parent = None if d.get('legs_free') else root_ind
     near = leg_chain('pierna_cercana', ind, frames, hip, d['knee'], d['ankle'],
-                     d['toe'], root_ind, PANTS, SKIN)
+                     d['toe'], leg_parent, PANTS, SKIN)
     ind += 3
     if 'far_hip' in d:
         f_hip, f_knee, f_ankle, f_toe = d['far_hip'], d['far_knee'], d['far_ankle'], d['far_toe']
@@ -196,7 +197,7 @@ def fig(ind, d):
         f_hip, f_knee = shift(hip), shift(d['knee'])
         f_ankle, f_toe = shift(d['ankle']), shift(d['toe'])
     far = leg_chain('pierna_lejana', ind, frames, f_hip, f_knee, f_ankle, f_toe,
-                    root_ind, PANTS_SH, SKIN_SH, 38, 26, 30)
+                    leg_parent, PANTS_SH, SKIN_SH, 38, 26, 30)
     ind += 3
     layers = [head]
     for ch in arm_layers:
@@ -319,15 +320,18 @@ ANIMS['pilates_swimming'] = {
 # linea corta tras los hombros que sigue al tronco.
 ANIMS['stick_back_squat'] = {
     'f': F,
-    'hip': [(450, 380), (430, 440), (415, 475), (430, 440), (450, 380)],
-    'sh': [(455, 235), (465, 305), (475, 345), (465, 305), (455, 235)],
-    'head': [(462, 175), (478, 245), (492, 288), (478, 245), (462, 175)],
+    # La raiz baja el tronco entero; las piernas flexionan con los pies
+    # clavados en la colchoneta (legs_free: no heredan la traslacion).
+    'root': [(0, 0), (-8, 57), (-18, 95), (-8, 57), (0, 0)],
+    'legs_free': True,
+    'hip': [(450, 380), (425, 435), (405, 470), (425, 435), (450, 380)],
+    'sh': [(455, 235), (450, 240), (447, 246), (450, 240), (455, 235)],
+    'head': rep((462, 175)),
     'neck': (460, 208),
-    'knee': [(455, 480), (500, 500), (520, 505), (500, 500), (455, 480)],
+    'knee': [(455, 480), (495, 498), (520, 505), (495, 498), (455, 480)],
     'ankle': rep((460, 582)), 'toe': rep((505, 589)),
-    'up': [-160, -150, -145, -150, -160], 'fore': [-60, -55, -50, -55, -60],
-    'far_up': [-154, -144, -139, -144, -154], 'far_fore': [-54, -49, -44, -49, -54]}
-
+    'up': rep(-160), 'fore': rep(-60),
+    'far_up': rep(-154), 'far_fore': rep(-54)}
 if __name__ == '__main__':
     canvas_path = OUT / 'canvas.json'
     canvas = json.loads(canvas_path.read_text())
@@ -340,11 +344,11 @@ if __name__ == '__main__':
                 limb('palo', sh[0][0] - 80, sh[0][1] - 48,
                      sh[0][0] + 15, sh[0][1] - 58, 14, col(1.0, .705, .360)),
             ], {'a': 0, 'k': 0}, (0, 0))
-            stick['ks']['p'] = move_keys(pose['f'],
-                [(x - sh[0][0], y - sh[0][1]) for x, y in sh])
+            stick['ks']['p'] = move_keys(pose['f'], pose['root'])
             layers = [layers[0], stick] + layers[1:]
         write_anim(name, layers)
+        bbox = [300, 110, 650, 615] if name == 'stick_back_squat' else [110, 210, 800, 610]
         canvas[name] = {'canvas': 'dark', 'zoom': 1.0, 'anchor': 'center',
-                        'box': [110, 210, 800, 610], 'comp': [900, 720]}
+                        'box': bbox, 'comp': [900, 720]}
     canvas_path.write_text(json.dumps(canvas, indent=2))
     print('canvas.json actualizado')
