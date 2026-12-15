@@ -39,9 +39,14 @@ Download the latest APK from [Releases](https://github.com/70ngas/FitCasa/releas
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/01-inicio.png" width="240" height="521" alt="Inicio con recomendación del día y gráfico semanal de kilocalorías"><br><sub>Inicio</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/01-inicio.png" width="240" height="521" alt="Inicio con recomendación del día, modo sorpresa con dado y Tu semana"><br><sub>Inicio</sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/02-configurador.png" width="240" height="521" alt="Configurador de entrenamiento: grupo muscular, intensidad y duración"><br><sub>Configurar</sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/03-entrenamiento.png" width="240" height="521" alt="Pantalla de entrenamiento con temporizador y demostración de técnica"><br><sub>Entrenamiento</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/04-pilates.png" width="240" height="480" alt="Zona Pilates seleccionada en el configurador, con nivel y tiempo"><br><sub>Pilates</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/05-secuencia.png" width="240" height="480" alt="Secuencia de la rutina con el calentamiento en el suelo"><br><sub>Secuencia</sub></td>
+    <td align="center" width="33%"></td>
   </tr>
 </table>
 
