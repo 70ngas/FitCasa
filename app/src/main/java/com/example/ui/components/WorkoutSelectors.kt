@@ -51,7 +51,7 @@ fun BodyPartCard(
             .fillMaxWidth()
             .clickable(onClick = onClick)
             .testTag("body_part_${bodyPart.id}"),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
         ),
@@ -66,7 +66,7 @@ fun BodyPartCard(
         ) {
             Surface(
                 modifier = Modifier.size(46.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(14.dp),
                 color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
             ) {
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {

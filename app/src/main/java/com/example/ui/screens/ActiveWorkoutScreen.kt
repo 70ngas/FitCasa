@@ -229,7 +229,7 @@ fun ActiveWorkoutScreen(
             // Aviso cuando la voz está activada pero el dispositivo no tiene voces en español
             if (voiceState.isEnabled && voiceState.errorMessage != null) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.tertiaryContainer,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary),
                     modifier = Modifier
@@ -449,7 +449,7 @@ private fun WorkoutHeader(exercise: Exercise?) {
     Spacer(modifier = Modifier.height(4.dp))
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
     ) {
         Text(
