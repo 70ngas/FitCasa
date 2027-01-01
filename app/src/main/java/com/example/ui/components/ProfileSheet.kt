@@ -34,6 +34,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.annotation.StringRes
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -266,7 +267,7 @@ private sealed interface UpdateUiState {
     data class Downloading(val percent: Int) : UpdateUiState
     data class Ready(val versionName: String, val file: File) : UpdateUiState
     data class NeedsPermission(val update: AppUpdater.Update) : UpdateUiState
-    data class Failed(val message: String) : UpdateUiState
+    data class Failed(@StringRes val messageRes: Int, val arg: Int? = null) : UpdateUiState
 }
 
 /**
@@ -286,7 +287,7 @@ private fun UpdateSection() {
             state = when (val result = AppUpdater.check()) {
                 is AppUpdater.CheckResult.Available -> UpdateUiState.Available(result.update)
                 AppUpdater.CheckResult.UpToDate -> UpdateUiState.UpToDate
-                is AppUpdater.CheckResult.Failed -> UpdateUiState.Failed(result.message)
+                is AppUpdater.CheckResult.Failed -> UpdateUiState.Failed(result.messageRes, result.arg)
             }
         }
     }
@@ -304,9 +305,9 @@ private fun UpdateSection() {
             }.onSuccess { file ->
                 state = UpdateUiState.Ready(update.versionName, file)
                 runCatching { AppUpdater.install(context, file) }
-                    .onFailure { state = UpdateUiState.Failed(it.message ?: "") }
+                    .onFailure { state = UpdateUiState.Failed(R.string.update_error_install) }
             }.onFailure { error ->
-                state = UpdateUiState.Failed(error.message ?: "")
+                state = UpdateUiState.Failed(R.string.update_error_download)
             }
         }
     }
@@ -369,7 +370,7 @@ private fun UpdateSection() {
             is UpdateUiState.Ready -> Button(
                 onClick = {
                     runCatching { AppUpdater.install(context, current.file) }
-                        .onFailure { state = UpdateUiState.Failed(it.message ?: "") }
+                        .onFailure { state = UpdateUiState.Failed(R.string.update_error_install) }
                 },
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.testTag("update_install_btn")
@@ -397,7 +398,14 @@ private fun UpdateSection() {
         )
 
         is UpdateUiState.Failed -> Text(
-            text = stringResource(R.string.update_error, current.message),
+            text = stringResource(
+                R.string.update_error,
+                if (current.arg != null) {
+                    stringResource(current.messageRes, current.arg)
+                } else {
+                    stringResource(current.messageRes)
+                }
+            ),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.error,
             modifier = Modifier.padding(top = 6.dp)

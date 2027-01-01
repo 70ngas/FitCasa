@@ -197,6 +197,7 @@
     <!-- Descanso -->
     <string name="rest_title">TIEMPO DE DESCANSO</string>
     <string name="rest_seconds_left">segundos restantes</string>
+    <string name="rest_seconds_suffix">s</string>
     <string name="rest_next">A CONTINUACIÓN:</string>
     <string name="rest_add20">+20 seg</string>
     <string name="rest_skip">Saltar</string>
@@ -322,4 +323,12 @@
     <string name="update_install_now">Instalar ahora</string>
     <string name="update_permission">Permite a FitCasa instalar apps desconocidas y vuelve a pulsar Instalar.</string>
     <string name="update_error">No se pudo actualizar: %1$s</string>
+    <string name="update_error_offline">sin conexión</string>
+    <string name="update_error_http">error HTTP %1$d</string>
+    <string name="update_error_no_version">respuesta sin versión</string>
+    <string name="update_error_no_assets">publicación sin archivos</string>
+    <string name="update_error_no_apk">publicación sin APK</string>
+    <string name="update_error_download">no se pudo descargar el APK</string>
+    <string name="update_error_install">no se pudo abrir el instalador</string>
+    <string name="update_error_generic">no se pudo completar la comprobación</string>
 </resources>

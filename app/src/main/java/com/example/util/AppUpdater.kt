@@ -5,8 +5,10 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.annotation.StringRes
 import androidx.core.content.FileProvider
 import com.example.BuildConfig
+import com.example.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -41,7 +43,7 @@ object AppUpdater {
   sealed interface CheckResult {
     data class Available(val update: Update) : CheckResult
     data object UpToDate : CheckResult
-    data class Failed(val message: String) : CheckResult
+    data class Failed(@StringRes val messageRes: Int, val arg: Int? = null) : CheckResult
   }
 
   val installedVersion: String
@@ -53,24 +55,26 @@ object AppUpdater {
       val connection = openConnection(RELEASES_API)
       try {
         if (connection.responseCode != HttpURLConnection.HTTP_OK) {
-          return@withContext CheckResult.Failed("HTTP ${connection.responseCode}")
+          return@withContext CheckResult.Failed(R.string.update_error_http, connection.responseCode)
         }
         val body = connection.inputStream.bufferedReader().use { it.readText() }
         parseRelease(body)
       } finally {
         connection.disconnect()
       }
+    } catch (e: java.io.IOException) {
+      CheckResult.Failed(R.string.update_error_offline)
     } catch (e: Exception) {
-      CheckResult.Failed(e.message ?: "sin conexión")
+      CheckResult.Failed(R.string.update_error_generic)
     }
   }
 
   private fun parseRelease(body: String): CheckResult {
     val json = JSONObject(body)
     val version = json.optString("tag_name").removePrefix("v").trim()
-    if (version.isEmpty()) return CheckResult.Failed("respuesta sin versión")
+    if (version.isEmpty()) return CheckResult.Failed(R.string.update_error_no_version)
 
-    val assets = json.optJSONArray("assets") ?: return CheckResult.Failed("release sin archivos")
+    val assets = json.optJSONArray("assets") ?: return CheckResult.Failed(R.string.update_error_no_assets)
     var apkUrl: String? = null
     var size = 0L
     for (index in 0 until assets.length()) {
@@ -80,7 +84,7 @@ object AppUpdater {
         size = asset.optLong("size")
       }
     }
-    if (apkUrl == null) return CheckResult.Failed("release sin APK")
+    if (apkUrl == null) return CheckResult.Failed(R.string.update_error_no_apk)
 
     if (compareVersions(version, installedVersion) <= 0) return CheckResult.UpToDate
     return CheckResult.Available(
@@ -141,12 +145,12 @@ object AppUpdater {
 
       if (partial.length() == 0L) {
         partial.delete()
-        return@withContext Result.failure(IllegalStateException("descarga vacía"))
+        return@withContext Result.failure(IllegalStateException("empty download"))
       }
       if (target.exists()) target.delete()
       if (!partial.renameTo(target)) {
         partial.delete()
-        return@withContext Result.failure(IllegalStateException("no se pudo guardar el APK"))
+        return@withContext Result.failure(IllegalStateException("could not save the APK"))
       }
       onProgress(100)
       Result.success(target)

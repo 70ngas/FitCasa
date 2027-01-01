@@ -174,10 +174,11 @@ private fun RestCountdown(remainingSeconds: Int, totalSeconds: Int) {
             pulse.animateTo(1f, animationSpec = tween(FitMotion.SLOW, easing = FitMotion.EaseOut))
         }
     }
-    // El sufijo "s" se mide para reservarle el mismo hueco a la izquierda: así
-    // la cifra queda centrada en el aro y no el grupo cifra+"s".
+    // El sufijo ("s" en español e inglés) se mide para reservarle el mismo hueco
+    // a la izquierda: así la cifra queda centrada en el aro y no el grupo.
+    val suffix = stringResource(R.string.rest_seconds_suffix)
     val suffixStyle = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Black)
-    val suffixWidthLayout = rememberTextMeasurer().measure("s", style = suffixStyle)
+    val suffixWidthLayout = rememberTextMeasurer().measure(suffix, style = suffixStyle)
     val suffixWidth = with(LocalDensity.current) { suffixWidthLayout.size.width.toDp() }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -248,7 +249,7 @@ private fun RestCountdown(remainingSeconds: Int, totalSeconds: Int) {
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    text = "s",
+                    text = suffix,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Black,
                     color = MaterialTheme.colorScheme.primary,

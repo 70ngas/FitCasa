@@ -200,6 +200,7 @@
     <!-- Rest -->
     <string name="rest_title">REST TIME</string>
     <string name="rest_seconds_left">seconds left</string>
+    <string name="rest_seconds_suffix">s</string>
     <string name="rest_next">UP NEXT:</string>
     <string name="rest_add20">+20 s</string>
     <string name="rest_skip">Skip</string>
@@ -325,4 +326,12 @@
     <string name="update_install_now">Install now</string>
     <string name="update_permission">Allow FitCasa to install unknown apps, then press Install again.</string>
     <string name="update_error">Update failed: %1$s</string>
+    <string name="update_error_offline">no connection</string>
+    <string name="update_error_http">HTTP error %1$d</string>
+    <string name="update_error_no_version">response without version</string>
+    <string name="update_error_no_assets">release without files</string>
+    <string name="update_error_no_apk">release without APK</string>
+    <string name="update_error_download">could not download the APK</string>
+    <string name="update_error_install">could not open the installer</string>
+    <string name="update_error_generic">could not complete the check</string>
 </resources>

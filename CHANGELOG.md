@@ -2,6 +2,11 @@
 
 Todas las novedades de FitCasa, de la versión más reciente a la más antigua. Cada versión se publica también en [Releases](https://github.com/70ngas/FitCasa/releases), con su APK.
 
+## Novedades — 0.11.4: todos los textos en español e inglés
+
+- Los mensajes de error de la sección de actualizaciones ya salen de los recursos de idioma (español e inglés), igual que el resto de la interfaz.
+- El sufijo «s» de la cuenta atrás del descanso también sale de recursos.
+
 ## Novedades — 0.11.3: textos del descanso centrados
 
 - La tarjeta «A continuación» de la pantalla de descanso ocupa todo el ancho: el rótulo, el nombre del ejercicio y su duración quedan centrados en la tarjeta (antes se alineaban a la izquierda).

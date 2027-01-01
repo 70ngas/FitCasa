@@ -18,6 +18,10 @@ App Android de entrenamiento en casa **sin equipamiento**: rutinas por zona del 
 
 Descarga el último APK desde [Releases](https://github.com/70ngas/FitCasa/releases).
 
+## Novedades — 0.11.4: todos los textos en español e inglés
+
+- Los mensajes de error de las actualizaciones y el sufijo «s» del descanso salen de los recursos de idioma.
+
 ## Novedades — 0.11.3: textos del descanso centrados
 
 - Los textos de la tarjeta «A continuación» del descanso quedan centrados en la tarjeta.
