@@ -89,7 +89,6 @@
     <string name="workout_exercise_info">Instrucciones de ejercicio</string>
     <string name="workout_voice_issue_banner">La voz necesita configuración. Toca para revisarla.</string>
     <string name="workout_warmup">CALENTAMIENTO</string>
-    <string name="workout_seconds_suggested">%1$d seg sugeridos</string>
     <string name="workout_waiting_hint">Cuando estés listo, pulsa play</string>
     <string name="workout_prev">Anterior</string>
     <string name="workout_start_exercise">Empezar ejercicio</string>

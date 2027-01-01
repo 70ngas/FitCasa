@@ -92,7 +92,6 @@
     <string name="workout_exercise_info">Exercise instructions</string>
     <string name="workout_voice_issue_banner">The voice needs setup. Tap to review it.</string>
     <string name="workout_warmup">WARM-UP</string>
-    <string name="workout_seconds_suggested">%1$d s suggested</string>
     <string name="workout_waiting_hint">When you\'re ready, press play</string>
     <string name="workout_prev">Previous</string>
     <string name="workout_start_exercise">Start exercise</string>

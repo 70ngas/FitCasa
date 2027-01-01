@@ -2,6 +2,10 @@
 
 Todas las novedades de FitCasa, de la versión más reciente a la más antigua. Cada versión se publica también en [Releases](https://github.com/70ngas/FitCasa/releases), con su APK.
 
+## Novedades — 0.11.1: cabecera de ejercicio más limpia
+
+- En la pantalla de entrenamiento ya no sale la pastilla con los segundos sugeridos (ni las repeticiones sugeridas) debajo del nombre del ejercicio. El cronómetro ya marca el tiempo real.
+
 ## Novedades — 0.11.0: un solo criterio de movimiento
 
 - **Criterio común:** todas las animaciones hechas con código (cronómetro, descanso, dado, confeti, gráfica, chips, resumen y cambios de pantalla) usan ya las mismas duraciones, suavizados y escalas. Los valores viven en un solo sitio (`FitMotion`).

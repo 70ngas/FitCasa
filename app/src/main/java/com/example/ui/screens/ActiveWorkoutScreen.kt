@@ -427,7 +427,7 @@ fun ActiveWorkoutScreen(
     }
 }
 
-/** Badge de calentamiento, nombre del ejercicio y duración/reps sugeridas. */
+/** Badge de calentamiento y nombre del ejercicio. */
 @Composable
 private fun WorkoutHeader(exercise: Exercise?) {
     if (exercise == null) return
@@ -456,25 +456,6 @@ private fun WorkoutHeader(exercise: Exercise?) {
         textAlign = TextAlign.Center,
         color = MaterialTheme.colorScheme.onBackground
     )
-
-    Spacer(modifier = Modifier.height(4.dp))
-
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
-    ) {
-        Text(
-            text = if (exercise.isTimeBased) {
-                stringResource(R.string.workout_seconds_suggested, exercise.defaultDurationSeconds)
-            } else {
-                stringResource(R.string.unit_reps, exercise.defaultReps)
-            },
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-        )
-    }
 }
 
 /**

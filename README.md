@@ -18,6 +18,10 @@ App Android de entrenamiento en casa **sin equipamiento**: rutinas por zona del 
 
 Descarga el último APK desde [Releases](https://github.com/70ngas/FitCasa/releases).
 
+## Novedades — 0.11.1: cabecera de ejercicio más limpia
+
+- La pantalla de entrenamiento ya no muestra la pastilla de segundos o repeticiones sugeridas debajo del nombre del ejercicio.
+
 ## Novedades — 0.11.0: un solo criterio de movimiento
 
 - **Criterio común:** las animaciones hechas con código comparten duraciones, suavizados y escalas en toda la app (cronómetro, descanso, dado, confeti, gráfica, chips, resumen y pantallas).
