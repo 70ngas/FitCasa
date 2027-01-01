@@ -2,6 +2,10 @@
 
 Todas las novedades de FitCasa, de la versión más reciente a la más antigua. Cada versión se publica también en [Releases](https://github.com/70ngas/FitCasa/releases), con su APK.
 
+## Novedades — 0.11.3: textos del descanso centrados
+
+- La tarjeta «A continuación» de la pantalla de descanso ocupa todo el ancho: el rótulo, el nombre del ejercicio y su duración quedan centrados en la tarjeta (antes se alineaban a la izquierda).
+
 ## Novedades — 0.11.2: cuenta atrás del descanso centrada
 
 - En la pantalla de descanso la cifra de segundos queda centrada de verdad dentro del aro; antes el sufijo «s» la desplazaba hacia la izquierda.

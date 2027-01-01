@@ -18,6 +18,10 @@ App Android de entrenamiento en casa **sin equipamiento**: rutinas por zona del 
 
 Descarga el último APK desde [Releases](https://github.com/70ngas/FitCasa/releases).
 
+## Novedades — 0.11.3: textos del descanso centrados
+
+- Los textos de la tarjeta «A continuación» del descanso quedan centrados en la tarjeta.
+
 ## Novedades — 0.11.2: cuenta atrás del descanso centrada
 
 - La cifra de segundos de la pantalla de descanso queda centrada dentro del aro (el sufijo «s» la desplazaba a la izquierda).
