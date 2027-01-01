@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -32,6 +33,7 @@ import com.example.ui.theme.GymAmber
 import com.example.ui.theme.GymCoral
 import com.example.ui.theme.GymLime
 import com.example.ui.viewmodel.ActiveWorkoutUiState
+import kotlin.math.sin
 import kotlin.random.Random
 
 @Composable
@@ -180,9 +182,9 @@ private fun SummaryMetrics(duration: String, calories: Int, completed: Int, tota
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        MetricCard(label = "Tiempo", value = duration, icon = Icons.Default.Timer)
-        MetricCard(label = "Kcal", value = "$calories", icon = Icons.Default.LocalFireDepartment)
-        MetricCard(label = "Ejercicios", value = "$completed/$total", icon = Icons.Default.CheckCircle)
+        MetricCard(label = stringResource(R.string.summary_duration), value = duration, icon = Icons.Default.Timer)
+        MetricCard(label = stringResource(R.string.summary_calories), value = "$calories", icon = Icons.Default.LocalFireDepartment)
+        MetricCard(label = stringResource(R.string.summary_exercises), value = "$completed/$total", icon = Icons.Default.CheckCircle)
     }
 }
 
@@ -270,44 +272,75 @@ private fun SummaryFinishButton(onFinish: () -> Unit) {
     }
 }
 
+/** Duración del confeti antes de desvanecerse, en segundos. */
+private const val CONFETTI_DURATION_S = 4.5f
+
 @Composable
 private fun ConfettiEffect() {
-    val confettiCount = 40
+    val confettiCount = 48
     val colors = listOf(GymLime, GymAmber, GymCoral, Color.White)
     val confettiList = remember {
         List(confettiCount) {
             ConfettiPiece(
                 x = Random.nextFloat(),
-                y = Random.nextFloat() * -0.5f,
+                y = Random.nextFloat() * -0.6f,
                 color = colors.random(),
-                speed = Random.nextFloat() * 0.01f + 0.005f,
-                rotationSpeed = Random.nextFloat() * 5f + 2f
+                // Caída en fracciones de pantalla por segundo: igual en
+                // cualquier móvil, no depende de los fotogramas por segundo.
+                speed = Random.nextFloat() * 0.16f + 0.10f,
+                rotationSpeed = Random.nextFloat() * 260f + 120f,
+                sway = Random.nextFloat() * 0.03f + 0.01f,
+                phase = Random.nextFloat() * 6.28f,
+                sizeDp = 6f + Random.nextFloat() * 5f
             )
         }
     }
     var time by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) {
-        while (true) {
-            withFrameNanos { _ -> time += 0.016f }
+        var last = 0L
+        while (time < CONFETTI_DURATION_S) {
+            withFrameNanos { now ->
+                if (last != 0L) {
+                    time += ((now - last) / 1_000_000_000.0).toFloat()
+                }
+                last = now
+            }
         }
     }
 
+    // Se desvanece en el último segundo y deja de dibujar: antes el confeti
+    // seguía cayendo para siempre y gastaba batería en la pantalla de resumen.
+    val alpha = (1f - (time - (CONFETTI_DURATION_S - 1.2f)) / 1.2f).coerceIn(0f, 1f)
+    if (alpha <= 0f) return
+
     Canvas(modifier = Modifier.fillMaxSize()) {
         confettiList.forEach { piece ->
-            val currentY = (piece.y + (time * piece.speed)) % 1.2f
-            val currentRotation = time * piece.rotationSpeed * 10f
-            rotate(currentRotation) {
+            val currentY = (piece.y + time * piece.speed) % 1.2f
+            val currentX = (piece.x + sin(time * 1.8f + piece.phase) * piece.sway)
+                .coerceIn(0f, 1f)
+            val center = Offset(currentX * size.width, currentY * size.height)
+            rotate(piece.phase * 50f + time * piece.rotationSpeed, pivot = center) {
+                val side = piece.sizeDp.dp.toPx()
                 drawRect(
-                    color = piece.color,
-                    topLeft = Offset(piece.x * size.width, currentY * size.height),
-                    size = Size(8.dp.toPx(), 8.dp.toPx())
+                    color = piece.color.copy(alpha = alpha),
+                    topLeft = Offset(center.x - side / 2f, center.y - side / 2f),
+                    size = Size(side, side * 0.6f)
                 )
             }
         }
     }
 }
 
-private data class ConfettiPiece(val x: Float, val y: Float, val color: Color, val speed: Float, val rotationSpeed: Float)
+private data class ConfettiPiece(
+    val x: Float,
+    val y: Float,
+    val color: Color,
+    val speed: Float,
+    val rotationSpeed: Float,
+    val sway: Float,
+    val phase: Float,
+    val sizeDp: Float
+)
 
 /**
  * ¿Cómo te resultó? Tres botones grandes; la respuesta se guarda con la
@@ -335,15 +368,28 @@ private fun EffortSelector(onMarkEffort: (String) -> Unit) {
                 "duro" to R.string.summary_effort_hard
             ).forEach { (value, labelRes) ->
                 val selected = chosen == value
+                val container by animateColorAsState(
+                    targetValue = if (selected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.surface,
+                    animationSpec = tween(200),
+                    label = "effort_container"
+                )
+                val borderColor by animateColorAsState(
+                    targetValue = if (selected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.outline,
+                    animationSpec = tween(200),
+                    label = "effort_border"
+                )
+                val contentColor by animateColorAsState(
+                    targetValue = if (selected) MaterialTheme.colorScheme.onPrimary
+                    else MaterialTheme.colorScheme.onSurface,
+                    animationSpec = tween(200),
+                    label = "effort_content"
+                )
                 Surface(
                     shape = RoundedCornerShape(14.dp),
-                    color = if (selected) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(
-                        1.dp,
-                        if (selected) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.outline
-                    ),
+                    color = container,
+                    border = BorderStroke(1.dp, borderColor),
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
@@ -357,8 +403,7 @@ private fun EffortSelector(onMarkEffort: (String) -> Unit) {
                             text = stringResource(labelRes),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Black,
-                            color = if (selected) MaterialTheme.colorScheme.onPrimary
-                            else MaterialTheme.colorScheme.onSurface
+                            color = contentColor
                         )
                     }
                 }

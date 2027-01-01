@@ -2,6 +2,16 @@
 
 Todas las novedades de FitCasa, de la versión más reciente a la más antigua. Cada versión se publica también en [Releases](https://github.com/70ngas/FitCasa/releases), con su APK.
 
+## Novedades — 0.10.0: animaciones más vivas
+
+- **Cronómetro:** el arco avanza de forma continua con cada segundo y, en los últimos 3 segundos, late suavemente para avisar sin sobresaltar. El latido se detiene en pausa.
+- **Descanso:** aro de progreso alrededor de la cuenta atrás, latido del número en cada segundo y entrada con un leve crecimiento.
+- **Demostración del ejercicio:** el cambio de ejercicio entra con fundido y un pequeño crecimiento, y al pausar aparece un aviso discreto de pausa sobre la animación.
+- **Modo sorpresa:** el dado da dos vueltas completas con rebote al caer y el resultado aparece con animación.
+- **Resumen:** el confeti cae a velocidad constante en cualquier móvil, se desvanece a los pocos segundos y se detiene; las etiquetas de las métricas salen en el idioma de la app en vez de fijas en español.
+- **Gráfico semanal:** la barra elegida se enciende y la etiqueta cambia de color con transición suave.
+- **Chips y nivel de esfuerzo:** los cambios de selección se animan en color.
+
 ## Novedades — 0.9.1: Pilates en casa
 
 - **Nueva zona Pilates:** 8 ejercicios clásicos de suelo — El Cien, Roll-Up, Círculos de Pierna, Estiramiento de Una y de Dos Piernas, Estiramiento de Columna, El Cisne y Natación — con respiración guiada, animación propia para cada uno y calentamiento todo en el suelo. Entra también en el reparto de «Tu semana» y en el dado del modo sorpresa.

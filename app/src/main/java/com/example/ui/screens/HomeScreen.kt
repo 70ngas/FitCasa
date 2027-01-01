@@ -45,8 +45,19 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -653,27 +664,35 @@ private fun SurpriseDialog(
     var face by remember { mutableIntStateOf(5) }
     var revealed by remember { mutableStateOf(false) }
 
+    // Giro completo del dado mientras se agita: dos vueltas seguidas y un
+    // rebote al caer, en vez de un simple vaivén de 14 grados.
+    val diceRotation = remember { Animatable(0f) }
     LaunchedEffect(rolling) {
         if (rolling) {
-            val end = System.currentTimeMillis() + 900
+            val spin = launch {
+                diceRotation.animateTo(
+                    targetValue = diceRotation.value + 720f,
+                    animationSpec = tween(durationMillis = 860, easing = LinearEasing)
+                )
+            }
+            val end = System.currentTimeMillis() + 860
             while (System.currentTimeMillis() < end) {
                 face = (1..6).random()
-                delay(80)
+                delay(70)
             }
+            spin.join()
             rolling = false
             revealed = true
         }
     }
 
     val diceScale by animateFloatAsState(
-        targetValue = if (rolling) 1.12f else 1f,
-        animationSpec = tween(160),
+        targetValue = if (rolling) 1.16f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
         label = "dice_scale"
-    )
-    val diceRotation by animateFloatAsState(
-        targetValue = if (rolling) 14f else 0f,
-        animationSpec = tween(160),
-        label = "dice_rotation"
     )
 
     Dialog(onDismissRequest = onDismiss) {
@@ -702,34 +721,47 @@ private fun SurpriseDialog(
                     modifier = Modifier
                         .size(118.dp)
                         .scale(diceScale)
-                        .rotate(diceRotation)
+                        .rotate(diceRotation.value)
                 )
                 Spacer(modifier = Modifier.height(18.dp))
-                if (revealed && plan != null && !rolling) {
-                    Text(
-                        text = stringResource(plan.bodyPart.nameRes),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Black,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = stringResource(
-                            R.string.home_surprise_meta,
-                            stringResource(plan.intensity.nameRes),
-                            plan.targetDurationMinutes,
-                            plan.exercises.size
-                        ),
-                        fontSize = 14.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                } else {
-                    Text(
-                        text = stringResource(R.string.home_surprise_desc),
-                        fontSize = 14.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                        lineHeight = 19.sp
-                    )
+                AnimatedContent(
+                    targetState = if (revealed && plan != null && !rolling) plan else null,
+                    transitionSpec = {
+                        (fadeIn(tween(220)) + scaleIn(
+                            initialScale = 0.9f,
+                            animationSpec = tween(240)
+                        )) togetherWith fadeOut(tween(140))
+                    },
+                    label = "surprise_result"
+                ) { result ->
+                    if (result != null) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = stringResource(result.bodyPart.nameRes),
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Black,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = stringResource(
+                                    R.string.home_surprise_meta,
+                                    stringResource(result.intensity.nameRes),
+                                    result.targetDurationMinutes,
+                                    result.exercises.size
+                                ),
+                                fontSize = 14.sp,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                                modifier = Modifier.padding(top = 4.dp)
+                            )
+                        }
+                    } else {
+                        Text(
+                            text = stringResource(R.string.home_surprise_desc),
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+                            lineHeight = 19.sp
+                        )
+                    }
                 }
                 Spacer(modifier = Modifier.height(18.dp))
                 Column(
@@ -889,15 +921,28 @@ private fun IntensityChoiceChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val container by animateColorAsState(
+        targetValue = if (selected) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.background,
+        animationSpec = tween(180),
+        label = "chip_container"
+    )
+    val borderColor by animateColorAsState(
+        targetValue = if (selected) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.outline,
+        animationSpec = tween(180),
+        label = "chip_border"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) MaterialTheme.colorScheme.onPrimary
+        else MaterialTheme.colorScheme.onSurface,
+        animationSpec = tween(180),
+        label = "chip_content"
+    )
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) MaterialTheme.colorScheme.primary
-        else MaterialTheme.colorScheme.background,
-        border = BorderStroke(
-            1.dp,
-            if (selected) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.outline
-        ),
+        color = container,
+        border = BorderStroke(1.dp, borderColor),
         modifier = modifier
             .height(44.dp)
             .clickable { onClick() }
@@ -906,8 +951,7 @@ private fun IntensityChoiceChip(
             text = label,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
-            color = if (selected) MaterialTheme.colorScheme.onPrimary
-            else MaterialTheme.colorScheme.onSurface,
+            color = contentColor,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()

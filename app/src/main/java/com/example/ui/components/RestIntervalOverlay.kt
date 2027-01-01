@@ -1,6 +1,10 @@
 package com.example.ui.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,9 +33,16 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -45,6 +56,7 @@ import com.example.ui.displayName
 @Composable
 fun RestIntervalOverlay(
     remainingSeconds: Int,
+    totalSeconds: Int = 0,
     nextExercise: Exercise?,
     onAdd20Seconds: () -> Unit,
     onSkipRest: () -> Unit,
@@ -86,7 +98,7 @@ fun RestIntervalOverlay(
                         modifier = Modifier.weight(1f),
                         contentAlignment = Alignment.Center
                     ) {
-                        RestCountdown(remainingSeconds = remainingSeconds)
+                        RestCountdown(remainingSeconds = remainingSeconds, totalSeconds = totalSeconds)
                     }
 
                     Column(
@@ -107,7 +119,7 @@ fun RestIntervalOverlay(
                     verticalArrangement = Arrangement.Center,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    RestCountdown(remainingSeconds = remainingSeconds)
+                    RestCountdown(remainingSeconds = remainingSeconds, totalSeconds = totalSeconds)
                     Spacer(modifier = Modifier.height(28.dp))
                     NextExerciseCard(nextExercise = nextExercise)
                     Spacer(modifier = Modifier.height(32.dp))
@@ -122,7 +134,21 @@ fun RestIntervalOverlay(
 }
 
 @Composable
-private fun RestCountdown(remainingSeconds: Int) {
+private fun RestCountdown(remainingSeconds: Int, totalSeconds: Int) {
+    // Aro de progreso del descanso y pequeño latido del número en cada
+    // segundo: el usuario ve de un vistazo cuánto queda sin mirar la cifra.
+    val progress = if (totalSeconds > 0) {
+        (remainingSeconds.toFloat() / totalSeconds.toFloat()).coerceIn(0f, 1f)
+    } else 1f
+    val isFinalCount = remainingSeconds in 1..3
+    val pulse = remember { Animatable(1f) }
+    LaunchedEffect(remainingSeconds) {
+        if (remainingSeconds > 0) {
+            pulse.snapTo(1.14f)
+            pulse.animateTo(1f, animationSpec = tween(320, easing = FastOutSlowInEasing))
+        }
+    }
+
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Surface(
             shape = RoundedCornerShape(20.dp),
@@ -151,20 +177,56 @@ private fun RestCountdown(remainingSeconds: Int) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text(
-                text = "$remainingSeconds",
-                fontSize = 72.sp,
-                fontWeight = FontWeight.Black,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Text(
-                text = "s",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Black,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(bottom = 10.dp)
-            )
+        Box(contentAlignment = Alignment.Center) {
+            if (totalSeconds > 0) {
+                val activeColor = if (isFinalCount) {
+                    MaterialTheme.colorScheme.tertiary
+                } else {
+                    MaterialTheme.colorScheme.primary
+                }
+                val trackColor = MaterialTheme.colorScheme.surfaceVariant
+                Canvas(modifier = Modifier.size(168.dp)) {
+                    val stroke = 8.dp.toPx()
+                    val arcSize = size.minDimension - stroke
+                    val topLeft = Offset((size.width - arcSize) / 2f, (size.height - arcSize) / 2f)
+                    drawArc(
+                        color = trackColor,
+                        startAngle = -90f,
+                        sweepAngle = 360f,
+                        useCenter = false,
+                        topLeft = topLeft,
+                        size = Size(arcSize, arcSize),
+                        style = Stroke(width = stroke, cap = StrokeCap.Round)
+                    )
+                    drawArc(
+                        color = activeColor,
+                        startAngle = -90f,
+                        sweepAngle = 360f * progress,
+                        useCenter = false,
+                        topLeft = topLeft,
+                        size = Size(arcSize, arcSize),
+                        style = Stroke(width = stroke, cap = StrokeCap.Round)
+                    )
+                }
+            }
+            Row(
+                verticalAlignment = Alignment.Bottom,
+                modifier = Modifier.scale(pulse.value)
+            ) {
+                Text(
+                    text = "$remainingSeconds",
+                    fontSize = 72.sp,
+                    fontWeight = FontWeight.Black,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Text(
+                    text = "s",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Black,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(bottom = 10.dp)
+                )
+            }
         }
 
         Text(

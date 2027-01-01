@@ -18,10 +18,11 @@ App Android de entrenamiento en casa **sin equipamiento**: rutinas por zona del 
 
 Descarga el último APK desde [Releases](https://github.com/70ngas/FitCasa/releases).
 
-## Novedades — 0.9.1: Pilates en casa
+## Novedades — 0.10.0: animaciones más vivas
 
-- **Nueva zona Pilates:** 8 ejercicios clásicos de suelo — El Cien, Roll-Up, Círculos de Pierna, Estiramiento de Una y de Dos Piernas, Estiramiento de Columna, El Cisne y Natación — con respiración guiada, animación propia para cada uno y calentamiento todo en el suelo. Entra también en el reparto de «Tu semana» y en el dado del modo sorpresa.
-- **Aviso de actualización visible:** cuando hay una versión nueva, Inicio muestra un aviso para actualizar sin tener que buscarlo en el perfil.
+- **Cronómetro y descanso:** arco continuo, latido en los últimos segundos, aro de progreso del descanso y número que late en cada segundo.
+- **Demostraciones:** transición con fundido y crecimiento al cambiar de ejercicio y aviso de pausa sobre la animación.
+- **Dado y resumen:** el dado gira con rebote, el confeti se desvanece y se detiene, y las métricas del resumen salen en el idioma de la app.
 
 Historial completo de cambios en [CHANGELOG.md](CHANGELOG.md) y en [Releases](https://github.com/70ngas/FitCasa/releases).
 
@@ -29,7 +30,7 @@ Historial completo de cambios en [CHANGELOG.md](CHANGELOG.md) y en [Releases](ht
 
 FitCasa is a home workout app for Android with **no equipment and no account**: choose a body part, an intensity level and how much time you have, and it builds a routine with a timer, rests, technique demonstrations and a voice coach. Everything runs offline and your history stays on the phone.
 
-**New in 0.9.1:** A Pilates zone with 8 classic mat exercises, each with guided breathing and its own animation, plus a visible update banner on Home when a new version is out.
+**New in 0.10.0:** smoother timer and rest animations (continuous arc, pulse on the last seconds, rest progress ring), a nicer exercise transition with a pause badge, a bouncing dice roll, and confetti that fades out.
 
 - **Home**: streak, minutes and calories, plus one-tap start of the recommended 10-minute routine.
 - **Routines**: three-step setup, generated plan and exercise list with step-by-step instructions.

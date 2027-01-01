@@ -1,7 +1,13 @@
 package com.example.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,9 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -43,20 +49,45 @@ fun CircularTimerView(
         (remainingSeconds.toFloat() / totalSeconds.toFloat()).coerceIn(0f, 1f)
     } else 0f
 
+    // Barrido continuo: el arco acompaña al segundo que corre en vez de saltar
+    // con un resorte que rebotaba en cada tic.
     val animatedProgress by animateFloatAsState(
         targetValue = progress,
+        animationSpec = tween(durationMillis = 1000, easing = LinearEasing),
         label = "timer_progress"
     )
 
     val isUrgent = remainingSeconds <= 3 && remainingSeconds > 0
     val activeColor by animateColorAsState(
         targetValue = if (isUrgent) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
+        animationSpec = tween(durationMillis = 250),
         label = "timer_color"
     )
     val trackColor = MaterialTheme.colorScheme.surfaceVariant
 
+    // Pulso suave en los últimos segundos: el número y el aro laten una vez
+    // por segundo para avisar sin asustar. Se detiene en pausa.
+    val pulse = if (isUrgent && !isPaused) {
+        val transition = rememberInfiniteTransition(label = "timer_pulse")
+        val value by transition.animateFloat(
+            initialValue = 1f,
+            targetValue = 1.045f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 420, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "timer_pulse_value"
+        )
+        value
+    } else 1f
+
     Box(
-        modifier = modifier.size(diameter),
+        modifier = modifier
+            .size(diameter)
+            .graphicsLayer {
+                scaleX = pulse
+                scaleY = pulse
+            },
         contentAlignment = Alignment.Center
     ) {
         Canvas(modifier = Modifier.size((diameter.value * 0.947f).dp)) {

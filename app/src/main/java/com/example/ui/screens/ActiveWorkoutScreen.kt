@@ -2,8 +2,11 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -353,11 +356,12 @@ fun ActiveWorkoutScreen(
         // Rest Interval Overlay (when resting between exercises)
         AnimatedVisibility(
             visible = state.isResting,
-            enter = fadeIn(),
-            exit = fadeOut()
+            enter = fadeIn(tween(220)) + scaleIn(initialScale = 0.96f, animationSpec = tween(260)),
+            exit = fadeOut(tween(180)) + scaleOut(targetScale = 0.98f, animationSpec = tween(180))
         ) {
             RestIntervalOverlay(
                 remainingSeconds = state.remainingSeconds,
+                totalSeconds = state.totalSecondsForCurrentStep,
                 nextExercise = state.currentExercise,
                 onAdd20Seconds = onAdd20SecondsToRest,
                 onSkipRest = onSkipRest

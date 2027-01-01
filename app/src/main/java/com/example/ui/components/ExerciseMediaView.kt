@@ -2,10 +2,27 @@ package com.example.ui.components
 
 import android.content.Context
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import com.example.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -152,13 +169,15 @@ fun ExerciseMediaView(
                 )
         )
 
-        // Fundido corto al pasar de un ejercicio a otro: el cambio de figura
-        // deja de ser un salto brusco y acompaña al entrenador por voz.
+        // Fundido y pequeño crecimiento al pasar de un ejercicio a otro: el
+        // cambio de figura deja de ser un salto brusco y acompaña al coach.
         AnimatedContent(
             targetState = lottieAsset,
             transitionSpec = {
-                fadeIn(animationSpec = tween(220)) togetherWith
-                    fadeOut(animationSpec = tween(220))
+                (fadeIn(animationSpec = tween(240)) + scaleIn(
+                    initialScale = 0.92f,
+                    animationSpec = tween(280, easing = FastOutSlowInEasing)
+                )) togetherWith fadeOut(animationSpec = tween(180))
             },
             label = "exercise_animation"
         ) { asset ->
@@ -253,6 +272,43 @@ fun ExerciseMediaView(
                                 transformOrigin = TransformOrigin(0.5f, originY)
                             },
                         contentScale = ContentScale.Fit
+                    )
+                }
+            }
+        }
+
+        // Aviso discreto cuando la animación está en pausa: así se entiende
+        // que la figura quieta es la pausa y no un fallo de la demostración.
+        AnimatedVisibility(
+            visible = isPaused,
+            enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.85f),
+            exit = fadeOut(tween(150)),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 10.dp)
+        ) {
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Pause,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Text(
+                        text = stringResource(R.string.timer_paused),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Black,
+                        letterSpacing = 1.sp,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }

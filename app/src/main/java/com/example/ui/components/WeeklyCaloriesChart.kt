@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -301,6 +302,21 @@ private fun DayBar(
     )
     val primary = MaterialTheme.colorScheme.primary
     val tertiary = MaterialTheme.colorScheme.tertiary
+    // La barra elegida se enciende y crece con calma en vez de cambiar de golpe.
+    val fillAlpha by animateFloatAsState(
+        targetValue = if (selected) 1f else 0.55f,
+        animationSpec = tween(durationMillis = 220),
+        label = "barra_alpha-$label"
+    )
+    val labelColor by animateColorAsState(
+        targetValue = if (selected) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        animationSpec = tween(durationMillis = 220),
+        label = "barra_label-$label"
+    )
 
     Column(
         modifier = modifier.clickable(onClick = onClick),
@@ -316,7 +332,6 @@ private fun DayBar(
                     .background(MaterialTheme.colorScheme.surfaceVariant)
             )
         } else {
-            val alpha = if (selected) 1f else 0.55f
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -325,8 +340,8 @@ private fun DayBar(
                     .background(
                         Brush.verticalGradient(
                             listOf(
-                                primary.copy(alpha = alpha),
-                                tertiary.copy(alpha = alpha)
+                                primary.copy(alpha = fillAlpha),
+                                tertiary.copy(alpha = fillAlpha)
                             )
                         )
                     )
@@ -337,11 +352,7 @@ private fun DayBar(
             text = label,
             fontSize = 11.sp,
             fontWeight = if (selected || isToday) FontWeight.Bold else FontWeight.Medium,
-            color = if (selected) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
-            }
+            color = labelColor
         )
     }
 }
