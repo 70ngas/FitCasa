@@ -46,9 +46,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -171,6 +174,11 @@ private fun RestCountdown(remainingSeconds: Int, totalSeconds: Int) {
             pulse.animateTo(1f, animationSpec = tween(FitMotion.SLOW, easing = FitMotion.EaseOut))
         }
     }
+    // El sufijo "s" se mide para reservarle el mismo hueco a la izquierda: así
+    // la cifra queda centrada en el aro y no el grupo cifra+"s".
+    val suffixStyle = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Black)
+    val suffixWidthLayout = rememberTextMeasurer().measure("s", style = suffixStyle)
+    val suffixWidth = with(LocalDensity.current) { suffixWidthLayout.size.width.toDp() }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Surface(
@@ -231,6 +239,8 @@ private fun RestCountdown(remainingSeconds: Int, totalSeconds: Int) {
                 verticalAlignment = Alignment.Bottom,
                 modifier = Modifier.scale(pulse.value)
             ) {
+                // Hueco igual al del sufijo: centra la cifra, no el conjunto.
+                Spacer(modifier = Modifier.width(suffixWidth))
                 Text(
                     text = "$remainingSeconds",
                     fontSize = 72.sp,

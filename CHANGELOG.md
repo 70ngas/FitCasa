@@ -2,6 +2,10 @@
 
 Todas las novedades de FitCasa, de la versión más reciente a la más antigua. Cada versión se publica también en [Releases](https://github.com/70ngas/FitCasa/releases), con su APK.
 
+## Novedades — 0.11.2: cuenta atrás del descanso centrada
+
+- En la pantalla de descanso la cifra de segundos queda centrada de verdad dentro del aro; antes el sufijo «s» la desplazaba hacia la izquierda.
+
 ## Novedades — 0.11.1: cabecera de ejercicio más limpia
 
 - En la pantalla de entrenamiento ya no sale la pastilla con los segundos sugeridos (ni las repeticiones sugeridas) debajo del nombre del ejercicio. El cronómetro ya marca el tiempo real.
