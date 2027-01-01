@@ -48,8 +48,6 @@ import androidx.compose.material3.Text
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -87,6 +85,7 @@ import com.example.data.model.WeeklyPlan
 import com.example.data.model.WorkoutPlan
 import com.example.ui.components.WeeklyCaloriesChart
 import com.example.ui.displayTitle
+import com.example.ui.theme.FitMotion
 import com.example.ui.rememberAppLocale
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -672,10 +671,10 @@ private fun SurpriseDialog(
             val spin = launch {
                 diceRotation.animateTo(
                     targetValue = diceRotation.value + 720f,
-                    animationSpec = tween(durationMillis = 860, easing = LinearEasing)
+                    animationSpec = tween(durationMillis = FitMotion.DICE_SPIN, easing = FitMotion.EaseLinear)
                 )
             }
-            val end = System.currentTimeMillis() + 860
+            val end = System.currentTimeMillis() + FitMotion.DICE_SPIN
             while (System.currentTimeMillis() < end) {
                 face = (1..6).random()
                 delay(70)
@@ -689,8 +688,8 @@ private fun SurpriseDialog(
     val diceScale by animateFloatAsState(
         targetValue = if (rolling) 1.16f else 1f,
         animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
+            dampingRatio = FitMotion.BOUNCY_DAMPING,
+            stiffness = FitMotion.BOUNCY_STIFFNESS
         ),
         label = "dice_scale"
     )
@@ -727,10 +726,10 @@ private fun SurpriseDialog(
                 AnimatedContent(
                     targetState = if (revealed && plan != null && !rolling) plan else null,
                     transitionSpec = {
-                        (fadeIn(tween(220)) + scaleIn(
+                        (fadeIn(tween(FitMotion.STANDARD)) + scaleIn(
                             initialScale = 0.9f,
-                            animationSpec = tween(240)
-                        )) togetherWith fadeOut(tween(140))
+                            animationSpec = tween(FitMotion.STANDARD, easing = FitMotion.EaseOut)
+                        )) togetherWith fadeOut(tween(FitMotion.QUICK))
                     },
                     label = "surprise_result"
                 ) { result ->
@@ -924,19 +923,19 @@ private fun IntensityChoiceChip(
     val container by animateColorAsState(
         targetValue = if (selected) MaterialTheme.colorScheme.primary
         else MaterialTheme.colorScheme.background,
-        animationSpec = tween(180),
+        animationSpec = tween(FitMotion.STANDARD, easing = FitMotion.EaseOut),
         label = "chip_container"
     )
     val borderColor by animateColorAsState(
         targetValue = if (selected) MaterialTheme.colorScheme.primary
         else MaterialTheme.colorScheme.outline,
-        animationSpec = tween(180),
+        animationSpec = tween(FitMotion.STANDARD, easing = FitMotion.EaseOut),
         label = "chip_border"
     )
     val contentColor by animateColorAsState(
         targetValue = if (selected) MaterialTheme.colorScheme.onPrimary
         else MaterialTheme.colorScheme.onSurface,
-        animationSpec = tween(180),
+        animationSpec = tween(FitMotion.STANDARD, easing = FitMotion.EaseOut),
         label = "chip_content"
     )
     Surface(

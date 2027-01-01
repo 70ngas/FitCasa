@@ -3,6 +3,7 @@ package com.example.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import com.example.ui.theme.FitMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -297,7 +298,7 @@ private fun DayBar(
 ) {
     val fraction by animateFloatAsState(
         targetValue = if (maxKcal > 0) kcal.toFloat() / maxKcal else 0f,
-        animationSpec = tween(durationMillis = 600, delayMillis = animationDelayMillis),
+        animationSpec = tween(durationMillis = FitMotion.BAR_GROW, delayMillis = animationDelayMillis, easing = FitMotion.EaseOut),
         label = "barra-$label"
     )
     val primary = MaterialTheme.colorScheme.primary
@@ -305,7 +306,7 @@ private fun DayBar(
     // La barra elegida se enciende y crece con calma en vez de cambiar de golpe.
     val fillAlpha by animateFloatAsState(
         targetValue = if (selected) 1f else 0.55f,
-        animationSpec = tween(durationMillis = 220),
+        animationSpec = tween(durationMillis = FitMotion.STANDARD, easing = FitMotion.EaseOut),
         label = "barra_alpha-$label"
     )
     val labelColor by animateColorAsState(
@@ -314,7 +315,7 @@ private fun DayBar(
         } else {
             MaterialTheme.colorScheme.onSurfaceVariant
         },
-        animationSpec = tween(durationMillis = 220),
+        animationSpec = tween(durationMillis = FitMotion.STANDARD, easing = FitMotion.EaseOut),
         label = "barra_label-$label"
     )
 

@@ -29,6 +29,7 @@ import androidx.compose.ui.geometry.Size
 import com.example.R
 import com.example.data.model.WorkoutPlan
 import com.example.ui.displayTitle
+import com.example.ui.theme.FitMotion
 import com.example.ui.theme.GymAmber
 import com.example.ui.theme.GymCoral
 import com.example.ui.theme.GymLime
@@ -126,7 +127,7 @@ private fun SummaryHeader(plan: WorkoutPlan?, compact: Boolean) {
     var started by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
         targetValue = if (started) 1f else 0.5f,
-        animationSpec = spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessLow),
+        animationSpec = spring(dampingRatio = FitMotion.SOFT_DAMPING, stiffness = FitMotion.SOFT_STIFFNESS),
         label = "trophy_scale"
     )
 
@@ -371,19 +372,19 @@ private fun EffortSelector(onMarkEffort: (String) -> Unit) {
                 val container by animateColorAsState(
                     targetValue = if (selected) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.surface,
-                    animationSpec = tween(200),
+                    animationSpec = tween(FitMotion.STANDARD, easing = FitMotion.EaseOut),
                     label = "effort_container"
                 )
                 val borderColor by animateColorAsState(
                     targetValue = if (selected) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.outline,
-                    animationSpec = tween(200),
+                    animationSpec = tween(FitMotion.STANDARD, easing = FitMotion.EaseOut),
                     label = "effort_border"
                 )
                 val contentColor by animateColorAsState(
                     targetValue = if (selected) MaterialTheme.colorScheme.onPrimary
                     else MaterialTheme.colorScheme.onSurface,
-                    animationSpec = tween(200),
+                    animationSpec = tween(FitMotion.STANDARD, easing = FitMotion.EaseOut),
                     label = "effort_content"
                 )
                 Surface(

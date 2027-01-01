@@ -1,7 +1,6 @@
 package com.example.ui.components
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -34,6 +33,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.LiveRegionMode
 import com.example.R
+import com.example.ui.theme.FitMotion
 
 @Composable
 fun CircularTimerView(
@@ -53,14 +53,14 @@ fun CircularTimerView(
     // con un resorte que rebotaba en cada tic.
     val animatedProgress by animateFloatAsState(
         targetValue = progress,
-        animationSpec = tween(durationMillis = 1000, easing = LinearEasing),
+        animationSpec = tween(durationMillis = FitMotion.PROGRESS, easing = FitMotion.EaseLinear),
         label = "timer_progress"
     )
 
     val isUrgent = remainingSeconds <= 3 && remainingSeconds > 0
     val activeColor by animateColorAsState(
         targetValue = if (isUrgent) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
-        animationSpec = tween(durationMillis = 250),
+        animationSpec = tween(durationMillis = FitMotion.STANDARD, easing = FitMotion.EaseOut),
         label = "timer_color"
     )
     val trackColor = MaterialTheme.colorScheme.surfaceVariant
@@ -73,7 +73,7 @@ fun CircularTimerView(
             initialValue = 1f,
             targetValue = 1.045f,
             animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 420, easing = LinearEasing),
+                animation = tween(durationMillis = FitMotion.PULSE, easing = FitMotion.EaseLinear),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "timer_pulse_value"

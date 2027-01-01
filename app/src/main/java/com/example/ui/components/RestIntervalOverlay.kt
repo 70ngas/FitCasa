@@ -1,7 +1,8 @@
 package com.example.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -34,6 +35,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +43,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
@@ -52,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.model.Exercise
 import com.example.ui.displayName
+import com.example.ui.theme.FitMotion
 
 @Composable
 fun RestIntervalOverlay(
@@ -65,13 +69,17 @@ fun RestIntervalOverlay(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
-            // Opaco: con alfa se transparentaba la pantalla del ejercicio y se
-            // leían dos capas de texto a la vez. El degradado lima da el aire
-            // de gimnasio sin quitar legibilidad al cronómetro.
+            // Opaco: la mezcla de lima y fondo se calcula sin alfa. Con alfa
+            // se transparentaba la pantalla del ejercicio y se leían dos capas
+            // de texto a la vez.
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.10f),
+                        lerp(
+                            MaterialTheme.colorScheme.background,
+                            MaterialTheme.colorScheme.primary,
+                            0.10f
+                        ),
                         MaterialTheme.colorScheme.background
                     )
                 )
@@ -137,15 +145,30 @@ fun RestIntervalOverlay(
 private fun RestCountdown(remainingSeconds: Int, totalSeconds: Int) {
     // Aro de progreso del descanso y pequeño latido del número en cada
     // segundo: el usuario ve de un vistazo cuánto queda sin mirar la cifra.
-    val progress = if (totalSeconds > 0) {
+    val rawProgress = if (totalSeconds > 0) {
         (remainingSeconds.toFloat() / totalSeconds.toFloat()).coerceIn(0f, 1f)
     } else 1f
+    // El aro se desliza junto al segundo que corre, igual que el cronómetro.
+    val progress by animateFloatAsState(
+        targetValue = rawProgress,
+        animationSpec = tween(durationMillis = FitMotion.PROGRESS, easing = FitMotion.EaseLinear),
+        label = "rest_progress"
+    )
     val isFinalCount = remainingSeconds in 1..3
+    val activeColor by animateColorAsState(
+        targetValue = if (isFinalCount) {
+            MaterialTheme.colorScheme.tertiary
+        } else {
+            MaterialTheme.colorScheme.primary
+        },
+        animationSpec = tween(durationMillis = FitMotion.STANDARD, easing = FitMotion.EaseOut),
+        label = "rest_color"
+    )
     val pulse = remember { Animatable(1f) }
     LaunchedEffect(remainingSeconds) {
         if (remainingSeconds > 0) {
             pulse.snapTo(1.14f)
-            pulse.animateTo(1f, animationSpec = tween(320, easing = FastOutSlowInEasing))
+            pulse.animateTo(1f, animationSpec = tween(FitMotion.SLOW, easing = FitMotion.EaseOut))
         }
     }
 
@@ -179,11 +202,6 @@ private fun RestCountdown(remainingSeconds: Int, totalSeconds: Int) {
 
         Box(contentAlignment = Alignment.Center) {
             if (totalSeconds > 0) {
-                val activeColor = if (isFinalCount) {
-                    MaterialTheme.colorScheme.tertiary
-                } else {
-                    MaterialTheme.colorScheme.primary
-                }
                 val trackColor = MaterialTheme.colorScheme.surfaceVariant
                 Canvas(modifier = Modifier.size(168.dp)) {
                     val stroke = 8.dp.toPx()

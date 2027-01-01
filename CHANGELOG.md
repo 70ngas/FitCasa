@@ -2,6 +2,14 @@
 
 Todas las novedades de FitCasa, de la versión más reciente a la más antigua. Cada versión se publica también en [Releases](https://github.com/70ngas/FitCasa/releases), con su APK.
 
+## Novedades — 0.11.0: un solo criterio de movimiento
+
+- **Criterio común:** todas las animaciones hechas con código (cronómetro, descanso, dado, confeti, gráfica, chips, resumen y cambios de pantalla) usan ya las mismas duraciones, suavizados y escalas. Los valores viven en un solo sitio (`FitMotion`).
+- **Cambio de pantalla:** entre Inicio, Rutinas, Progreso y Entrenamiento entra con un fundido y un crecimiento muy leve, en vez de un fundido seco.
+- **Descanso:** el aro de progreso ahora se desliza junto al segundo que corre (antes saltaba de golpe) y el color de aviso de los últimos 3 segundos también se anima. La pantalla de descanso ya es opaca: antes se veía el ejercicio por detrás y se leían dos capas de texto.
+- **Chips y nivel de esfuerzo:** el cambio de color tarda lo mismo en todos los chips de la app.
+- Las animaciones Lottie de los ejercicios no se han tocado.
+
 ## Novedades — 0.10.0: animaciones más vivas
 
 - **Cronómetro:** el arco avanza de forma continua con cada segundo y, en los últimos 3 segundos, late suavemente para avisar sin sobresaltar. El latido se detiene en pausa.

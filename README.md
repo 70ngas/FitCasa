@@ -18,11 +18,12 @@ App Android de entrenamiento en casa **sin equipamiento**: rutinas por zona del 
 
 Descarga el último APK desde [Releases](https://github.com/70ngas/FitCasa/releases).
 
-## Novedades — 0.10.0: animaciones más vivas
+## Novedades — 0.11.0: un solo criterio de movimiento
 
-- **Cronómetro y descanso:** arco continuo, latido en los últimos segundos, aro de progreso del descanso y número que late en cada segundo.
-- **Demostraciones:** transición con fundido y crecimiento al cambiar de ejercicio y aviso de pausa sobre la animación.
-- **Dado y resumen:** el dado gira con rebote, el confeti se desvanece y se detiene, y las métricas del resumen salen en el idioma de la app.
+- **Criterio común:** las animaciones hechas con código comparten duraciones, suavizados y escalas en toda la app (cronómetro, descanso, dado, confeti, gráfica, chips, resumen y pantallas).
+- **Cambio de pantalla:** fundido con un crecimiento muy leve entre Inicio, Rutinas, Progreso y Entrenamiento.
+- **Descanso:** el aro de progreso se desliza con cada segundo, el color de los últimos 3 segundos cambia suave y la capa ya es opaca (antes se veía el ejercicio por detrás).
+- Las animaciones Lottie de los ejercicios no cambian.
 
 Historial completo de cambios en [CHANGELOG.md](CHANGELOG.md) y en [Releases](https://github.com/70ngas/FitCasa/releases).
 
@@ -30,7 +31,7 @@ Historial completo de cambios en [CHANGELOG.md](CHANGELOG.md) y en [Releases](ht
 
 FitCasa is a home workout app for Android with **no equipment and no account**: choose a body part, an intensity level and how much time you have, and it builds a routine with a timer, rests, technique demonstrations and a voice coach. Everything runs offline and your history stays on the phone.
 
-**New in 0.10.0:** smoother timer and rest animations (continuous arc, pulse on the last seconds, rest progress ring), a nicer exercise transition with a pause badge, a bouncing dice roll, and confetti that fades out.
+**New in 0.11.0:** all code-made animations (timer, rest, dice, confetti, chart, chips, summary and screen changes) share the same durations, easing and scales, defined in one place. Screen changes now fade with a slight scale, and the rest ring slides with each second. Exercise Lottie animations are unchanged.
 
 - **Home**: streak, minutes and calories, plus one-tap start of the recommended 10-minute routine.
 - **Routines**: three-step setup, generated plan and exercise list with step-by-step instructions.

@@ -3,7 +3,6 @@ package com.example.ui.components
 import android.content.Context
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -55,6 +54,7 @@ import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.data.model.Exercise
 import com.example.ui.theme.CarbonSurface
+import com.example.ui.theme.FitMotion
 import com.example.ui.theme.ConcreteSurfaceVariant
 import org.json.JSONObject
 
@@ -174,10 +174,10 @@ fun ExerciseMediaView(
         AnimatedContent(
             targetState = lottieAsset,
             transitionSpec = {
-                (fadeIn(animationSpec = tween(240)) + scaleIn(
+                (fadeIn(animationSpec = tween(FitMotion.STANDARD)) + scaleIn(
                     initialScale = 0.92f,
-                    animationSpec = tween(280, easing = FastOutSlowInEasing)
-                )) togetherWith fadeOut(animationSpec = tween(180))
+                    animationSpec = tween(FitMotion.SLOW, easing = FitMotion.EaseOut)
+                )) togetherWith fadeOut(animationSpec = tween(FitMotion.QUICK))
             },
             label = "exercise_animation"
         ) { asset ->
@@ -281,8 +281,11 @@ fun ExerciseMediaView(
         // que la figura quieta es la pausa y no un fallo de la demostración.
         AnimatedVisibility(
             visible = isPaused,
-            enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.85f),
-            exit = fadeOut(tween(150)),
+            enter = fadeIn(tween(FitMotion.QUICK)) + scaleIn(
+                initialScale = 0.85f,
+                animationSpec = tween(FitMotion.QUICK, easing = FitMotion.EaseOut)
+            ),
+            exit = fadeOut(tween(FitMotion.QUICK)),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 10.dp)

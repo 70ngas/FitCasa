@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import com.example.ui.theme.FitMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -356,8 +357,14 @@ fun ActiveWorkoutScreen(
         // Rest Interval Overlay (when resting between exercises)
         AnimatedVisibility(
             visible = state.isResting,
-            enter = fadeIn(tween(220)) + scaleIn(initialScale = 0.96f, animationSpec = tween(260)),
-            exit = fadeOut(tween(180)) + scaleOut(targetScale = 0.98f, animationSpec = tween(180))
+            enter = fadeIn(tween(FitMotion.STANDARD)) + scaleIn(
+                initialScale = 0.96f,
+                animationSpec = tween(FitMotion.SLOW, easing = FitMotion.EaseOut)
+            ),
+            exit = fadeOut(tween(FitMotion.QUICK)) + scaleOut(
+                targetScale = 0.98f,
+                animationSpec = tween(FitMotion.QUICK)
+            )
         ) {
             RestIntervalOverlay(
                 remainingSeconds = state.remainingSeconds,

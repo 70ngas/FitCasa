@@ -10,9 +10,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -54,6 +51,7 @@ import com.example.ui.screens.ProgressHistoryScreen
 import com.example.ui.screens.WorkoutBuilderScreen
 import com.example.ui.screens.WorkoutSummaryScreen
 import com.example.ui.theme.FitCasaTheme
+import com.example.ui.theme.FitMotion
 import com.example.ui.viewmodel.WorkoutViewModel
 import com.example.util.AppLanguage
 
@@ -206,7 +204,7 @@ fun FitCasaApp(
     ) { innerPadding ->
         AnimatedContent(
             targetState = currentScreen,
-            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            transitionSpec = { FitMotion.screenTransition() },
             label = "screen_transition",
             modifier = Modifier.padding(innerPadding)
         ) { screen ->
